@@ -1,0 +1,275 @@
+// Folgen eigener Aktionen: {P} Person, {L} Land, {O} Ort, @ Haltung des Landes, P in loy.P usw.
+# d01 | {P} will mehr | @ | chain dyn=bribe d=6
+{P} hat das Geld längst ausgegeben. Jetzt kommt eine zweite Forderung, höflich formuliert und doppelt so hoch. Beigelegt ist eine Kopie der ersten Quittung.
+! Die Quittung liegt am nächsten Tag in einer Redaktion. | g-7 loy.P-30 @-4
+> Noch einmal zahlen | c35 bl
+~ 70 Man versteht sich wieder. | loy.P+15 @+4
+~ 30 Das Geld ist weg. Die dritte Forderung kommt per Boten. | loy.P-5 g-2
+> Die Quittung holen lassen | rS
+~ 60 Nun gibt es nur noch unsere. | loy.P-10 @+3 S+2
+~ 40 Es gab einen Durchschlag. | g-7 loy.P-25
+> An die Folgen erinnern | rM
+~ 55 {P} entschuldigt sich für das Missverständnis. | loy.P-15 @+2 g-1
+~ 45 {P} geht zur Polizei, die wir nicht gekauft haben. | g-6 loy.P-40 @-5
+
+# d02 | Das gute Gewissen | @ | chain dyn=bribe d=6
+{P} kann nicht mehr schlafen. Das Geld liegt ungezählt in einer Tiefkühltruhe. {P} möchte es zurückgeben und die eigene Stimme auch.
+! Das Geld wird gespendet, öffentlich. | @-5 g-4 loy.P-20
+> Zuhören
+~ 60 Nach zwei Stunden bleibt das Geld, wo es ist. | loy.P+18 @+3
+~ 40 Nach zwei Stunden ist {P} sicherer als zuvor. | loy.P-10 @-3
+> Das Geld zurücknehmen
+~ Es ist das erste Mal, dass jemand so etwas tut. Man bleibt sich seltsam verbunden. | s+25 loy.P+10 @-2 g+2
+> Auf Fotos verweisen | rS
+~ Die Truhe bleibt zu. Vertrauen wird daraus nicht mehr. | @+4 loy.P-30 g-2
+
+# d03 | Ein Brief ohne Absender | @ | chain dyn=black d=5 u
+Jemand hat {P} verraten, dass wir hinter der Erpressung stehen. {P} hat einen Anwalt genommen, einen Leibwächter und einen Platz in der Abendschau.
+! {P} spricht sieben Minuten lang, ohne Pause. | g-9 @-6 loy.P-30
+> Das Material vorher veröffentlichen
+~ 65 In der Abendschau geht es nur noch darum. | g-3 arr.P @-2
+~ 35 Das Publikum entschuldigt {P} und uns nicht. | g-8 @-5
+> Den Sender überzeugen | c20
+~ 60 Die Sendezeit geht an einen Waldbrand. | g-1 loy.P-10
+~ 40 Ein kleinerer Sender zeigt {P}. | g-6
+> Das Material zurückgeben | rL
+~ {P} verbrennt es vor unseren Augen. Danach sagt niemand etwas. | loy.P+15 g+2 @-2
+
+# d04 | Erpresst von zwei Seiten | @ | chain dyn=black d=6
+{P} wird nicht nur von uns erpresst. Moskau hat dieselben Unterlagen und will das Gegenteil. {P} fragt, wer von uns beiden schlimmer sei.
+! Moskau antwortet zuerst. | @-6 ru+2 loy.P-15
+> Schutz anbieten | c22 rM
+~ Zwei Männer stehen ab jetzt vor der Tür. Zum ersten Mal schläft {P} durch. | loy.P+30 @+5
+> Schlimmer sein | rS
+~ 55 {P} tut, was wir sagen, mit leerem Blick. | @+6 loy.P-25 g-2
+~ 45 {P} flieht in eine Botschaft, die nicht unsere ist, und redet. | g-8 @-6 loy.P-30
+> {P} für Moskau liefern lassen, was wir schreiben
+~ 60 Ein dankbarer Doppelagent ist selten. | ru-3 S+4 loy.P+12
+~ 40 Moskau erkennt unseren Stil. | loy.P-10 ru-2 g-3
+
+# d05 | Der Prüfer in {O} | @ | chain dyn=front d=6
+Ein Steuerprüfer in {O} interessiert sich für unsere Tarnfirma. Er ist gründlich, schlecht bezahlt und findet, dass eine Firma wenigstens einen Kunden haben sollte.
+! Er findet stattdessen die Eigentümer. | g-7 s-15 @-3
+> Kunden erfinden | c10
+~ 70 Die Firma hat jetzt vierzig zufriedene Kunden und macht sogar Gewinn. | s+12
+~ 30 Er ruft einen der Kunden an. | g-5
+> Ihm eine Stelle in der Firma anbieten
+~ 60 Er prüft uns jetzt von innen, sehr gründlich. | s+10 g+1
+~ 40 Er hält es für Bestechung, zu Recht. | g-6 @-2
+> Die Firma schließen
+~ Ein Schild weniger an einer Tür in {O}. | s-8 g+3
+
+# d06 | Echte Gewinne | @ | chain dyn=front d=7
+Unsere Tarnfirma in {O} macht aus Versehen gute Geschäfte. Zweihundert Menschen arbeiten dort und wissen von nichts. Ein Konzern will sie kaufen und vorher in die Bücher sehen.
+! Der Konzern sieht in die Bücher. | g-6
+> Verkaufen, mit schönen Büchern | rL c8
+~ 70 Wir sind plötzlich reich, auf legale Weise. Das ist ungewohnt. | s+45
+~ 30 Die Bücher waren zu schön. | g-6 s+10
+> Behalten und wachsen
+~ Zweihundert werden dreihundert. {L} ist dankbar. | @+5 s+12
+> Den Angestellten schenken
+~ Sie verstehen es nicht und feiern trotzdem drei Tage. | @+8 g+3
+
+# d07 | Was wir gehört haben | @ | chain dyn=tap d=5
+Über die Leitung in {O} hören wir von einem Anschlag, in vier Tagen, auf dem Markt. Warnen wir {L}, wissen sie, dass wir mithören.
+! Am vierten Tag hören wir es nicht nur über die Leitung. | @-3 S-5 mood-2
+> Warnen
+~ Der Markt bleibt leer. Zwei Tage später ist unsere Leitung tot. | @+9 S-3 g-2
+> Anonym warnen | rS
+~ 60 Sie nehmen es ernst und fragen nicht. | @+6 S+3
+~ 40 Sie nehmen es nicht ernst. | @-3 S-4
+> Die Attentäter selbst aufhalten | rM
+~ 65 In einem Lieferwagen sitzen vier Männer und ein Kind. Das Kind lebt. | M+5 @+3
+~ 35 Sie hatten den Tag vorverlegt. | M-4 @-5 mood-2
+
+# d08 | Der beste Schüler | @ | chain dyn=train d=6
+Unser begabtester Offizier in {L} hat nach der Ausbildung einen Plan vorgelegt. Es ist ein Plan zur Übernahme seines Landes. Er bittet um Korrekturlesen.
+! Er führt ihn mit den Fehlern aus. | @-6 mood-1
+> Korrigieren und zurückgeben | rM a
+~ 50 Er besteht die Prüfung. {L} hat einen neuen Präsidenten. | @+16 g-6 M+4
+~ 50 Er fällt durch, vor einem Erschießungskommando. | @-10 g-5 M-3
+> Ihn an seine Regierung melden | rL
+~ Sie dankt uns und fragt, was wir den anderen beigebracht haben. | @+6 M-5
+> Ihm einen Schreibtisch in Washington geben | c10
+~ Er ist geschmeichelt und weit weg. | @+3 M+2
+
+# d09 | Der Gewählte | @ | chain dyn=elect d=6
+Der Mann, dem wir in {L} zum Sieg verhalfen, glaubt inzwischen, er habe aus eigener Kraft gewonnen. Er hat unseren Verbindungsmann vor die Tür gesetzt, freundlich.
+! Er gewöhnt sich an die Freundlichkeit. | @-8
+> Ihm die Rechnung zeigen
+~ 60 Er liest die Zahlen zweimal. Der Verbindungsmann darf wieder herein. | @+6 g-2
+~ 40 Er zeigt die Zahlen seinem Volk und spielt den Getäuschten. | @-12 g-10
+> Ihn in dem Glauben lassen | rS
+~ Stolze Männer sind leicht zu führen, wenn man sie ihre Wege selbst finden lässt. | @+4 S+2
+> Seinen Gegner zum Essen einladen | rL
+~ 65 Er versteht die Speisekarte. | @+5
+~ 35 Er verhaftet den Gegner beim Nachtisch. | @-5 mood-1
+
+# d10 | Die Statistikerin | @ | chain dyn=elect d=5 u
+In {O} hat eine Statistikerin bewiesen, dass die Wahl nicht stimmen kann. Es sind nur Zahlen, und fast niemand versteht sie. Morgen trifft sie jemanden, der erklären kann.
+! Übermorgen verstehen es alle. | g-10 @-8
+> Eine Gegenstudie kaufen | c15
+~ 65 Zwei Wahrheiten heben einander auf. | g-1
+~ 35 Die Gegenstudie enthält einen Rechenfehler. | g-9 @-5
+> Ihr eine Professur in Boston verschaffen | rL c8
+~ 55 Sie nimmt an. Sie wird dort nie wieder über Wahlen schreiben. | g+2
+~ 45 Sie lehnt ab und legt den Brief ihrer Studie bei. | g-11 @-6
+> Ihre Daten löschen | rS
+~ 50 Ohne Daten ist sie nur noch eine Frau mit einer Meinung. | g+1 S+2
+~ 50 Sie hat alles ausgedruckt. | g-10 @-6
+
+# d11 | Streikführer | @ | chain dyn=strike d=6
+Der Streik in {L} ist vorbei, aber sein Anführer ist jetzt berühmt. Er will in die Politik und glaubt ehrlich, er habe den Streik selbst bezahlt, mit Spenden.
+! Er findet heraus, wessen Spenden. | @-5 g-5
+> Ihn unterstützen | c18 bl
+~ 60 In einem Jahr sitzt er im Parlament und stimmt, wie er denkt. Er denkt wie wir. | @+9
+~ 40 Er denkt nicht wie wir. | @-3
+> Ihn aufklären | rS
+~ 50 Er schweigt lange, dann arbeitet er für uns. | @+5 spy+
+~ 50 Er geht noch am selben Abend zur Presse. | @-8 g-8
+> Ihn vergessen
+~ Er bleibt im Hafen und wird alt. | @+1 g+2
+
+# d12 | Der Wachmann | @ | chain dyn=sabo d=5
+Bei unserer Sabotage in {L} ist ein Wachmann verletzt worden. Er liegt im Krankenhaus, hat uns gesehen und bisher nur nach seiner Frau gefragt.
+! Er fragt nach der Polizei. | g-6 @-4
+> Die Behandlung bezahlen, heimlich | c8
+~ 70 Er wird gesund und beschließt, sich nicht zu erinnern. | g+2
+~ 30 Er erinnert sich an unsere Schuhe. | g-5
+> Eine Krankenschwester austauschen | rS
+~ Sie fragt ihn jeden Abend, was er noch weiß. Es wird jeden Abend weniger. | g+3 S-3
+> Seine Firma beschuldigen | rL
+~ Mangelnder Brandschutz. Der Direktor tritt zurück. | g+1 @-2 oil+2
+
+# d13 | Die Suche nach {P} | @ | chain dyn=kidnap d=6
+{P} ist noch immer verschwunden. In {O} hängen Bilder an jedem Laternenpfahl. Die Familie hat eine Belohnung ausgesetzt, die jemand von uns vermutlich gern hätte.
+! Jemand nimmt die Belohnung. | g-10 @-7
+> {P} freilassen, ohne Erinnerung an den Ort
+~ 60 {P} steht auf einer Landstraße und weiß nur noch das Wetter. | g-2 @+3 M-2
+~ 40 {P} hat die Züge gezählt. | g-9 @-6
+> Einen falschen Entführer präsentieren | rS
+~ 65 Ein Kartell gesteht. Es hat Schlimmeres getan. | g+3 S+2
+~ 35 Das Kartell dementiert, glaubhaft. | g-7
+> Die Bilder abhängen lassen | rM
+~ Am nächsten Morgen hängen sie wieder. Es sind mehr. | g-3 @-3
+
+# d14 | Was {P} im Schlaf sagte | @ | chain dyn=kidnap d=6
+Unser Gast, den die Welt für verschwunden hält, redet freiwillig. Zu freiwillig, sagt der Arzt. {P} nennt einen Namen aus unserem eigenen Haus.
+! Der Name erfährt davon. | g-4 S-4
+> Den Namen prüfen | rS
+~ 55 Er hat seit sechs Jahren für zwei Seiten gearbeitet. | S+6 g+6
+~ 45 Es war eine Lüge, gut ausgedacht, um uns zu beschäftigen. | S-5
+> Nichts davon glauben
+~ Man nennt das gesunden Zweifel. | S-1
+> {P} auf unsere Seite ziehen | c20
+~ 50 In einem Jahr wird jemand zurückkehren, mit Narben und einer neuen Überzeugung. | @+8 e+3
+~ 50 {P} isst, trinkt, lacht und wartet. | S-2
+
+# d15 | Die Waffen wandern | @ | chain dyn=arm d=6
+Die Kisten, die wir nach {L} schickten, sind weitergezogen. Eine davon wurde gerade im Nachbarland geöffnet, vor einer Schule, von Männern, die wir nicht kennen.
+! Man liest die Nummern vor. | g-10 @-6 mood-3
+> Alle Waffen zurückkaufen | c30 bl
+~ 60 Neun von zehn Kisten. Die zehnte sucht man noch. | g+2 @+2
+~ 40 Mit dem Geld kauft man neue. | g-5 @-3
+> Die Nummern Moskau zuschreiben | rS
+~ 60 Es sind alte Bestände, sagen wir. Das stimmt fast. | ru-4 g-1
+~ 40 Der Hersteller sitzt in Ohio. | g-11
+> Die Männer jagen | rM
+~ 65 Nach drei Wochen gibt es sie nicht mehr. | M+5 g-2
+~ 35 Nach drei Wochen gibt es uns in den Nachrichten. | M-3 g-7
+
+# d16 | Der Rebell am Telefon | @ | chain dyn=arm d=6
+Der Anführer der Rebellen in {L} kontrolliert jetzt ein Drittel des Landes. Er möchte anerkannt werden. Seine Männer haben ein Dorf niedergebrannt, sagt er, aus Versehen, zweimal.
+! Er brennt ein drittes nieder. | @-6 g-6 mood-2
+> Ihn anerkennen | rL
+~ 55 Ein Drittel wird zur Hälfte, dann zum Ganzen. | @+12 g-5
+~ 45 Die Welt erkennt uns. | @+3 g-9 e-4
+> Ihn ersetzen | rM a
+~ 60 Sein Stellvertreter ist jünger und hat Angst vor uns. | @+8 M+2 g-3
+~ 40 Der Stellvertreter hat ihn gewarnt. | @-10 M-3
+> Einen Frieden erzwingen | c25
+~ 60 Er wird Minister für ländliche Entwicklung. | @+9 L+3 mood+2
+~ 40 Er kommt bewaffnet zur Unterschrift. | @-6
+
+# d17 | Der Platz von {P} | @ | chain dyn=kill d=6
+Seit {P} tot ist, streiten sich drei um den Platz. Einer ist besser für uns, einer gleich, einer viel schlimmer. Der Schlimme hat angefangen, am Grab zu sprechen.
+! Der Schlimme übernimmt. | @-8
+> Den Besseren bezahlen | c28 bl
+~ 65 Er legt einen Kranz nieder und übernimmt das Büro. | @+9
+~ 35 Er zählt das Geld und flieht. | @-5
+> Den Schlimmen aufhalten | rS
+~ 55 Ein Skandal, der nur bei ihm funktioniert. | @+5 g-2
+~ 45 Am Grab stehen jetzt doppelt so viele Menschen. | @-9 g-3
+> Alle drei streiten lassen
+~ Wer streitet, regiert nicht. | @+2 mood-1
+
+# d18 | Das Kind von {P} | @ | chain dyn=kill d=6
+Das Kind von {P} ist sechzehn und glaubt nicht an einen Unfall. Es hat ein Notizbuch begonnen, mit Uhrzeiten, Kennzeichen und einer sehr guten Zeichnung unseres Mannes.
+! In fünf Jahren wird dieses Notizbuch ein Buch. Heute ist es schon ein Interview. | g-9 @-6
+> Das Notizbuch verschwinden lassen | rS
+~ 60 Es beginnt ein neues, aus dem Gedächtnis. Die Zeichnung wird schlechter. | g-1 S-3
+~ 40 Es hatte alles schon geschickt. | g-9 @-5
+> Unseren Mann für immer abziehen
+~ Niemand wird je jemanden finden, der so aussieht. | g+4 M-3
+> Dem Kind einen anderen Schuldigen geben | rL
+~ 55 Es hasst jetzt die Falschen. Es hasst gründlich. | @+3 ru-2 S-4
+~ 45 Es vergleicht mit der Zeichnung. | g-8
+
+# d19 | Der Präsident von gestern | @ | chain dyn=coup d=6
+Der gestürzte Präsident von {L} sitzt in einem Hotel in Paris und gibt Interviews. Er sagt immer dasselbe, nur jedes Mal mit einem Dokument mehr.
+! Im nächsten Interview hält er unseren Vertrag in die Kamera. | g-11 @-5 fr-3
+> Ihm eine Rente zahlen | c30 bl
+~ 70 Er entdeckt sein Interesse für Rosen. | g+2
+~ 30 Er nimmt das Geld und hält es in die Kamera. | g-11
+> Paris bitten, ihn auszuweisen | rL
+~ 55 Er sitzt jetzt auf einer Insel ohne Sender. | fr-2 g+2
+~ 45 Paris gibt ihm Polizeischutz. | fr-6 g-4
+> Ihn zum Schweigen bringen | rM a
+~ 50 Ein Balkon im sechsten Stock. Die Rosen fallen mit. | g-5 @+2
+~ 50 Vauquel stand im Zimmer daneben. | g-16 fr-10
+
+# d20 | Der neue Mann in {O} | @ | chain dyn=coup d=6
+Unser General regiert {L} seit einigen Wochen. Er hat das Parlament geschlossen, die Universität und gestern das Theater. Er fragt, ob wir ihm sagen könnten, wann es genug sei.
+! Er findet das Ende nicht. | @-10 mood-3 g-5
+> Wahlen verlangen | rL
+~ 50 Er gewinnt sie mit neunzig Prozent. Einige davon sind echt. | @+3 g+2 mood+1
+~ 50 Er fühlt sich verraten. | @-12
+> Ihn machen lassen
+~ {L} ist still. Es ist die Stille, die man von oben für Ordnung hält. | @+5 g-5 mood-2
+> Ihm einen Nachfolger zur Seite stellen | rS c15
+~ 65 Der Nachfolger öffnet das Theater wieder. | @+7 S+2
+~ 35 Der Nachfolger sitzt jetzt auch im Gefängnis. | @-6
+
+# d21 | Der Überlebende | @ | chain dyn=crisis d=5 u
+Unsere inszenierte Krise in {L} hatte einen Zuschauer: einen Hirten mit einem Telefon. Er hat neunzehn Sekunden Film und keine Ahnung, was er wert ist. Sein Neffe hat eine.
+! Der Neffe verkauft an den Meistbietenden. | g-14 @-8
+> Mitbieten | c40 bl
+~ 75 Neunzehn Sekunden, gelöscht. | g+2
+~ 25 Der Neffe behält eine Kopie für schlechte Zeiten. | g-5
+> Das Telefon stehlen | rS
+~ 55 Der Hirte sucht es noch heute. | g+2 S+2
+~ 45 Der Neffe war schneller. | g-13 @-5
+> Ähnliche Filme herstellen | rS c15
+~ 65 Es gibt jetzt vierzig Versionen. Niemand kann mehr sagen, welche die erste war. | g+1 mood-2
+~ 35 Der Hirte erkennt die Stimme seines Bruders und damit das Original. | g-12
+
+# d22 | Trümmer | @ | chain dyn=raid d=6
+Wochen nach dem Schlag gegen {L} graben Menschen noch immer mit den Händen. Ein Arzt schickt uns jeden Tag eine Liste mit Namen. Er erwartet keine Antwort. Er schickt sie einfach.
+! Die Listen hören auf. Man ist beinahe dankbar. | @-4 M-4
+> Antworten: Maschinen, Ärzte, Geld | c35
+~ Es ist die seltsamste Art, sich zu entschuldigen. | @+9 mood+2 M+3
+> Die Listen prüfen | rM
+~ Elf der Namen waren Kämpfer. Hundertvier nicht. Nun wissen wir es. | M-2 S+2 g-1
+> Die Adresse sperren
+~ Der Arzt schickt sie jetzt an alle anderen. | g-7 @-6 mood-2
+
+# d23 | Die Kellnerin weiß zu viel | @ | chain dyn=recruit d=6
+Unser neuer Spitzel in {O} ist besser als erwartet. In drei Wochen hat er uns mehr erzählt als die Botschaft in drei Jahren. Er hat außerdem angefangen, Dinge zu erzählen, nach denen wir nicht fragten. Über uns.
+! Er erzählt sie auch anderen. | g-6 spy-
+> Fragen, woher
+~ 55 Aus unserer Botschaft. Dort redet jemand zu laut, seit Jahren. | g+5 S+4
+~ 45 Er lächelt und nennt einen Preis. | s-10 S+1
+> Ihn befördern | c12
+~ Er führt jetzt drei andere. | spy+ S+3
+> Den Kontakt abbrechen | rS
+~ Manche Quellen sprudeln, weil jemand pumpt. | spy- g+4

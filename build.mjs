@@ -14,7 +14,7 @@ export function parseFx(s){const f={};for(const t of(s||'').trim().split(/\s+/).
  else throw Error('fx? '+t)}return f}
 export function parseEvents(src,file){const out=[];let e,o,r;src.split('\n').forEach((ln,i)=>{const l=ln.trim();if(!l||l.startsWith('//'))return;try{
  if(l[0]==='#'){const[id,n,land,op='']=l.slice(1).split('|').map(x=>x.trim());e={id,n,l:land,d:6,x:'',o:[],file};o=null;r=null;for(const t of op.split(/\s+/).filter(Boolean)){const[k,v]=t.split('=');
-   if(['u','chain','inq','mp','noinq'].includes(k))e[k]=1;else if(['d','rk','w','rep','after','glow','slow'].includes(k))e[k]=+v;else if(k==='ch')e.ch=v;else if(['if','no','p'].includes(k))(e[k]||=[]).push(...v.split(','));else throw Error('kopf? '+t)}out.push(e)}
+   if(['u','chain','inq','mp','noinq'].includes(k))e[k]=1;else if(['d','rk','w','rep','after','glow','slow'].includes(k))e[k]=+v;else if(k==='ch')e.ch=v;else if(k==='dyn')e.dyn=v;else if(['if','no','p'].includes(k))(e[k]||=[]).push(...v.split(','));else throw Error('kopf? '+t)}out.push(e)}
  else if(l[0]==='!'){const[x,f]=l.slice(1).split('|');e.idle={x:x.trim(),f:parseFx(f)}}
  else if(l[0]==='>'){const[lb,f='']=l.slice(1).split('|');o={l:lb.trim(),r_:[]};for(const t of f.split(/\s+/).filter(Boolean)){let m;if(m=t.match(/^c(\d+)$/))o.c=+m[1];else if(t==='bl')o.bl=1;else if(t==='a')o.a=1;else if(t==='spy')o.spy=1;else if(m=t.match(/^r([LMS])$/))o.r=m[1];else if(m=t.match(/^need\.(\w+)$/))o.need=m[1];else if(m=t.match(/^if=(\w+)$/))o.if=m[1];else throw Error('opt? '+t)}e.o.push(o)}
  else if(l[0]==='~'){const m=l.match(/^~\s*(\d+)?\s*(.*)$/),[x,f]=m[2].split('|');r={w:+(m[1]||100),x:x.trim(),f:parseFx(f)};o.r_.push(r)}
