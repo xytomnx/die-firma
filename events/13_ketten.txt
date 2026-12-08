@@ -1,0 +1,266 @@
+// Fünf mehrteilige Geschichten und weitere Streitfälle
+# z11 | Der Mann aus dem Eis | ru | after=30 d=6
+In Sibirien hat ein tauender Boden ein Flugzeug freigegeben. Es ist eines von unseren, vermisst seit 1961. Auf dem Pilotensitz liegt ein Koffer, der nie hätte fliegen dürfen.
+! Moskau öffnet den Koffer. | ru+4 g-5 >z12:40
+> Moskau um Rückgabe bitten | rL
+~ Man sagt zu, sobald man alles gezählt hat. | ru+3 >z12:25
+> Ein Team hinschicken | rM c20
+~ 55 Der Koffer ist hier. Das Team ist erfroren, bis auf eine. | M+3 ru-3 +koffer >z13:20
+~ 45 Das Team wird erwartet. | M-6 ru-5 >z12:20
+> Behaupten, es sei nicht unseres
+~ Auf dem Leitwerk steht unser Wappen. | g-4 ru+1 >z12:30
+
+# z12 | Was im Koffer war | ru | chain d=6
+Strugan schickt eine Fotokopie. Im Koffer lag eine Liste russischer Offiziere, die 1961 für uns arbeiteten. Die meisten sind tot. Ihre Kinder sind es nicht, und einige sitzen im Kreml.
+! Strugan benutzt die Liste allein. | ru-2 S-3 >z14:40
+> Die Liste für falsch erklären | rS
+~ 50 Moskau zweifelt. Niemand wird bestraft. | ru+2 S+3 >z14:40
+~ 50 Moskau zweifelt nicht. | S-6 >z14:30
+> Die Kinder warnen | c15
+~ Einige fliehen. Einer bleibt und wird Minister. | spy+ ru-3 >z14:50
+> Strugan die Liste abkaufen | c45
+~ Er verkauft sie und behält das letzte Blatt. | know.strugan loy.strugan+10 >z14:40
+
+# z13 | Die Überlebende | us | chain if=koffer d=6
+Die einzige Überlebende des Teams hat den Koffer drei Tage lang durch den Schnee getragen. Sie hat hineingesehen. Sie verlangt, dass die Namen darin verbrannt werden, ehe jemand sie liest. Auch du.
+! Sie verbrennt ihn selbst. | M+2 S-2
+> Verbrennen
+~ Asche. Sie schläft zum ersten Mal. | M+6 S-2 g+3
+> Lesen | rS
+~ Zweihundert Namen. Vier davon regieren heute. | know.strugan know.perelyg e+4 M-5 >z14:40
+> Sie entscheiden lassen, offiziell
+~ 50 Sie verbrennt die Hälfte. | know.strugan M+4
+~ 50 Sie verbrennt alles und kündigt. | M+1 g+2
+
+# z14 | Der Sohn des Verräters | ru | chain d=6
+Ein russischer Minister hat erfahren, dass sein Vater für uns arbeitete. Er ruft nicht an, um zu drohen. Er möchte wissen, was für ein Mensch er war.
+! Er fragt die eigenen Archive. Man fragt zurück. | ru-2
+> Ihm die Akte schicken
+~ 60 Darin steht, dass sein Vater es für ihn tat. | ru+8 spy+ e+3
+~ 40 Darin steht auch der Preis. | ru-3
+> Ihm eine bessere Akte schreiben | rS
+~ 65 Er weint und hilft uns, zweimal. | ru+5 S+4 know.strugan
+~ 35 Er kannte die Handschrift seines Vaters. | ru-6 g-4
+> Ihn anzeigen lassen
+~ Ein Minister weniger. Strugan rückt auf. | ru-4 loy.strugan+8 g-2
+
+# z21 | Das Kind an der Grenze | co | after=45 d=6
+An einer Grenze in Kolumbien wurde ein Mädchen aufgegriffen, etwa acht Jahre alt. Sie spricht vier Sprachen und kennt die Funkfrequenz unserer Station. Sie sagt, sie warte auf ihre Mutter.
+! Jemand holt sie ab. Es ist nicht die Mutter. | co-2 S-4
+> Sie aufnehmen
+~ Sie isst, schläft und zeichnet Pläne eines Hauses, das wir nicht kennen. | S+2 >z22:18
+> Die Frequenz wechseln und sie den Behörden geben | rL
+~ Zwei Wochen später ist das Heim leer. | S-3 g+2 >z22:35
+> Auf die Mutter warten | rM
+~ 50 Sie kommt. Sie ist eine Agentin, die wir vor neun Jahren beerdigt haben. | S+5 spy+ >z23:20
+~ 50 Es kommen sechs Männer. | M-3 co-3 >z22:20
+
+# z22 | Das Haus auf der Zeichnung | pa | chain d=6
+Das Haus, das das Mädchen zeichnete, gibt es. Es steht im Dschungel von Panama. Von außen ist es eine Schule, von innen auch, nur unterrichtet man dort, wie man nicht gefunden wird.
+! Die Schule zieht um. | S-3
+> Stürmen | rM
+~ 55 Vierzig Kinder, neun Lehrer. Keines der Kinder weint. | M+3 S+3 g-3 >z23:25
+~ 45 Es wurde vor einer Stunde geräumt. Auf der Tafel steht: zu spät. | M-3 >z23:40
+> Beobachten | rS
+~ Man lernt viel über den Lehrplan. Er stammt von uns, aus dem Jahr 1988. | S+4 g-2 >z23:25
+> Pym bitten, die Straße zu sperren
+~ Er sperrt sie und fragt nicht. Die Schule ist jetzt eine Insel. | loy.sandoval+5 pa+3 >z23:25
+
+# z23 | Jahrgang 1988 | us | chain d=7
+Die Schule war unsere. Man hatte sie in den Neunzigern geschlossen, auf dem Papier. Jemand hat sie weiterbezahlt. Die Absolventen arbeiten heute in elf Regierungen und glauben, sie dienten uns.
+! Sie dienen weiter, wem auch immer. | g-5 S-4
+> Sie übernehmen | rS
+~ 60 Elf Menschen an elf Schreibtischen bekommen zum ersten Mal einen echten Befehl. | S+9 e+6 g-4
+~ 40 Sie fragen nach einem Losungswort, das niemand kennt. | S-4 g-4
+> Sie freilassen
+~ Man sagt ihnen, dass es vorbei ist. Einige atmen auf. Einer schießt. | g+3 S+3 M-2
+> Die Schule öffentlich machen | rL
+~ Die Kinder bekommen Namen. Wir bekommen Fragen. | g-9 mood+3 L-4 pa+4
+
+# z31 | Das rote Konto | ch | after=80 p=amsler d=6
+Urs Amsler hat ein Konto gefunden, das sich selbst verwaltet. Ein Programm kauft und verkauft seit Jahren und hat aus zwölftausend Franken neunzig Millionen gemacht. Niemand hat es beauftragt.
+! Das Konto kauft eine Bank. | ch-2 >z32:40
+> Das Geld nehmen | rL
+~ Es wehrt sich nicht. Es fängt von vorn an. | s+60 g-3 >z32:40
+> Es beobachten | rS
+~ Es kauft vor jeder Krise das Richtige. Es irrt sich nie. | S+3 >z32:20
+> Es abschalten
+~ Amsler zieht den Stecker. Am Abend gibt es in Singapur ein neues. | ch+2 >z32:50
+
+# z32 | Es kauft Weizen | us | chain d=6
+Das Programm hat alles verkauft und nur noch Weizen gekauft, für jede Summe. So hat es sich bisher vor jedem Krieg verhalten. Es gibt keinen Krieg. Noch nicht.
+! Drei Wochen später gibt es einen, einen kleinen. | pk-5 in-5 oil+6 >z33:30
+> Ihm glauben | rM c25
+~ 65 Unsere Truppen stehen da, wo geschossen werden sollte. Es wird nicht geschossen. | M+6 e+5 >z33:40
+~ 35 Weil unsere Truppen dort stehen, wird geschossen. | M-4 mood-3 oil+5 >z33:30
+> Mitkaufen
+~ Wir verdienen an etwas, das wir vielleicht verhindern könnten. | s+35 g-3 >z33:30
+> Den Schöpfer suchen | rS c12
+~ 60 Es ist eine pensionierte Lehrerin in Bern. Sie wollte nur wissen, ob es geht. | ch+3 S+3 >z33:30
+~ 40 Die Spur endet bei Helix. | know.crewe >z33:30
+
+# z33 | Es kauft nichts mehr | ch | chain d=7
+Das Programm hat aufgehört. Es hat sein ganzes Geld an ein Krankenhaus in Bern überwiesen, mit einem Vermerk: Keine Empfehlung mehr möglich. Unsere Analysten streiten, ob das gut oder schlecht ist.
+! Sie streiten noch heute. | S-1
+> Es für gut halten
+~ 60 Es folgt das ruhigste Jahr seit langem. | mood+4 oil-5
+~ 40 Es folgt ein Jahr. | mood-2
+> Sich auf das Schlimmste vorbereiten | c30 rM
+~ Bunker, Vorräte, Pläne. Man fühlt sich nicht sicherer. | M+6 mood-2
+> Es nachbauen | rS c25
+~ 50 Unseres kauft als Erstes Weizen. | S+3 s+20 mood-1
+~ 50 Unseres verliert Geld, sehr schnell. | s-15
+
+# z41 | Der Priester von Kinshasa | cd | after=60 d=6
+Ein Priester in Kinshasa predigt, dass ein Krieg bevorstehe, und nennt jeden Sonntag eine Straße. Jeden Montag wird dort geschossen. Er ist entweder ein Prophet oder der Auftraggeber.
+! Am nächsten Sonntag nennt er unsere Straße. | cd-4 >z42:15
+> Ihm zuhören | spy
+~ Er bekommt die Straßen in der Beichte. Er darf nicht sagen, von wem. Er sagt die Straßen. | cd+3 S+2 >z42:20
+> Ihn festnehmen lassen | rL
+~ Am Montag wird überall geschossen. | cd-7 >z42:25
+> Die Straßen räumen | rM
+~ Viermal hintereinander trifft es leere Häuser. | cd+7 M+3 >z42:20
+
+# z42 | Der Beichtende | cd | chain d=6 p=mbuyi
+Wir wissen jetzt, wer beichtet: einer von Mbuyis Offizieren. Er beichtet vorher, weil er hinterher nicht mehr könnte. Er hasst, was er tut. Er tut es für Ellerys Leute.
+! Er beichtet weiter. | cd-4 g-2 >z43:30
+> Ihn umdrehen | rS
+~ 65 Er beichtet jetzt uns, mit Uhrzeit. | cd+7 know.ellery S+4
+~ 35 Er hat Angst vor zwei Seiten und wählt die dritte: den Busch. | cd-2 >z43:20
+> Mbuyi informieren
+~ Mbuyi löst es auf seine Weise, vor versammelter Mannschaft. | cd+3 loy.mbuyi+12 g-3
+> Ellery damit konfrontieren | rL
+~ Er bedauert sehr. Am Montag ist es still. | cd+5 loy.ellery-20 know.ellery
+
+# z43 | Sonntag | cd | chain d=5 u
+Der Priester hat heute keine Straße genannt. Er hat sich selbst genannt. Morgen ist Montag, und die Kirche ist voll wie nie. Niemand will gehen.
+! Am Montag brennt die Kirche. | cd-10 mood-2 g-2
+> Die Kirche schützen | rM
+~ 70 Eine lange Nacht. Am Morgen singen sie. | cd+12 M+5 mood+2
+~ 30 Eine lange Nacht. | cd-5 M-6
+> Den Priester ausfliegen | c10
+~ Er will nicht. Man trägt ihn. Er verflucht uns bis Brüssel und lebt. | cd+4 S+2
+> Die Schützen bezahlen | c25 bl
+~ 65 Sie bleiben zu Hause. So einfach war es die ganze Zeit. | cd+5 g-2
+~ 35 Sie nehmen das Geld und kommen trotzdem. | cd-10 g-4
+
+# z51 | Das Buch der Witwen | us | after=110 d=6
+Die Witwen des Dienstes treffen sich jeden ersten Dienstag zum Kartenspielen. Sie haben begonnen, ihre Geschichten zu vergleichen. Aus neunzig halben Lügen wird allmählich eine ganze Wahrheit.
+! Sie schreiben sie auf. | g-5 >z52:30
+> Jede Rente erhöhen | c25
+~ Man bedankt sich und spielt weiter Karten. | S+2 M+2 >z52:45
+> Eine Agentin dazusetzen | rS
+~ 60 Sie verliert beim Kartenspiel und hört alles. Nach einem Monat bittet sie um Versetzung. | S-2 g+2 >z52:30
+~ 40 Sie haben es am ersten Abend gewusst und ihr absichtlich Unsinn erzählt. | g-3 >z52:30
+> Hingehen und Fragen beantworten | rL
+~ Drei Stunden. Manches sagst du zum ersten Mal laut. | S+5 M+5 g-2 >z52:60
+
+# z52 | Dienstag | us | chain d=6
+Die Witwen haben ein Manuskript. Vierhundert Seiten, kein böses Wort, nur Daten. Sie bringen es zuerst uns, aus Anstand, und fragen, ob etwas falsch sei. Es ist nichts falsch.
+! Es erscheint im Herbst, zu Recht. | g-9 mood-2
+> Zwei Seiten um Streichung bitten
+~ 75 Sie streichen sie. Auf diesen Seiten leben noch Menschen. | g-2 S+5 mood+1
+~ 25 Sie streichen sie und vermerken, dass wir darum baten. | g-6
+> Es als Denkmal drucken, auf unsere Kosten | c15
+~ Es liegt heute in jedem Büro des Dienstes. Man liest es nachts. | g-4 S+8 M+8 mood+3
+> Es verhindern | rS
+~ 40 Es gibt keinen Verlag. | g+2 S-8 M-8
+~ 60 Neunzig Witwen stehen vor dem Kapitol und lesen vor. | g-15 S-8 M-8 mood-5
+
+# y01 | Der Gefallen | us | mp d=6
+Jeder von euch hat denselben Brief erhalten: Ein früherer Minister bittet um einen kleinen Gefallen und verspricht jedem, es den anderen nicht zu sagen. Es geht um ein Visum, eine Akte und ein Schiff.
+! Er bekommt alles von jemand anderem. | g-3
+> Das Visum | rL
+~ Der Mann, der damit einreist, ist sein Sohn. Mehr war nicht daran. | L+3 s+10
+> Die Akte | rS
+~ 55 Sie beweist, dass er einmal etwas Anständiges tat. Er wollte sie seinen Enkeln zeigen. | S+3 mood+1
+~ 45 Er verkauft sie. | g-5 S-2
+> Das Schiff | rM
+~ 50 Es fährt leer nach Osten und kommt voll zurück. Man hätte fragen sollen. | M-3 g-4 s+20
+~ 50 Es rettet unterwegs Schiffbrüchige. Zufall. | M+4 mood+1
+
+# y02 | Die Uniform | de | mp d=6
+Ein deutscher Minister will unsere Soldaten beim Empfang nicht in Uniform sehen. Das Militär nennt es eine Beleidigung, die Leitung nennt es ein Protokoll. Der Minister entscheidet nächste Woche über unseren größten Stützpunkt.
+! Man kommt zu spät und in Zivil. | de-2 M-3
+> In Zivil | rL
+~ Der Minister ist entzückt. In den Kasernen nennt man dich anders. | de+7 M-7
+> In Uniform | rM
+~ 55 Er schluckt es. Man sieht ihm an, dass es nicht schmeckt. | de-4 M+7
+~ 45 Er verlässt den eigenen Empfang. | de-9 M+4
+> Nicht hingehen, aber mithören | rS
+~ Ohne uns spricht er über uns. Es ist lehrreich. | S+4 de-1 know.rottmar
+
+# y03 | Zwei Geiseln | lb | mp d=5 u
+Zwei unserer Leute sind in Beirut entführt worden, ein Soldat und ein Agent. Man lässt einen frei. Wir sollen sagen, welchen.
+! Man entscheidet ohne uns: keinen. | M-7 S-7 lb-3
+> Den Soldaten | rM
+~ Er kommt heim und fragt nach dem anderen. | M+5 S-9 spy-
+> Den Agenten | rS
+~ Er weiß, wo der andere ist. Man hat achtundvierzig Stunden. | S+4 M-5 lb-2
+> Beide kaufen | c50 rL
+~ 65 Es ist sehr teuer und sehr einfach. | M+5 S+5 lb+2
+~ 35 Man nimmt das Geld und lässt einen frei. Den Falschen gibt es nicht. | M-2 S-2
+> Nicht wählen
+~ 40 Man verliert die Geduld und beide, an unsere Leute, die sie seit gestern suchen. | M+9 S+9 lb-4
+~ 60 Man verliert die Geduld. | M-9 S-9 mood-3
+
+# y04 | Das Fenster | cn | mp d=5 u
+Für neun Minuten wird heute Nacht eine Tür in Pekings Verteidigungsministerium offen stehen. Das Militär will etwas hinaustragen, die Spionage etwas hineinlegen. Für beides reicht die Zeit nicht.
+! Die Tür schließt sich. |
+> Hinaustragen | rM
+~ 60 Ein Plan für den Fall, dass sie uns angreifen. Er ist gut. | M+9 cn-3 S-3
+~ 40 Der Plan ist ein Geschenk, für uns geschrieben. | M-4 S-3
+> Hineinlegen | rS
+~ 60 In Pekings Plan steht jetzt ein Fehler, der von uns ist. | S+9 cn-2 M-3
+~ 40 Am Morgen liegt unser Gerät auf Shens Schreibtisch. | S-6 know.shen
+> Die Tür schließen | rL
+~ Man lässt sie wissen, dass man es hätte tun können. | cn+6 e+4 M-3 S-3
+
+# y05 | Wer unterschreibt | us | mp d=6
+Ein Protokoll über eine missglückte Operation braucht eine Unterschrift. Wer unterschreibt, trägt die Verantwortung. Wer nicht unterschreibt, muss erklären, warum nicht.
+! Calloway unterschreibt für euch. | L-5 M-4 S-4
+> Die Leitung unterschreibt | rL
+~ Man notiert deinen Namen an zwei Stellen: im Protokoll und im Gedächtnis der Leute. | L-8 M+6 S+6
+> Das Militär unterschreibt | rM
+~ Kurz, leserlich, ohne Kommentar. | M-4 L+4 S+2
+> Die Spionage unterschreibt, mit Decknamen | rS
+~ 65 Niemand wird Herrn Falter je finden. | S+3 L-2 g+2
+~ 35 Calloway möchte Herrn Falter kennenlernen. | g-6 L-5
+> Alle unterschreiben
+~ Drei Namen nebeneinander. So etwas bewahrt man auf. | L-2 M+3 S+3 g+1
+
+# y06 | Das Geschenk aus Riad | sa | mp p=nawwar d=6
+Prinz Fahd schickt jedem von euch eine Uhr im Wert eines Hauses. Annehmen ist verboten, ablehnen beleidigend. Er wird beim nächsten Treffen auf eure Handgelenke sehen.
+! Niemand trägt sie. Er sieht es. | sa-6 loy.nawwar-12
+> Annehmen und melden | rL
+~ Sie liegen jetzt in einer Vitrine. Der Prinz findet das ehrenvoll. | sa+5 L+3
+> Tragen
+~ Er nickt dreimal. Calloway hat gute Augen. | sa+8 loy.nawwar+12 g-5
+> Untersuchen | rS
+~ 70 In jeder steckt ein Mikrofon. Man trägt sie ab jetzt sehr bewusst. | S+4 sa+3
+~ 30 Es sind nur Uhren. Jetzt sind sie zerlegt. | sa-5
+> Verkaufen, für die Kasse
+~ Der Käufer ist ein Cousin des Prinzen. | s+20 sa-7 loy.nawwar-15
+
+# y07 | Der Film | us | mp d=6
+Hollywood will einen Film über euch drehen. Das Militär will ihn heldenhaft, die Spionage will ihn falsch, und die Leitung will ihn verhindern. Der Regisseur fragt, wer ihm das Drehbuch zurückschickt.
+! Er dreht ohne euch. Er ist gut informiert. | g-6
+> Heldenhaft | rM
+~ Vierzigtausend Bewerbungen. Die Wahrheit kommt nicht vor. | M+7 mood+3 S-3
+> Falsch | rS
+~ Jeder Gegner der Welt lernt aus dem Film, wie wir angeblich arbeiten. | S+7 g+5 M-2
+> Verhindern | rL c15
+~ 50 Das Studio dreht etwas anderes. | g+4
+~ 50 Es gibt jetzt einen Film darüber, wie man ihn verhindern wollte. | g-8 mood-2
+
+# y08 | Die Stimme am Telefon | us | mp d=5 u
+Jemand ruft bei jedem von euch an, mit der Stimme eines der anderen, und gibt Befehle. Zwei davon wurden schon ausgeführt. Ein dritter läuft noch: Ein Team ist unterwegs und hält sich für beauftragt.
+! Das Team führt den Befehl aus. | g-8 M-4 S-3
+> Das Team zurückrufen | rM
+~ 60 Sie gehorchen, weil der Anrufer ein Wort nicht kannte, das nur einer von euch benutzt. | M+5 S+2
+~ 40 Sie halten dich für den Fälscher. | M-5 g-7
+> Die Stimme zurückverfolgen | rS
+~ 65 Sie kommt aus einem Rechenzentrum von Helix. | know.crewe know.crewe S+4 g-2
+~ 35 Während man sucht, ist das Team schneller. | g-8 S-2
+> Sich persönlich treffen, sofort | rL
+~ Ab heute habt ihr ein Losungswort. Das Team war zu weit weg. | g-5 L+2 M+2 S+2
