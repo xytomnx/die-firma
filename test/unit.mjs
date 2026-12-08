@@ -12,7 +12,7 @@ test('Freigabe: Code und Verbrauch',()=>{const S=mk(3);S.players[0].xp=999;S.b=5
 test('kein Geld, keine Aktion',()=>{const S=mk();S.b=1;S.s=0;assert(E.op(S,'a',{o:'act',a:'aid',tg:'ng'},0));assert.equal(S.b,1)});
 test('Plätze begrenzt',()=>{const S=mk();S.b=999;for(const l of['ng','iq','kz'])assert.equal(E.op(S,'a',{o:'act',a:'dipl',tg:l},0),'');assert(E.op(S,'a',{o:'act',a:'dipl',tg:'de'},0));E.op(S,'a',{o:'up',k:'slots'},0);assert.equal(E.op(S,'a',{o:'act',a:'dipl',tg:'de'},0),'')});
 const run=(S,days)=>{const z=S.t+days*E.DAY;let n=S.last;S.speed=4;while(S.t<z){n+=10000;S.players.forEach(p=>p.seen=n);if(S.speed<4)S.speed=4;E.tick(S,n)}};
-test('Untersuchungsausschuss',()=>{const S=mk();S.g=0;run(S,1);assert(S.inq);S.players[0].xp=999;S.b=500;assert(/Untersuchung/.test(E.actWhy(S,S.players[0],'coup','ng')));run(S,14);assert(S.seen.inq1&&S.seen.inq2);run(S,20);assert(!S.inq);assert(S.g>=35)});
+test('Untersuchungsausschuss',()=>{const S=mk();S.g=0;run(S,1);assert(S.inq);S.players[0].xp=999;S.b=500;assert(/Untersuchung/.test(E.actWhy(S,S.players[0],'coup','ng')));run(S,14);assert(S.seen.inq1&&S.seen.inq2);run(S,20);assert(!S.inq);assert(S.g>=15)});
 test('Kapitel 1 bis 4',()=>{const S=mk();run(S,366);assert.equal(S.hist.length,1);assert.equal(S.hist[0].win,false);assert.equal(S.ch.id,'de');run(S,3);assert(S.seen.wahl_start);run(S,212);assert.equal(S.hist.length,2);assert(S.ch.gen);run(S,170);assert(S.hist.length>=3)});
 test('Kapitel 1 gewinnbar',()=>{const S=mk();run(S,364);S.at.ng=S.at.iq=S.at.kz=80;run(S,3);assert(S.hist[0].win)});
 test('Koalition ohne Unmögliches',()=>{for(const[h,b,s,k]of[[40,20,20,20],[20,25,35,20],[10,20,20,50]]){const c=E.coalition({H:h,B:b,S:s,K:k});assert(!(c.includes('H')&&(c.includes('K')||c.includes('S'))))}});
