@@ -1,0 +1,316 @@
+# ca1 | Der Kandidat ohne Vergangenheit | @ | ch=wahl d=6
+In {L} führt ein Mann in den Umfragen, über den niemand etwas weiß. Keine Schule erinnert sich an ihn, kein Nachbar, kein Feind. Entweder ist er ein Wunder oder das Werk von Kollegen.
+! Das Wunder hält eine Rede. | @-5
+> Seine Herkunft suchen | rS c10
+~ 60 Moskau hat ihn vor zwölf Jahren erfunden. Nun weiß es auch {O}. | @+9 ru-4
+~ 40 Er ist wirklich nur ein Lehrer vom Land. Jetzt ist er ein beleidigter Lehrer. | @-5
+> Ihm eine Vergangenheit geben
+~ 55 Wir erfinden ihm einen Vater, einen Krieg und eine Schuld bei uns. | @+8 g-3
+~ 45 Jemand hat schon eine andere Vergangenheit hinterlegt. | @-4 g-4
+> Ihn treffen
+~ 50 Er fragt als Erstes, für wen du arbeitest. Man mag ihn sofort. | @+5 L+2
+~ 50 Er kommt nicht. | @-2
+
+# ca2 | Die Druckerei | @ | ch=wahl d=5
+Die Stimmzettel für {L} werden in einer einzigen Druckerei gedruckt. Der Besitzer hat Schulden und einen Schlüsselbund.
+! Er verkauft den Schlüsselbund. | @-6
+> Die Schulden übernehmen | c20 bl
+~ 65 Es gibt jetzt etwas mehr Stimmzettel als Wähler. | @+11 g-4
+~ 35 Er hat die Schulden schon bei anderen abbezahlt. | @-5 g-3
+> Die Druckerei schützen lassen
+~ Es wird eine saubere Wahl, jedenfalls an dieser Stelle. | @+3 g+3 L+2
+> Ein Feuer, drei Tage vor der Wahl | rM
+~ 50 Die Wahl wird verschoben. Wer vorne lag, liegt jetzt dahinter. | @+6 g-5
+~ 50 Der Nachtwächter wollte löschen. | @-7 g-9
+
+# ca3 | Die Stimme der Großmütter | @ | ch=wahl d=6
+In {L} entscheidet eine alte Radiosprecherin, was auf dem Land gewählt wird. Sie ist zweiundachtzig, unbestechlich und seit gestern heiser.
+! Sie wird gesund und sagt, was sie denkt. | @-3
+> Ihr den besten Arzt schicken | c4
+~ Sie dankt auf Sendung, mit Namen des Landes. Mehr war nicht nötig. | @+7
+> Sie vertreten lassen | rS
+~ 55 Die neue Stimme klingt ähnlich und denkt anders. | @+8 g-3
+~ 45 Die Großmütter merken es in der ersten Minute. | @-8
+> Sie interviewen lassen, was sie von uns hält
+~ Es war nicht schmeichelhaft, aber das Land hat gelacht und uns zum ersten Mal gemocht. | @+4 e+2
+
+# ca4 | Zwei Wochen vorher | @ | ch=wahl d=5 u
+Der Amtsinhaber in {L} will die Wahl absagen. Er ruft an und fragt, wie laut wir protestieren würden. Er schlägt vor: mittel.
+! Er sagt sie ab. | @-9 e-3
+> Laut
+~ 60 Er hält die Wahl ab und verliert sie. | @+7 L+4 g+2
+~ 40 Er sagt sie ab und uns auch. | @-10
+> Mittel
+~ Die Wahl findet im Herbst statt, oder im Winter. Er ist uns etwas schuldig. | @+6 g-4
+> Leise, und dafür etwas verlangen | rL
+~ Wir bekommen, was wir wollten. Man wird sich an unsere Stille erinnern. | @+12 g-8 mood-2
+
+# ca5 | Der Beobachter | @ | ch=wahl d=6
+Ein Wahlbeobachter in {L} hat gesehen, was unsere Leute tun. Er ist aus Norwegen und sehr gewissenhaft. Sein Bericht ist fertig. Er findet nur die Post nicht.
+! Er findet die Post. | @-7 g-8
+> Ihm zeigen, was die anderen tun
+~ 65 Der Bericht wird doppelt so lang und nennt uns erst auf Seite vierzig. | @+4 g-2
+~ 35 Er nennt uns weiterhin auf Seite eins. | g-7
+> Seinen Koffer verlieren | rS
+~ 60 Der Bericht liegt in einem Fundbüro in Panama. | g+1 S+1
+~ 40 Er hatte Durchschläge. | g-9 @-4
+> Den Leuten befehlen aufzuhören
+~ Es ist spät, aber sie hören auf. | @-3 g+5
+
+# cb1 | Der Geologe und die Karte | @ | ch=rohstoff d=6
+Ein Geologe hat in {L} ein Vorkommen gefunden, das alles verändert. Die Karte existiert zweimal. Eine hat er, eine liegt seit heute Nacht in Peking.
+! Peking liest schneller. | @-6 cn+2
+> Ihn die Karte falsch korrigieren lassen | c12
+~ 60 Peking bohrt jetzt vierzig Kilometer daneben. | @+7 cn-3
+~ 40 Er kann nicht lügen, jedenfalls nicht über Steine. | @-2
+> Sofort Land kaufen | c35 bl
+~ Auf dem Papier gehört der Hügel jetzt einer Firma für Gartenmöbel. | @+9
+> {L} die Wahrheit sagen | rL
+~ 55 Man ist dankbar und verlangt das Doppelte, von allen. | @+6 L+2
+~ 45 Man ruft Peking an, um zu vergleichen. | @-3
+
+# cb2 | Der Fluss | @ | ch=rohstoff d=6
+Seit dem Beginn des Abbaus in {L} ist ein Fluss gelb. Drei Dörfer trinken daraus. Unser Konzern sagt, er sei immer gelb gewesen.
+! Die Dörfer ziehen in die Hauptstadt und bringen Flaschen mit. | @-8 mood-1
+> Wasser liefern und reinigen | c30
+~ Es kostet, und es wirkt. | @+9 g+2
+> Den Konzern stützen | rS
+~ 50 Ein Gutachten beweist, dass Gelb eine natürliche Farbe ist. | @+2 s+20 g-4
+~ 50 Ein Kind stirbt. | @-11 g-7
+> Die Dörfer umsiedeln | rM
+~ Neue Häuser, ein anderer Fluss. Die Alten sterben im ersten Winter. | @+3 g-3 M-2
+
+# cb3 | Die Straße nach Norden | @ | ch=rohstoff d=6
+Peking baut in {L} eine Straße, Tag und Nacht, geschenkt. Sie führt genau dorthin, wo das Metall liegt, und danach geradewegs zum Hafen.
+! Die Straße ist fertig. | @-7 cn+3
+> Eine Eisenbahn versprechen | c40
+~ 70 Man will beides, und uns ein wenig mehr. | @+9
+~ 30 Versprechen kann man nicht befahren. | @-4
+> Die Brücke am dritten Kilometer | rM
+~ 60 Ein Hochwasser, sagt man. Es hatte nicht geregnet. | @+6 cn-4 g-4
+~ 40 Auf der Brücke standen Arbeiter. | @-8 g-8 cn-3
+> Sie bauen lassen und mitbenutzen
+~ Ein Vertrag, eine Schranke, zwei Kassen. | @+3 s+12 cn+2
+
+# cb4 | Der Minister hat zwei Stifte | @ | ch=rohstoff d=5 u
+Heute unterschreibt der Minister von {L} den Vertrag. Vor ihm liegen zwei Fassungen. Er hat beiden Seiten gesagt, es gebe nur eine.
+! Er unterschreibt die andere. | @-9
+> Mehr bieten, jetzt | c45
+~ 70 Er nimmt unseren Stift. | @+12
+~ 30 Er nimmt unseren Stift und ihr Geld. | @+3
+> Ihm zeigen, dass wir beide Fassungen haben | rS
+~ 60 Er wird rot, dann klug. | @+9 g-2
+~ 40 Er sagt die Zeremonie ab. | @-3
+> Den Saal räumen lassen: Bombenalarm | rM
+~ Zwei Wochen gewonnen. Es gab keine Bombe, und alle wissen es. | @+3 g-4
+
+# cb5 | Schmuggler | @ | ch=rohstoff d=6
+Ein Drittel des Metalls aus {L} verschwindet nachts über die Grenze, auf Mopeds. Es sind Tausende. Sie beliefern jeden, der zahlt, auch Ironvale.
+! Es wird die Hälfte. | @-3
+> Die Mopeds bezahlen | c18 bl
+~ Sie fahren jetzt für uns. Es ist die billigste Logistik der Welt. | @+6 s+15
+> Die Grenze schließen | rM
+~ 55 Das Metall bleibt im Land, der Hunger auch. | @+2 M+2 mood-1
+~ 45 Man schließt keine Grenze gegen Mopeds. | @-5 M-3
+> Lockhart zur Rede stellen
+~ Sie kauft künftig offiziell und lässt uns für die Verlegenheit bezahlen. | loy.lockhart-12 @+4 know.lockhart
+
+# cc1 | Der leere Stuhl | us | ch=verrat d=6
+Bei einer geheimen Besprechung waren sieben Personen im Raum. Zwei Stunden später kannte Moskau das Ergebnis. Sechs der sieben sind heute zur Arbeit gekommen.
+! Der siebte kommt am Nachmittag, mit Grippe. | g-3
+> Die sechs befragen | rS
+~ 60 Fünf schwitzen. Einer nicht. | prog+2 S-2
+~ 40 Alle schwitzen. Alle haben etwas zu verbergen, nur nicht das. | S-4
+> Den siebten besuchen
+~ 55 Er hat wirklich Grippe. Seine Frau hat ein zweites Telefon. | prog+2
+~ 45 Er hat wirklich Grippe. | prog+1
+> Den Raum untersuchen | c10
+~ 50 Im Lüftungsgitter sitzt ein Gerät, älter als der Verdacht. | prog+2 g+4
+~ 50 Nichts. | prog+1
+
+# cc2 | Die falsche Akte | us | ch=verrat d=6
+Um den Maulwurf zu finden, könnten wir sieben Versionen einer Lüge verteilen, jede ein wenig anders. Eine davon müsste so wichtig klingen, dass jemand dafür stirbt.
+! Der Maulwurf schläft ruhig. | g-3
+> Sieben harmlose Lügen
+~ Die vierte taucht in Moskau auf. Vier Leute haben sie gelesen. | prog+2
+> Sieben große Lügen | rS
+~ 60 Die zweite taucht auf. Nur einer hat sie gelesen. Ein Unschuldiger in Minsk wird dafür erschossen. | prog+4 S-3 g-2
+~ 40 Keine taucht auf. Er hat es gemerkt. | prog-1 S-3
+> Keine Lügen
+~ Man sollte Papier sparen. | S+2
+
+# cc3 | Ein alter Freund | us | ch=verrat mp d=6
+Die Spur führt zu einem Mann, der einem von euch einmal das Leben gerettet hat. Er bittet um eine Stunde, ehe ihr ihn verhaftet. Er sagt nicht, wofür.
+! Er nimmt sich die Stunde. Danach ist er fort. | prog-2 g-5
+> Ihm die Stunde geben | rM
+~ 50 Er ordnet seine Papiere und wartet an der Tür. | prog+3 M+4
+~ 50 Er nutzt sie. | prog-2 M-4
+> Sofort verhaften | rS
+~ 70 Er hatte das Telefon schon in der Hand. | prog+3 S+2 M-4
+~ 30 Er war es nicht. Er wollte seine Tochter anrufen. | prog+1 M-8 S-4
+> Mit ihm reden, allein | rL
+~ Er war es. Er nennt einen zweiten Namen und bittet, es kurz zu machen. | prog+3 L+2
+
+# cc4 | Die Frau im dritten Stock | us | ch=verrat d=6
+Eine Archivarin im dritten Stock lebt über ihre Verhältnisse. Sie hat geerbt, sagt sie. Es gibt keinen Toten.
+! Sie kauft ein Boot. | g-3
+> Ihr folgen | c8
+~ 60 Sie trifft jeden Donnerstag einen Mann, der Shen Muyaos Handschrift hat. | prog+2 know.shen
+~ 40 Sie spielt Karten. Sehr gut sogar. | prog+1
+> Sie umdrehen | rS
+~ 50 Ab jetzt liest Peking unsere Märchen. | prog+3 S+4 cn-2
+~ 50 Sie dreht sich zurück. | prog-1 g-4
+> Sie entlassen
+~ Es gibt einen Kuchen. Das Leck bleibt. | prog-1 S-2
+
+# cc5 | Die Liste wird kürzer | us | ch=verrat d=5 u
+Nur noch drei Namen. Einer davon ist dein eigener Sekretär, einer sitzt im Weißen Haus, einer ist seit letzter Nacht tot. Der Tote war der Hauptverdächtige.
+! Jemand wollte, dass ihr aufhört zu suchen. Ihr hört auf. | prog-2
+> Den Toten für schuldig erklären
+~ Der Fall ist geschlossen. Nachts klingelt ein Telefon in Moskau. | g+4 prog-3
+> Den Sekretär prüfen | rS
+~ 55 Er hat zwölf Jahre lang deinen Kalender verkauft. | prog+4 S-2
+~ 45 Er ist der Einzige, der dich nie belogen hat. Er kündigt. | prog+1 S-5
+> Im Weißen Haus fragen | rL
+~ 50 Thayer liefert ihn selbst aus, blass. | prog+4 loy.thayer-5
+~ 50 Thayer lässt dich nicht mehr hinein. | L-7
+
+# cd1 | Strafzölle | us | ch=wkrieg d=6
+{L} belegt alles, was wir verkaufen, mit Zöllen. Bauern in Iowa kippen Milch auf die Straße. Der Präsident will etwas zurückschlagen, das im Fernsehen gut aussieht.
+! Er nimmt, was ihm einfällt. | mood-4 @-3
+> Ihm ein gutes Ziel nennen | rL
+~ 65 Ein Luxusgut, ein Oligarch, ein Aufschrei. | prog+1 L+3 @-2
+~ 35 Das Ziel gehört einem Freund von Ellery. | L-3 loy.ellery-10
+> Die Bauern entschädigen | c35
+~ Die Milch fließt wieder in Tanks. | mood+4
+> Die Häfen von {L} lahmlegen | rS
+~ 55 Ein Rechenfehler, weltweit. Kein Kran bewegt sich. | prog+2 @-4 g-4
+~ 45 Auch in New York bewegt sich kein Kran. | mood-4 g-5
+
+# cd2 | Die Überläuferin aus der Zentralbank | @ | ch=wkrieg d=6
+Eine Frau aus der Zentralbank von {L} will uns zeigen, wo die Reserven wirklich liegen. Sie verlangt, dass wir danach nicht auf die Sparkonten ihrer Eltern schießen. So nennt sie es.
+! Sie überlegt es sich. | prog-1
+> Versprechen und halten
+~ Es dauert länger, aber es trifft die Richtigen. | prog+2 S+2
+> Versprechen und brechen | rS
+~ 60 Vor den Banken stehen Menschen, darunter zwei alte. | prog+4 g-4 @-6 S-4
+~ 40 Sie hatte ein zweites Konto genannt, zur Probe. | g-5 prog-1
+> Ablehnen | rL
+~ Im Haus hält man dich für weich. | L+3 prog-1
+
+# cd3 | Das Werk in der Wüste | us | ch=wkrieg d=6 p=crewe
+{L} hat ein Bauteil vergiftet, das in jedem Helix-Gerät steckt. In dreißig Tagen schalten sie sich ab. Crewe will es geheim halten, bis er eine Lösung hat. Er hat keine.
+! Sie schalten sich ab. | mood-7 loy.crewe-15
+> Öffentlich warnen | rL
+~ Helix verliert die Hälfte seines Werts. Krankenhäuser verlieren nichts. | mood-2 loy.crewe-30 L+4 g+3
+> Crewe Zeit geben | rS
+~ 50 Er findet sie am achtundzwanzigsten Tag. | loy.crewe+25 S+3
+~ 50 Er findet sie am einunddreißigsten. | mood-7 g-5
+> Dasselbe zurücktun | rM
+~ 65 Auch in {L} gehen Lichter aus. Man telefoniert. | prog+3 @-3
+~ 35 Man telefoniert nicht. | prog+1 mood-5 @-6
+
+# cd4 | Ein Angebot aus Genf | ch | ch=wkrieg d=6
+Ein Schweizer Bankier überbringt ein Angebot von {L}: Frieden, sofort, zu schlechten Bedingungen für uns und etwas schlechteren für sie. Niemand sonst weiß davon.
+! Das Angebot verfällt. Es wird keines mehr geben. | prog-1 mood-2
+> Annehmen | rL
+~ Beide Seiten nennen es Sieg. Die Märkte glauben beiden. | prog+3 mood+4 e-4 @+8
+> Es veröffentlichen
+~ {L} steht als Bittsteller da. Der Bankier verliert seine Lizenz. | prog+2 @-6 ch-4 e+3
+> Nachverhandeln | c10
+~ 55 Etwas bessere Bedingungen. | prog+3 @+4
+~ 45 Man hat uns für klüger gehalten. | @-3
+
+# ce1 | Der Kommandant ist neunzehn | @ | ch=stell d=6
+Unser bester Kommandant in {L} ist neunzehn Jahre alt und hat vier Siege in Folge errungen. Er nimmt keine Gefangenen. Auf unseren Bildern sieht man, warum.
+! Er siegt ein fünftes Mal. | prog+1 g-5
+> Ihn ablösen | rM
+~ Seine Männer gehen mit ihm. | prog-1 g+3 M+2
+> Ihn ausbilden | c20 rM
+~ 55 Er lernt schnell, auch das Aufhören. | prog+2 @+3
+~ 45 Er lernt nur das Gewinnen. | prog+2 g-6 @-3
+> Wegsehen
+~ Der Krieg läuft gut. Man sollte die Bilder löschen. | prog+2 g-5 S-3
+
+# ce2 | Die andere Seite zahlt besser | @ | ch=stell d=5 u
+In {L} wechselt über Nacht eine ganze Einheit die Front. Sie nimmt unsere Waffen mit, unsere Funkgeräte und unseren Verbindungsmann. Ihr Anführer sagt am Telefon einen Preis.
+! Die Einheit schießt ab Montag auf uns. | prog-2 @-3
+> Zahlen | c30 bl
+~ 65 Sie kommt zurück, samt Verbindungsmann. | prog+1
+~ 35 Sie kommt zurück, um mehr zu verlangen. | prog-1
+> Die Funkgeräte mithören | rS
+~ Wir hören jetzt die andere Seite, laut und deutlich. | prog+2 S+3
+> Ein Exempel | rM a
+~ 60 Ein Lager, eine Nacht. Niemand wechselt mehr die Seiten. | prog+3 g-7 M+3
+~ 40 Der Verbindungsmann war noch dort. | prog+1 M-7 S-6
+
+# ce3 | Das Krankenhaus | @ | ch=stell d=5
+Die Gegenseite in {L} hat ihre Zentrale unter einem Krankenhaus. Das ist gesichert. Gesichert ist auch, dass über ihr einhundertsechzig Menschen liegen.
+! Die Zentrale plant weiter. | prog-1
+> Nicht angreifen
+~ Man gewinnt so keinen Krieg. Man verliert so auch etwas anderes nicht. | prog-1 g+4 M-3 mood+2
+> Das Krankenhaus evakuieren lassen, dann angreifen | rM
+~ 60 Als es leer ist, ist es ganz leer. Aber sie haben Wochen verloren. | prog+1 @+4
+~ 40 Jemand nutzt die Evakuierung als Schild. Es gibt Bilder. | prog-1 g-6
+> Angreifen | rM a
+~ Die Zentrale ist zerstört. Man zeigt die Betten. | prog+4 g-16 mood-7 @-10 M-5
+
+# ce4 | Der Friede der Mütter | @ | ch=stell d=6
+In {L} haben sich Mütter beider Seiten auf eine Brücke gesetzt, dreihundert Frauen, seit vier Tagen. Solange sie dort sitzen, kann niemand hinüber. Unsere Seite müsste morgen hinüber.
+! Am fünften Tag wird geschossen. Niemand weiß, von wem. | @-6 g-4 mood-3
+> Warten
+~ 50 Auch die andere Seite wartet. Aus vier Tagen werden zwanzig. Es wird verhandelt. | @+10 prog-1 mood+3
+~ 50 Die andere Seite geht durch den Fluss. | prog-2 @-3
+> Eine andere Brücke suchen | c15 rM
+~ Sie ist schlechter und kostet Zeit und Männer. | prog+1 @+3
+> Mit den Müttern reden | rL
+~ Sie wollen ihre Söhne. Es sind Namen auf einer Liste, und wir haben die Liste. Man tauscht. | @+9 prog+1 L+3
+
+# cf1 | Die erste Lieferung | us | ch=leak u d=5
+Auf einer Seite im Netz erscheinen die ersten tausend Dokumente. Es sind die langweiligen. Wer sie veröffentlicht, weiß, dass die langweiligen Angst vor den anderen machen.
+! Die anderen kommen. | g-9
+> Die Seite abschalten | rS
+~ 45 Für drei Tage. | g+3
+~ 55 Am Abend gibt es neun Kopien. | g-5
+> Alle Betroffenen warnen | c25
+~ Als die nächsten kommen, ist niemand mehr dort, wo er stand. | g+6 S+6
+> Selbst falsche Dokumente daruntermischen | rS c15
+~ 65 Niemand weiß mehr, was stimmt. Wir auch nicht immer. | g+8 S-2
+~ 35 Die Fälschungen sind besser geschrieben als die Originale. Das fällt auf. | g-6
+
+# cf2 | Der Veröffentlicher | at | ch=leak d=6
+Der Mann hinter der Veröffentlichung lebt in einem Wiener Hotelzimmer, isst Äpfel und glaubt an die Wahrheit. Er hat eine Tochter, zwei Pässe und keine Angst. Theodor Kralik kennt den Portier.
+! Er veröffentlicht weiter. | g-6
+> Mit ihm verhandeln
+~ 55 Er schwärzt die Namen der Lebenden. Mehr will er nicht versprechen. | g+6 S+5
+~ 45 Er veröffentlicht das Gespräch. | g-6
+> Wien bitten, ihn auszuweisen | rL
+~ 60 Er sitzt jetzt in Reykjavík. Dort ist das Netz schneller. | at+2 g-2
+~ 40 Wien weigert sich. | at-4
+> Ihn verschwinden lassen | rM a
+~ 35 Ein Apfel auf dem Nachttisch, ein offenes Fenster. Die Seite ist still. | g+10 at-6 S-5
+~ 65 Für diesen Fall war alles vorbereitet. Es erscheint auf einmal, vollständig. | g-25 at-12 mood-5
+
+# cf3 | Was auf Seite 40.000 steht | us | ch=leak d=6
+In den noch unveröffentlichten Papieren steht, dass ein früherer Präsident eine Operation gegen einen Verbündeten genehmigt hat. Der frühere Präsident lebt und ist sehr beliebt.
+! Das Land erfährt es beim Abendessen. | g-7 mood-5 gb-6
+> Es ihm sagen
+~ 60 Er gibt es selbst zu, in einem Fernsehsessel. Man liebt ihn noch mehr. | g+5 mood+1 gb-3
+~ 40 Er sagt, es sei dein Vorgänger gewesen. | g-3 S-3
+> Dem Verbündeten vorher Bescheid geben | rL
+~ Penhall schweigt lange. Dann sagt er: Wir wussten es. | gb+4 loy.penhall+10 g+3
+> Die Seite fälschen, ehe sie erscheint | rS
+~ 50 Darauf steht jetzt ein Reisebericht aus dem Jahr 1981, ordentlich gestempelt. | g+7
+~ 50 Der Veröffentlicher hat die Prüfsumme. | g-9
+
+# cf4 | Die Übersetzerin der Akten | de | ch=leak d=6
+In Hamburg übersetzt eine Studentin die Papiere, freiwillig, jede Nacht. Sie hat dabei etwas gefunden, das uns entgangen ist: Das Leck stammt aus einem Drucker, der nicht uns gehört.
+! Sie schreibt eine Hausarbeit darüber. Niemand liest sie. | g-2
+> Sie anrufen
+~ 65 Sie ist erschrocken und erklärt es uns. Der Drucker steht bei Helix. | g+9 know.crewe know.crewe
+~ 35 Sie legt auf und zieht um. | g-4 de-2
+> Den Drucker finden | rS c10
+~ 70 Er steht bei Helix, in einem Raum ohne Nummer. | g+8 know.crewe loy.crewe-10
+~ 30 Er wurde gestern verschrottet. | g+1
+> Siebold auf sie aufmerksam machen
+~ Er lädt sie vor. Sie nimmt einen Anwalt mit und danach eine Kamera. | de-4 g-3

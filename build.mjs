@@ -1,7 +1,8 @@
 import fs from 'fs';import esbuild from 'esbuild';
 const isP=process.argv.includes('--check');
 export function parseFx(s){const f={};for(const t of(s||'').trim().split(/\s+/).filter(Boolean)){let m;
- if(m=t.match(/^(g|e|b|s|x|L|M|S|oil|mood)([+-]\d+)$/))f[m[1]]=+m[2];
+ if(m=t.match(/^@([+-]\d+)$/))(f.at||={})['@']=+m[1];
+ else if(m=t.match(/^(g|e|b|s|x|prog|L|M|S|oil|mood)([+-]\d+)$/))f[m[1]]=+m[2];
  else if(m=t.match(/^p([HBSK])([+-]\d+)$/))(f.pt||={})[m[1]]=+m[2];
  else if(m=t.match(/^([a-z]{2})([+-]\d+)$/))(f.at||={})[m[1]]=+m[2];
  else if(m=t.match(/^loy\.(\w+?)([+-]\d+)$/))(f.loy||={})[m[1]]=+m[2];
