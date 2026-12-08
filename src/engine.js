@@ -195,7 +195,7 @@ function step(S){// alles Fällige zum Zeitpunkt S.t
  S.appr=S.appr.filter(a=>a.st!=='done'&&!(a.st==='no'&&a.t<S.t-20*DAY));
  if(S.t>=S.nextEv)spawn(S);month(S);inquiry(S);if(S.t>=S.ch.end)endChapter(S);checkSecrets(S)}
 export const onlineIds=(S,now)=>S.players.filter(p=>now-p.seen<ONLINE).map(p=>p.id);
-export function tick(S,now){const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
+export function tick(S,now){S.seq=(S.seq||0)+1;const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
  if(now-S.last>ONLINE)S.last=now;let dt=cl(now-S.last,0,15e3);S.last=now;if(!on.length)return;
  let left=dt*S.speed*RATE;const H=DAY/4;while(left>0){const v0=S.speed,d=Math.min(left,H);S.t+=d;left-=d;step(S);if(S.speed<v0)left*=S.speed/v0}}
 
@@ -224,7 +224,7 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
  return'Unbekannter Befehl'}
 // Was ein Spieler sehen darf
 export function view(S,pid,now){const me=P(S,pid),on=onlineIds(S,now);
- return{code:S.code,t:S.t,speed:S.speed,v5:S.v5,b:Math.round(S.b),s:Math.round(S.s),e:Math.round(S.e),g:Math.round(S.g),st:{L:S.L,M:S.M,S:S.S},oil:S.oil,
+ return{code:S.code,seq:S.seq||0,t:S.t,speed:S.speed,v5:S.v5,b:Math.round(S.b),s:Math.round(S.s),e:Math.round(S.e),g:Math.round(S.g),st:{L:S.L,M:S.M,S:S.S},oil:S.oil,
  at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),spies:S.spies,firms:S.firms,up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
  msg:S.msg.filter(m=>!m.to||m.to===pid||m.by===pid),led:S.led.slice(-50),log:S.log.slice(-90),ch:{land:S.ch.land,n:S.ch.n,k:S.ch.k,start:S.ch.start,end:S.ch.end,pr:chapterProg(S)},hist:S.hist||[],inq:S.inq,fl:S.fl,resl:S.resl||[],
  players:S.players.map(p=>({id:p.id,name:p.name,roles:p.roles,rank:rankOf(p),on:on.includes(p.id)})),

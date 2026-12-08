@@ -18,7 +18,7 @@ let V=null,recv=0,tok=null,local=null,busy=false,pollT,fails=0;
 const now=()=>Date.now();
 const gt=()=>V?V.t+(document.hidden?0:Math.min(12e3,now()-recv)*V.speed*E.RATE):0;
 async function post(b){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b)});if(!r.ok&&r.status>=500)throw Error('server');return r.json()}
-function take(v){const first=!V;const old=V;V=v;recv=now();if(first)startGame();else{news(old,v)}render()}
+function take(v){const first=!V;if(V&&V.code===v.code&&v.seq<V.seq)return;const old=V;V=v;recv=now();if(first)startGame();else{news(old,v)}render()}
 async function cmd(c,quiet){if(local){E.op(local,'me',{o:'ping'},now());E.tick(local,now());const e=c?E.op(local,'me',c,now()):'';ls.set('solo',local);take(E.view(local,'me',now()));if(e&&!quiet)toast(e);return!e}
  const t0=tok;try{const r=await post({o:'cmd',token:tok,c});if(t0!==tok)return false;fails=0;if(r.out){forget(tok);leave();return false}if(r.v)take(r.v);if(r.err&&!quiet)toast(r.err);return!r.err}catch{if(++fails===2||!quiet)toast('Keine Verbindung. Ich versuche es weiter.');return false}}
 function loop(){clearTimeout(pollT);if(!V)return;pollT=setTimeout(async()=>{if(!document.hidden&&!busy){busy=true;await cmd(null,true);busy=false}loop()},local?1000:4000)}
