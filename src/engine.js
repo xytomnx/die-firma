@@ -181,7 +181,7 @@ function step(S){// alles Fällige zum Zeitpunkt S.t
  if(S.t>=S.nextEv)spawn(S);month(S);inquiry(S);if(S.t>=S.ch.end)endChapter(S);checkSecrets(S)}
 export const onlineIds=(S,now)=>S.players.filter(p=>now-p.seen<ONLINE).map(p=>p.id);
 export function tick(S,now){const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
- let dt=cl(now-S.last,0,15e3);S.last=now;if(!on.length)return;
+ if(now-S.last>ONLINE)S.last=now;let dt=cl(now-S.last,0,15e3);S.last=now;if(!on.length)return;
  let left=dt*S.speed*RATE;const H=DAY/4;while(left>0){const v0=S.speed,d=Math.min(left,H);S.t+=d;left-=d;step(S);if(S.speed<v0)left*=S.speed/v0}}
 
 // ---------- Befehle ----------
@@ -189,8 +189,8 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
  switch(c.o){
  case'speed':{const v=+c.v;if(![0,.5,1,2,3,4,5].includes(v))return'Ungültig';if(v===5){const on=onlineIds(S,now);if(on.length<2)return'5x geht nur, wenn mindestens zwei online sind';if(!S.v5.includes(pid))S.v5.push(pid);if(on.every(i=>S.v5.includes(i))){S.speed=5;log(S,'Alle stimmen zu. Die Zeit läuft fünffach.')}else log(S,`${p.name} möchte auf 5x beschleunigen.`);return''}
   if(S.speed!==v)S.v5=[];S.speed=v;return''}
- case'act':{const w=actWhy(S,p,c.a,c.tg||'?');if(w)return w;if(S.appr.filter(x=>x.by===pid&&x.st==='wait').length>=4)return'Zu viele offene Freigaben';if(actNeeds(S,p,c.a))request(S,p,{k:'act',a:c.a,tg:c.tg,role:ACTS[c.a].role});else startAct(S,p,c.a,c.tg);return''}
- case'opt':{const e=EV[c.e],o=e?.o[c.i];if(!o||!S.evs.some(v=>v.id===c.e))return'Das Ereignis ist vorbei';const w=optWhy(S,o);if(w)return w;if(S.appr.some(x=>x.k==='opt'&&x.e===c.e&&x.st==='wait'))return'Dazu läuft schon eine Freigabe';if(optNeeds(S,p,o))request(S,p,{k:'opt',e:c.e,i:c.i,role:o.r||'L'});else doOpt(S,p,e,c.i);return''}
+ case'act':{if(!Object.hasOwn(ACTS,c.a)||!Object.hasOwn(ACTS[c.a].t==='p'?PERSONS:LANDS,c.tg||''))return'Unbekanntes Ziel';const w=actWhy(S,p,c.a,c.tg||'?');if(w)return w;if(S.appr.filter(x=>x.by===pid&&x.st==='wait').length>=4)return'Zu viele offene Freigaben';if(actNeeds(S,p,c.a))request(S,p,{k:'act',a:c.a,tg:c.tg,role:ACTS[c.a].role});else startAct(S,p,c.a,c.tg);return''}
+ case'opt':{const e=Object.hasOwn(EV,c.e)?EV[c.e]:null,o=e?.o[c.i];if(!o||!S.evs.some(v=>v.id===c.e))return'Das Ereignis ist vorbei';const w=optWhy(S,o);if(w)return w;if(S.appr.some(x=>x.k==='opt'&&x.e===c.e&&x.st==='wait'))return'Dazu läuft schon eine Freigabe';if(optNeeds(S,p,o))request(S,p,{k:'opt',e:c.e,i:c.i,role:o.r||'L'});else doOpt(S,p,e,c.i);return''}
  case'appr':{const x=S.appr.find(x=>x.id===c.id);if(!x||x.st==='done')return'Nicht mehr offen';
   if(c.d==='ok'||c.d==='no'){if(x.to!==pid||x.st!=='wait')return'Nicht deine Entscheidung';if(c.d==='no'){x.st='no';x.t=S.t;track(S,pid,'deny');log(S,`${p.name} verweigert ${P(S,x.by).name} die Freigabe.`);return''}return grant(S,x,pid)}
   if(x.by!==pid)return'Nicht deine Anfrage';
@@ -199,11 +199,11 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
   if(c.d==='code'){if(p.codes<1)return'Keine Codes mehr in diesem Jahr';const w=grant(S,x,'code');if(w)return w;p.codes--;track(S,pid,'code');log(S,`${p.name} hat den eigenen Freigabecode benutzt.`,'!');return''}
   if(c.d==='cancel'){x.st='done';return''}return'Ungültig'}
  case'msg':{const x=String(c.x||'').trim().slice(0,300);if(!x)return'Leer';if(c.to&&!oth.some(o=>o.id===c.to))return'Unbekannt';S.msg.push({id:nid(S),t:S.t,by:pid,to:c.to||'',x});if(S.msg.length>120)S.msg.shift();return''}
- case'up':{const u=UPS[c.k];if(!u)return'Unbekannt';const n=S.up[c.k];if(n>=u.max)return'Voll ausgebaut';if(S.b<u.c[n])return'Zu wenig Geld';S.b-=u.c[n];led(S,u.n,-u.c[n],'b',p.name);S.up[c.k]++;log(S,`${p.name} baut aus: ${u.n}, Stufe ${n+1}.`);return''}
- case'spymove':{const s=S.spies.find(s=>s.id===c.id);if(!s)return'Unbekannt';if(s.busy>S.t)return'Im Einsatz';if(!LANDS[c.l]||c.l==='us')return'Nicht möglich';s.land=c.l;s.busy=S.t+2*DAY;return''}
+ case'up':{const u=Object.hasOwn(UPS,c.k)&&UPS[c.k];if(!u)return'Unbekannt';const n=S.up[c.k];if(n>=u.max)return'Voll ausgebaut';if(S.b<u.c[n])return'Zu wenig Geld';S.b-=u.c[n];led(S,u.n,-u.c[n],'b',p.name);S.up[c.k]++;log(S,`${p.name} baut aus: ${u.n}, Stufe ${n+1}.`);return''}
+ case'spymove':{const s=S.spies.find(s=>s.id===c.id);if(!s)return'Unbekannt';if(s.busy>S.t)return'Im Einsatz';if(!Object.hasOwn(LANDS,c.l)||c.l==='us')return'Nicht möglich';s.land=c.l;s.busy=S.t+2*DAY;return''}
  case'spypay':{const s=S.spies.find(s=>s.id===c.id);if(!s)return'Unbekannt';if(S.b<5)return'Zu wenig Geld';S.b-=5;led(S,'Prämie für '+s.n,-5,'b',p.name);s.loy=cl(s.loy+18);return''}
  case'tapp':{if(S.up.tech<2)return'Braucht Technik Stufe 2';const t=oth.find(o=>o.id===c.id);if(!t)return'Unbekannt';if(S.s<15)return'Kostet 15 Mio. Schwarzgeld';S.s-=15;led(S,'Ungenannter Zweck',-15,'s');const m=secOf(t),ms=S.msg.filter(x=>x.to&&x.to!==pid&&x.by!==pid&&(x.by===t.id||x.to===t.id)).slice(-3);p.tap={t:S.t,n:t.name,x:m?m[0]:'Kein laufender Auftrag.',m:ms.map(x=>P(S,x.by).name+': '+x.x)};if(rnd(S)<.3)S.msg.push({id:nid(S),t:S.t,by:'sys',to:t.id,x:'Deine Leitung war heute gestört. Jemand hat mitgehört.'});return''}
- case'roles':{const rs=(c.r||[]).filter(r=>ROLES[r]);if(!rs.length)return'Wähle eine Rolle';if(rs.some(r=>oth.some(o=>own(o,r))))return'Rolle ist vergeben';p.roles=rs;if(!p.sec||!rs.includes(p.sec.r))giveSecret(S,p);return''}
+ case'roles':{const rs=(Array.isArray(c.r)?c.r:[]).filter((r,i,a)=>['L','M','S'].includes(r)&&a.indexOf(r)===i);if(!rs.length)return'Wähle eine Rolle';if(rs.some(r=>oth.some(o=>own(o,r))))return'Rolle ist vergeben';p.roles=rs;if(!p.sec||!rs.includes(p.sec.r))giveSecret(S,p);return''}
  case'ping':return''}
  return'Unbekannter Befehl'}
 // Was ein Spieler sehen darf

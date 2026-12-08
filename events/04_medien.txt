@@ -1,0 +1,262 @@
+# m01 | Das Foto von dir | us | p=whitlock d=5
+Dana Whitlock hat ein Bild von dir. Du steigst in Wien aus einem Wagen, neben einem Mann, der offiziell tot ist. Sie fragt höflich, ob du es kommentieren möchtest.
+! Es erscheint mit der Frage als Überschrift. | g-8
+> Den toten Mann wieder sterben lassen | rM
+~ 60 Als sie nachforscht, findet sie ein Grab. | g+3
+~ 40 Sie findet ein Grab und einen Friedhofsgärtner, der redet. | g-8
+> Sie um eine Woche bitten
+~ 50 Sie gibt sie dir. Niemand weiß, warum. | g-1 loy.whitlock+8
+~ 50 Sie gibt dir eine Stunde. | g-6
+> Dasselbe Bild mit zwanzig anderen Männern verbreiten | rS c12
+~ Nach drei Tagen glaubt niemand mehr irgendeinem Bild. | g+2 mood-2
+
+# m02 | Verlag zu verkaufen | us | p=whitlock d=7
+Dana Whitlocks Verlag steht vor dem Verkauf. Eine unserer Tarnfirmen könnte bieten. Wir würden die Zeitung besitzen, die uns jagt. Wird das bekannt, wäre es das Ende.
+! Ein Milliardär kauft sie, der uns nicht mag. | g-3
+> Kaufen | c50 bl
+~ 65 Der neue Eigentümer wünscht sich mehr Sport. | g+12 loy.whitlock-15 +verlag
+~ 35 Whitlock recherchiert als Erstes ihren neuen Eigentümer. | g-14 +verlag
+> Crewe kaufen lassen
+~ Er kauft und verändert zunächst nichts. Das sagt er jedenfalls. | loy.crewe+10 g+3
+> Die Finger davon lassen
+~ Eine freie Presse ist lästig. Sie ist auch die Einzige, die Calloway glaubt. | g+1 L+2
+
+# m03 | Die Redaktion kündigt | us | if=verlag d=5
+Vierzig Redakteure der Zeitung, die uns heimlich gehört, wollen kündigen. Sie ahnen etwas. Whitlock führt sie an. Sie haben noch keinen Beweis, aber vierzig Gehirne.
+! Sie gründen eine neue Zeitung. Die erste Ausgabe handelt von uns. | g-12 -verlag
+> Die Zeitung freigeben | rL
+~ Sie gehört jetzt einer Stiftung. Whitlock bleibt misstrauisch und beschäftigt. | g+5 s-20 -verlag
+> Alle Gehälter verdoppeln | c25
+~ 55 Siebenundzwanzig bleiben. | g+3
+~ 45 Auch das schreiben sie auf. | g-7
+> Die Zeitung schließen
+~ Vierzig arbeitslose Journalisten mit sehr viel Zeit. | g-5 mood-3 -verlag
+
+# m04 | Vauquels Koffer | fr | p=vauquel d=6
+Claire Vauquel hat bei drei Anwälten Kopien hinterlegt, falls ihr etwas zustößt. Wir kennen zwei der drei. Solange der dritte unbekannt ist, ist sie der sicherste Mensch Europas.
+! Sie hinterlegt eine vierte. | g-2
+> Den dritten Anwalt suchen | c14 rS
+~ 60 Er sitzt in Nikosia. Despina Ioannou hat ihn empfohlen. | know.ioannou know.vauquel S+3
+~ 40 Während wir suchen, sucht sie uns. | g-5
+> Ihr eine exklusive Wahrheit anbieten
+~ Sie nimmt sie. Ein Jahr lang schreibt sie über andere. | g+6 loy.vauquel+18 ru-3
+> Sie in Ruhe lassen
+~ Es fällt schwer, nichts zu tun. | g+1
+
+# m05 | Die Feindin | fr | if=vauquelfeind p=vauquel d=5 u
+Claire Vauquel weiß, dass du ihren Bruder erwähnt hast. Er ist in seiner Zelle zusammengeschlagen worden. Wir waren es nicht. Sie wird das nicht glauben, und übermorgen spricht sie vor dem Europaparlament.
+! Sie spricht. Siebenhundert Menschen stehen auf. | g-15 fr-12 de-5 -vauquelfeind
+> Ihren Bruder freibekommen | c25
+~ 65 Er steht am Flughafen, als sie den Saal betritt. Sie ändert die Rede. | g-2 loy.vauquel+40 ma-4 -vauquelfeind
+~ 35 Marokko lässt sich nicht kaufen, diesmal. | g-13 ma-6 -vauquelfeind
+> Den Beweis liefern, dass wir es nicht waren | rS
+~ 50 Sie liest ihn und ist zum ersten Mal unsicher. | g-4 loy.vauquel+10 -vauquelfeind
+~ 50 Sie liest ihn und lacht. | g-13 -vauquelfeind
+> Das Parlament beschäftigen: eine Bombendrohung | rM a
+~ 40 Der Saal ist leer. Sie spricht auf der Straße, zu wenigen. | g-5 -vauquelfeind
+~ 60 Der Anruf wird zurückverfolgt. | g-22 fr-15 de-8 -vauquelfeind
+
+# m06 | Dokumentarfilm | gb | d=6
+Ein Londoner Filmemacher dreht seit drei Jahren über uns. Er hat Interviews, die es nicht geben dürfte. Sein Geld ist alle. Er sucht einen Geldgeber und fragt ausgerechnet eine unserer Firmen.
+! Ein Streamingdienst rettet ihn. | g-9
+> Finanzieren und mitreden | c18
+~ 65 Aus der Anklage wird ein Rätsel. | g+4 S+2
+~ 35 Er merkt, wem die Firma gehört. Das ist jetzt seine letzte Szene. | g-12
+> Alle Rechte kaufen und wegsperren | c35
+~ Er ist reich und unglücklich. | g+3 gb-2
+> Ihn scheitern lassen
+~ Er stellt das Rohmaterial ins Netz, sechzig Stunden. Niemand sieht alle sechzig. | g-4
+
+# m07 | Der falsche Präsident | us | p=crewe d=4 u
+Ein Video zeigt den Präsidenten, wie er den Krieg erklärt. Es ist gefälscht, perfekt, und Crewes Plattform hat es an neunzig Millionen Menschen verteilt. An drei Grenzen gehen Truppen in Stellung.
+! Es fallen Schüsse, bevor jemand dementiert. | M-6 pk-5 in-5 mood-5 oil+8
+> Crewe zwingen, alles abzuschalten | rL
+~ Für vierzig Minuten ist das Netz still. | mood-2 loy.crewe-15 L+4
+> Die Generäle persönlich anrufen | rM
+~ 70 Drei Anrufe, drei Männer, die den Finger vom Knopf nehmen. | M+7 e+3
+~ 30 Einer geht nicht ans Telefon. | M-4 oil+6 ge-4
+> Laufen lassen und sehen, wer sich bewegt | rS
+~ Wir wissen jetzt, wer vorbereitet war. | know.strugan know.shen S+4 mood-5 g-3
+
+# m08 | Hutchens hat eine Quelle | us | p=hutchens d=6
+Der Abgeordnete Hutchens liest im Kongress aus geheimen Dossiers vor. Die Hälfte stimmt. Er weiß selbst nicht, welche. Seine Anhänger nennen ihn mutig.
+! Die Hälfte, die stimmt, bleibt hängen. | g-7
+> Ihm Unsinn zuspielen | rS
+~ 70 Er liest vor, dass das Wetter uns gehört. Danach lachen alle, auch über den Rest. | g+7
+~ 30 Er prüft diesmal nach. | g-4 loy.hutchens-5
+> Seine Spielschulden kaufen | c10
+~ Er spricht jetzt über Landwirtschaft. | g+5 loy.hutchens+15
+> Seine Quelle suchen | c8
+~ 60 Es ist ein Mitarbeiter von Ellery. | know.ellery know.hutchens
+~ 40 Es ist ein Automat in St. Petersburg. | ru-2 g+2
+
+
+# m10 | Schulaufsatz | us | d=6
+Ein vierzehnjähriges Mädchen aus Iowa hat für die Schule öffentliche Flugdaten ausgewertet und drei unserer geheimen Basen gefunden. Sie hat eine Eins bekommen. Die Lehrerin will den Aufsatz einschicken.
+! Er gewinnt einen Preis. | g-6
+> Die Basen verlegen | c35
+~ Als der Aufsatz erscheint, stimmt er nicht mehr. | g+4
+> Das Mädchen einladen
+~ Sie bekommt eine Führung und eine Mütze. Sie versteht mehr, als sie sagt. | g+2 L+2 S+2
+> Die Lehrerin unter Druck setzen | rS
+~ 45 Der Aufsatz verschwindet. | g+1 mood-1
+~ 55 Die Lehrerin ruft den Lokalsender an. | g-10 mood-3
+
+# m11 | Die Stimme im Radio | cu | d=6
+In Havanna sendet jemand jede Nacht Zahlenreihen, in unserem alten Code, mit der Stimme einer Toten. Es ist eine Agentin, die 1994 hingerichtet wurde. Entweder lebt sie, oder jemand hat viele Bänder.
+! Die Sendung hört auf. Wir werden es nie wissen. | S-2
+> Antworten
+~ 50 Sie lebt. Sie will nicht zurück. Sie will nur, dass jemand weiß, wer sie verriet. | S+5 cu+3 know.strugan
+~ 50 Jetzt weiß Havanna, dass der alte Code noch gilt. | g-5 spy-
+> Den Sender orten | rM
+~ 60 Er steht auf dem Dach der russischen Botschaft. | ru-3 cu-2 M+2
+~ 40 Das Aufklärungsflugzeug wird fotografiert. | cu-5 g-3
+> Nicht reagieren
+~ Nachts hören zwei alte Kollegen trotzdem zu. | S-1 g+2
+
+# m12 | Papier aus Panama | pa | p=ioannou d=5 u
+Elf Millionen Dokumente einer Kanzlei sind im Netz. Zwischen Diktatoren und Sportlern stehen auch zwei unserer Firmen. Noch hat sie niemand gefunden. Vierhundert Journalisten suchen.
+! Am neunten Tag findet sie jemand. | g-9 s-20
+> Die Firmen auflösen | 
+~ Das Geld ist fort, die Spur auch. | s-25 g+4
+> Den Journalisten größere Namen zeigen | rS
+~ 65 Sie jagen einen Prinzen und einen Oligarchen. | g+2 sa-4 loy.perelyg-10 loy.nawwar-10
+~ 35 Einer fragt, woher der Hinweis kam. | g-7
+> Hoffen
+~ 50 Niemand liest Seite 8.114.203. | g+1
+~ 50 Jemand liest Seite 8.114.203. | g-11 s-20
+
+# m13 | Witwe im Fernsehen | us | d=6
+Die Witwe eines unserer Männer spricht in einer Talkshow. Man habe ihr gesagt, er sei bei einem Autounfall gestorben. Sie hat den Wagen gefunden. Er hat keinen Kratzer.
+! Das Land kennt jetzt den Wagen. | g-8 mood-3
+> Ihr die Wahrheit sagen, unter Eid
+~ 70 Sie unterschreibt, liest und nickt. Sie tritt nie wieder auf. | g+3 S+3
+~ 30 Sie unterschreibt und liest es im Fernsehen vor. | g-9
+> Einen Stern an die Wand, öffentlich | rL
+~ Wir geben zu, dass es ihn gab. Mehr nicht. | g-3 S+6 L+3 mood+2
+> Den Wagen zerkratzen | rM
+~ 40 Als die Gutachter kommen, stimmt alles. | g+3
+~ 60 Sie hatte Fotos gemacht. | g-13 S-5
+
+# m14 | Der Algorithmus sagt es voraus | us | p=crewe d=6
+Crewes Programm kann angeblich vorhersagen, wer Geheimnisse verraten wird. Es hat unsere Belegschaft geprüft und siebzehn Namen genannt. Vierzehn davon sind vorbildlich. Einer bist du.
+! Crewe verkauft das Programm an andere Dienste. | cn+2 g-3
+> Die siebzehn entlassen
+~ Einer von ihnen war der Verräter. Sechzehn waren es nicht, bis heute. | g-3 S-8
+> Das Programm kaufen und vernichten | c30
+~ Es nennt als Letztes noch einen Namen: Crewe. | know.crewe g+3
+> Das Programm heimlich weiterlaufen lassen | rS
+~ 55 Zwei Treffer in drei Monaten. | g+6 S-3
+~ 45 Die Belegschaft erfährt davon. | S-8 g-3
+
+# m15 | Ein Roman | us | d=6
+Ein Bestseller beschreibt eine geheime Operation, Zug um Zug, als Fiktion. Die Operation gab es. Der Autor war nie bei uns. Er sagt, er habe nur nachgedacht.
+! Das Buch wird verfilmt. | g-5
+> Ihn fragen, was als Nächstes passiert
+~ Er überlegt lange. Seine Antwort ist besser als die unserer Analysten. | e+3 S+2
+> Ihn überprüfen | rS
+~ 50 Er hat wirklich nur nachgedacht. | S-1
+~ 50 Sein Schwager arbeitet im dritten Stock. | g+4 S+1
+> Das Buch aufkaufen | c12
+~ Nichts macht ein Buch begehrter. | g-5
+
+# m16 | Ein Satz im Flugzeug | de | d=6
+Ein Mitarbeiter hat im Flugzeug über Berlin gesprochen, zu laut. Neben ihm saß eine Bloggerin. Ihr Text hat bisher vierhundert Leser. Einer davon ist Albrecht Siebold.
+! Siebold bittet um ein Gespräch. Es ist kein angenehmes. | de-6 g-3
+> Den Mitarbeiter nach Alaska versetzen
+~ Alle im Haus sprechen jetzt leiser. | g+3 S-2
+> Der Bloggerin eine bessere Geschichte geben | rS
+~ 65 Sie löscht den Text und schreibt den neuen. | g+2
+~ 35 Sie schreibt darüber, dass man ihr eine bessere Geschichte gab. | g-6 de-3
+> Siebold zuerst anrufen | rL
+~ Wer zuerst anruft, bittet. Wer wartet, rechtfertigt sich. | de+3 loy.siebold+8
+
+# m17 | Die Umfrage | us | after=60 d=6
+Zum ersten Mal glauben mehr Amerikaner, dass wir das Land heimlich regieren, als dass wir es nicht tun. Der Präsident fragt, ob das gut oder schlecht sei.
+! Er beantwortet es sich selbst. | L-4 mood-3
+> Eine Offensive der Offenheit | c20
+~ Tage der offenen Tür, alte Akten, junge Gesichter. | g+3 mood+5 S-3
+> Den Glauben benutzen
+~ Wenn alle glauben, wir könnten alles, müssen wir weniger tun. | e+6 mood-3
+> Lächerlich machen | rS
+~ Komiker erzählen, wir könnten nicht einmal einen Drucker bedienen. | g+6 S-2
+
+# m18 | Das Leck im Wasserwerk | us | d=5 u
+Hacker haben das Wasserwerk einer Kleinstadt übernommen. Sie benutzen ein Werkzeug, das wir entwickelt haben und das uns vor einem Jahr gestohlen wurde. Das hat noch niemand bemerkt.
+! Dreihundert Menschen liegen im Krankenhaus. Ein Student erkennt das Werkzeug. | g-14 mood-6
+> Das Gegenmittel offen bereitstellen | rL
+~ Das Wasser ist sauber. Jeder Fachmann weiß jetzt, woher das Gift kam. | g-7 mood+3 L-3
+> Das Gegenmittel über eine Firma einschleusen | c15
+~ 70 Crewes Leute bekommen den Ruhm. | g+2 loy.crewe+12
+~ 30 Es dauert einen Tag zu lang. | g-5 mood-4
+> Moskau die Schuld geben | rS
+~ Die Spur ist überzeugend. Moskau versteht, dass wir lügen, und warum. | ru-6 g+1 mood-2
+
+# m19 | Nachruf zu Lebzeiten | gb | p=tarrant d=6
+Imogen Tarrant hat bei einer Zeitung einen Text hinterlegt, der im Fall ihres Todes erscheint. Sie fühlt sich bedroht, nicht von uns. Sie steht jetzt auf einem Fenstersims, sagt ihre Assistentin, und telefoniert.
+! Der Text erscheint. | g-10 dead.tarrant gb-3
+> Penhall hinschicken
+~ 65 Er redet vier Stunden mit ihr. Er weiß, wie es sich anfühlt. | loy.tarrant+30 loy.penhall+5 know.tarrant
+~ 35 Er kommt zu spät. | g-10 dead.tarrant loy.penhall-10
+> Den Text verschwinden lassen | rS
+~ Wir haben ihn. Sie steht immer noch dort. Jemand anderes holt sie herein. | g+3 loy.tarrant-10 know.tarrant know.tarrant
+> Herausfinden, wer ihr droht | c10
+~ Riad. Ihr größter Kunde hat seinen größten Verlust gemacht. | know.nawwar know.tarrant sa-3
+
+# m20 | Der Wetterbericht | ph | d=6
+Eine philippinische Meteorologin beweist, dass wir einen Taifun zwei Tage früher kannten als ihr Land. Wir hatten die Daten zurückgehalten, um eine Satellitenbahn zu verbergen. Vierhundert Menschen sind ertrunken.
+! Sie hält die Zahlen in die Kamera. | ph-12 g-8
+> Alle Wetterdaten künftig teilen | rL
+~ Die Bahn des Satelliten ist jetzt bekannt. Die Küsten auch. | ph+8 cn+2 M-5 id+4
+> Wiederaufbau bezahlen, ohne Erklärung | c40
+~ Geld fragt nicht und antwortet nicht. | ph+3 g-1
+> Ihre Methode anzweifeln | rS
+~ 45 Drei Professoren widersprechen ihr. Zwei davon kostenlos. | g+2 ph-3
+~ 55 Der vierte gibt ihr recht. | ph-12 g-9
+
+# m21 | Das Museum | pl | d=6
+Warschau eröffnet ein Museum über geheime Dienste. In einer Vitrine liegt ein Gerät, das wir noch benutzen.
+! Ein russischer Besucher bleibt lange vor der Vitrine stehen. | g-4 ru+2
+> Warschau bitten, es zu entfernen
+~ Sie entfernen es. Jetzt wissen sie, dass wir es noch benutzen. | pl+2 g-1
+> Es durch eine Attrappe ersetzen | rS
+~ 70 Niemand merkt den Unterschied, außer dem russischen Besucher, der jetzt etwas Falsches nachbaut. | ru-3 S+3
+~ 30 Der Nachtwächter war früher beim Dienst. | pl-5 g-4
+> Das Gerät abschaffen | c18
+~ Es war ohnehin alt. | g+3
+
+
+# m23 | Der Lehrer aus Kinshasa | cd | p=mbuyi d=6
+Joseph Mbuyi war früher Lehrer. Einer seiner Schüler ist heute Fotograf und hat Kinder in seinen Minen fotografiert. Das Kobalt geht an Helix. Die Bilder sind in einer Stunde in New York.
+! Das Land sieht, woraus seine Telefone sind. | mood-4 loy.crewe-15 g-3 cd-3
+> Crewe warnen
+~ Crewe kündigt öffentlich den Vertrag, den er heimlich verlängert. | loy.crewe+12 know.crewe
+> Mbuyi zwingen, die Kinder nach Hause zu schicken | rM
+~ 55 Zweihundert Kinder sitzen wieder in einer Schule. Er unterrichtet selbst, sagt man. | cd+6 loy.mbuyi-10 M+3 g+2
+~ 45 Er schickt sie in eine andere Mine. | cd-2 g-2
+> Die Bilder zeigen lassen
+~ Es ist die Wahrheit. Sie kostet alle etwas. | g+3 mood-2 cd+3 loy.crewe-20
+
+# m24 | Die Hochzeit | pk | d=5 u
+Eine Drohne hat eine Hochzeit getroffen. Der Zielmann war dort, sagt die Auswertung. Siebenundvierzig andere auch. Islamabad zeigt die Schuhe der Kinder.
+! Man zeigt die Schuhe eine Woche lang. | pk-12 mood-5 g-6 M-5
+> Sich entschuldigen | rL
+~ Es gibt kein Wort dafür. Man sagt es trotzdem. | pk-3 L-4 mood+1 g-2
+> Den Zielmann zeigen | rM
+~ 50 Er hat die Anschläge auf drei Botschaften geplant. Manche verstehen es. | pk-7 M+3
+~ 50 Es war sein Bruder. | pk-14 M-8 g-8 mood-4
+> Das Video verschwinden lassen | rS
+~ 40 Nach zehn Tagen redet die Welt über etwas anderes. | pk-8 g-3
+~ 60 Jeder Gast hatte ein Telefon. | pk-14 g-10
+
+# m25 | Preisverleihung | fr | d=6
+Ein Enthüllungsjournalist soll den höchsten Preis Europas erhalten, für eine Geschichte, die wir ihm zugespielt haben. Sie ist erfunden. Er weiß es nicht. In der Jury sitzt Claire Vauquel.
+! Vauquel stellt auf der Bühne eine einzige Frage. | g-9 fr-4
+> Ihn vorher aufklären
+~ 50 Er lehnt den Preis ab, ohne Gründe zu nennen. Er trinkt seither. | g+3
+~ 50 Er nennt Gründe. | g-11
+> Den Preis an Vauquel lenken | rS
+~ Sie nimmt ihn an und ist einen Abend lang abgelenkt. | loy.vauquel+10 g+2
+> Die Geschichte wahr machen | c20 rM
+~ 45 Im Nachhinein stimmt sie. Niemand fragt, seit wann. | g+4
+~ 55 Das Datum passt nicht. | g-12

@@ -1,0 +1,220 @@
+# e01 | Der Freitagskurs | gb | p=tarrant d=5
+Imogen Tarrant weiß, dass am Freitag eine Währung fallen wird. Sie weiß es, weil sie dafür sorgt. Sie bietet uns an mitzuverdienen, wenn wir am Donnerstag wegsehen.
+! Sie verdient allein. | tr-4
+> Wegsehen und mitverdienen
+~ Dreißig Millionen und ein Land mit leeren Regalen. | s+30 tr-6 g-3 loy.tarrant+10
+> Ankara warnen | rL
+~ Yurdag schließt die Börse am Donnerstag. | tr+12 loy.yurdag+12 loy.tarrant-25
+> Sie bitten, eine andere Währung zu nehmen | rS
+~ 65 Am Freitag fällt der Rubel. | ru-6 s+10 e+3
+~ 35 Am Freitag fällt der Rubel, und Moskau weiß, wer anrief. | ru-9 g-4 loy.tarrant-10
+
+# e02 | Meridians Bohrdaten | us | p=ellery d=6
+Ein Geologe von Meridian behauptet, die Hälfte der gemeldeten Reserven gebe es nicht. Wird das bekannt, stürzt die Börse. Ellery bittet uns, den Geologen zu überprüfen. Er meint: zum Schweigen zu bringen.
+! Der Geologe spricht. | mood-5 oil+8 loy.ellery-10
+> Den Geologen anhören
+~ Er hat recht. Wir wissen es vor allen anderen. | know.ellery s+15 e+2
+> Ihm eine Stelle in Alaska verschaffen | c6
+~ 70 Er zählt dort Gestein und fühlt sich gehört. | loy.ellery+15 g-1
+~ 30 Auch in Alaska gibt es Zeitungen. | mood-4 oil+6 g-3
+> Die Börsenaufsicht informieren | rL
+~ Ellery überlebt es. Er weiß, wer es war. | L+6 loy.ellery-35 mood-2 g+3
+
+# e03 | Die Versicherung | jp | p=minakawa d=6
+Haruto Minakawa will eines seiner Schiffe versenken, um die Versicherung zu kassieren. An Bord ist zufällig eine Ladung, die wir gern auf dem Meeresgrund sähen.
+! Er versenkt das falsche Schiff. | oil+3 jp-2
+> Ihm Ort und Stunde nennen | rM
+~ 70 Dreitausend Meter tief. Die Mannschaft sitzt trocken in den Booten. | ir+2 cn-3 loy.minakawa+15 g-2
+~ 30 Ein Boot kentert. Vier Tote. | g-6 jp-4
+> Die Ladung vorher holen | rS c15
+~ 60 Wir wissen jetzt, was Peking nach Süden schickt. | know.liang S+3
+~ 40 Das Schiff legt früher ab. | jp-1
+> Ihn anzeigen
+~ Ein Reeder weniger. | jp+4 arr.minakawa oil+2
+
+# e04 | Das Patent | de | p=rottmar d=6
+In einem Werk von Gesine Rottmar hat ein Team eine Batterie entwickelt, die Öl in zwanzig Jahren überflüssig machen könnte. Meridian will das Patent kaufen, um es zu begraben.
+! Meridian kauft. | loy.ellery+8 de-2
+> Den Verkauf verhindern | rL
+~ Das Team arbeitet weiter. Die Ölstaaten werden nervös, auf gute Weise. | de+8 loy.ellery-18 kz+2 ng+2 iq+2
+> Es stehlen | rS
+~ 60 Es entsteht jetzt auch in Nevada. | e+5 de-1 S+2
+~ 40 Siebold erkennt die Handschrift. | de-9 loy.siebold-15 g-4
+> Meridian kaufen lassen, gegen Beteiligung
+~ Zwanzig Jahre sind lang. Das Geld kommt sofort. | s+40 loy.ellery+12 g-2
+
+# e05 | Getreide | eg | d=6
+Eine Handelsfirma hat fast die gesamte Weizenernte des Schwarzen Meeres aufgekauft. Brot kostet in Kairo das Doppelte. Die Firma gehört über vier Ecken Maxim Perelyg.
+! In Kairo brennen Bäckereien. | eg-9 mood-1
+> Eigenes Getreide schicken | c35
+~ Auf den Säcken steht, woher es kommt. | eg+11 L+2
+> Perelyg zum Verkauf bewegen | need.perelyg
+~ 65 Er verkauft über Nacht, mit Verlust. | eg+8 loy.perelyg-15 ru-2
+~ 35 Er verkauft an Peking. | eg-3 cn+3
+> Selbst auf steigende Preise setzen | rL
+~ Man kann mit Hunger Geld verdienen. Man muss es nur wollen. | s+35 g-5 eg-7
+
+# e06 | Die Tochter des Bankiers | ch | p=amsler d=6
+Urs Amslers Tochter hat die Konten der Toten entdeckt. Sie ist Staatsanwältin, seit vier Wochen. Er bittet uns, ihr zu erklären, warum er ein guter Mensch ist.
+! Sie klagt ihn an. Unsere Konten stehen in der Anklage. | s-30 g-7 arr.amsler
+> Mit ihr sprechen
+~ 45 Sie gibt uns eine Woche, um das Geld zu bewegen. Für ihn gibt sie keine. | arr.amsler s-5
+~ 55 Sie gibt uns eine Vorladung. | g-8 s-20
+> Das Geld sofort bewegen | c10
+~ Als sie kommt, sind die Konten leer und der Vater auch. | ch-2
+> Ihr eine Beförderung nach Den Haag verschaffen | rS
+~ 65 Sie jagt jetzt Generäle. | loy.amsler+25 ch+3
+~ 35 Sie durchschaut es, bevor sie den Koffer packt. | g-6 ch-5
+
+# e07 | Kurssturz | us | d=4 u
+Die Börse ist in einer Stunde um neun Prozent gefallen. Niemand weiß, warum. Wir auch nicht, aber der Präsident glaubt, wir müssten es wissen.
+! Er verkündet, dass wir es untersuchen. Das beruhigt niemanden. | mood-6 L-4
+> Einen Schuldigen nennen: Peking
+~ Der Markt hat jetzt Angst vor etwas Bestimmtem. | mood-2 cn-5 L+3
+> Zugeben, dass wir es nicht wissen | rL
+~ Es war ein Programmfehler bei Tarrant. Am Abend ist es vorbei. | L-2 g+2 mood-2 know.tarrant
+> Mit unserem Geld stützen | c50
+~ 65 Um vier Uhr dreht der Kurs. Wir haben sogar verdient. | b+65 mood+3
+~ 35 Es war wie Wasser in den Sand. | mood-4
+
+# e08 | Die Insel ohne Steuern | gb | d=6
+Eine winzige Insel will ihr Bankgeheimnis abschaffen, weil die Menschen dort darüber abgestimmt haben. Ein Drittel unseres Schwarzgelds liegt dort. Die Insel hat neuntausend Einwohner.
+! Das Geheimnis fällt. | s-35 g-6
+> Das Geld verlegen | c8
+~ Es liegt jetzt in Dubai und langweilt sich. | s-5 ae+2
+> Die Abstimmung wiederholen lassen | rS
+~ 55 Beim zweiten Mal siegt die Vernunft. | g-3
+~ 45 Beim zweiten Mal siegt der Zorn. | s-35 g-8
+> Jedem Einwohner etwas schenken | c25 bl
+~ Neuntausend kleine Geschenke. Man nennt es Entwicklungshilfe. | gb+2
+
+# e09 | Streik bei Ironvale | us | p=lockhart d=6
+Die Arbeiter bei Ironvale streiken, weil die Raketen im Test explodieren und Lockhart es verschweigt. Dieselben Raketen liegen auf unseren Schiffen.
+! Eine explodiert auf einem unserer Schiffe. | M-12 mood-4
+> Alle Raketen zurückrufen | c30 rM
+~ Drei Monate sind wir schwächer. Niemand stirbt. | M+6 loy.lockhart-20
+> Den Streik brechen
+~ Die Fabrik läuft, der Fehler auch. | M-3 loy.lockhart+18 mood-2 >e09b:40
+> Lockhart mit dem Test erpressen | need.lockhart
+~ Ironvale ersetzt alle Raketen kostenlos und bezahlt uns für unser Schweigen. | s+25 M+3 loy.lockhart-25
+
+# e09b | Feuer an Bord | ph | chain d=4 u
+Vor Manila ist eine Rakete im Magazin explodiert. Neunzehn Seeleute sind tot. Die Marine nennt es einen Angriff. Es war Ironvale, und wir wussten es.
+! Die Mütter fragen. | M-12 g-8 mood-4
+> Die Wahrheit sagen | rL
+~ Lockhart wird verhaftet. Du sagst aus. Es ist der schlimmste Tag deiner Laufbahn. | M+4 L-10 arr.lockhart g+3 mood+1
+> Beim Angriff bleiben | rM
+~ 50 Man sucht einen Feind und findet Peking. | M+3 cn-8 g-6
+~ 50 Ein Überlebender hat das Magazin gefilmt. | M-14 g-14 mood-6
+> Alles Ironvale überlassen
+~ Lockhart zahlt den Familien Millionen. Keine von ihnen unterschreibt. | M-6 g-5 loy.lockhart-10
+
+# e10 | Der Geldfälscher | cu | d=6
+In Havanna druckt ein Mann Dollar, die besser sind als unsere. Er ist sechsundsiebzig und hat fünf Schüler. Er sagt, er habe nie einen ausgegeben. Es gehe ihm um die Schönheit.
+! Einer der Schüler denkt anders. | mood-2 cu+2 oil+1
+> Ihn einstellen | rS
+~ 60 Unsere Agenten zahlen jetzt weltweit mit Kunst. | s+25 g-2 S+2
+~ 40 Er lehnt ab und zeigt, wo unsere Scheine Fehler haben. | g-1
+> Die Werkstatt verbrennen | rM
+~ Die Platten schmelzen. Der alte Mann sieht zu. | cu-3 M+2
+> Ihm einen Preis verleihen, öffentlich
+~ Mit dem Ruhm kommt die Polizei. | cu-1 mood+1 e+1
+
+
+# e12 | Das letzte Kraftwerk | ge | d=6
+Georgien hat noch ein Kraftwerk, das Moskau nicht gehört. Der Besitzer ist bankrott. Moskau bietet bar. Wir hätten bis Mittwoch Zeit.
+! Am Donnerstag gehört es Moskau. | ge-9 ru+2
+> Kaufen | c45
+~ Wir besitzen ein altes Kraftwerk und ein junges Land. | ge+14
+> Rottmar überreden, es zu kaufen
+~ 60 Sie kauft, weil niemand sonst in Europa es wagt. | ge+9 de+2 loy.rottmar+5
+~ 40 Sie prüft die Bücher und lehnt ab. | ge-7
+> Es unbrauchbar machen, ehe Moskau es bekommt | rM
+~ Moskau hat eine Ruine gekauft. Tiflis hat einen kalten Winter. | ru-2 ge-6 g-4
+
+# e13 | Seltene Erden | cn | p=liang d=6
+Peking verkauft ab Montag keine seltenen Erden mehr. Ohne sie steht Helix in neunzig Tagen still, Ironvale in hundertzwanzig. Liang Zhiwen lässt wissen, er sei gesprächsbereit.
+! Der Montag kommt. | mood-4 M-4 loy.crewe-8
+> Sprechen | rL
+~ 55 Er will, dass wir beim Ölgeschäft wegsehen, zweimal. | cn+6 kz-4 ng-4 mood+2
+~ 45 Er will vor allem, dass man uns bitten sieht. | e-5 mood+1
+> Mbuyi das Dreifache zahlen | c35
+~ Der Kongo liefert. Man fragt nicht, wie. | cd+8 loy.mbuyi+15 g-2 cn-3
+> Liang stürzen | need.liang
+~ 60 Seine Führung erfährt von der Geliebten. Der Exportstopp endet mit ihm. | arr.liang cn-2 e+5 mood+2
+~ 40 Seine Führung wusste es. | cn-6 g-3
+
+# e14 | Ein Konto zu viel | us | slow=60 d=6
+Die Buchhaltung hat ein Schwarzgeldkonto gefunden, das keiner von euch angelegt hat. Darauf liegen achtzig Millionen. Jemand im Haus führt einen zweiten Dienst, mit unserem Namen.
+! Das Konto leert sich. | g-6 S-4
+> Das Geld nehmen
+~ 60 Niemand beschwert sich. Das ist das Unheimliche. | s+60 S-3
+~ 40 Am Abend ruft jemand an und sagt: Das war meins. | s+60 g-8 M-4
+> Das Konto beobachten | rS
+~ 65 Es gehört deinem Vorgänger. | S+5 g+3 e+2
+~ 35 Es gehört niemandem, den es gibt. | S-1
+> Calloway melden | rL
+~ Sie ist überrascht, dass du es meldest. Du auch. | loy.calloway+18 L+6 g+2
+
+# e15 | Die Reederin von Odessa | tr | d=6
+Eine Reederin bietet uns eine Flotte an, die durch jede Blockade kommt, weil sie seit dreißig Jahren jede Hafenwache besticht. Sie verkauft nicht. Sie vermietet, an einen einzigen Kunden, und fragt, ob wir es sein wollen.
+! Moskau will es sein. | ru+3 tr-2
+> Mieten | c30
+~ Nichts hält unsere Lieferungen mehr auf. | M+5 s+10 tr+3
+> Moskau mieten lassen und die Fracht lesen | rS c8
+~ 65 Wir kennen jede Kiste. | know.strugan S+4 ru-2
+~ 35 Sie erzählt Moskau davon, aus Prinzip. | g-4
+> Die Flotte melden
+~ Dreißig Jahre Bestechung enden in einer Woche. | tr+5 L+2 oil+2
+
+# e16 | Hunger nach Strom | in | p=crewe d=6
+Helix baut in Indien das größte Rechenzentrum der Welt. Es verbraucht so viel Strom wie eine Stadt. Die Stadt gibt es auch, sie liegt daneben und sitzt im Dunkeln.
+! Die Stadt stürmt das Rechenzentrum. | in-7 loy.crewe-10 mood-1
+> Crewe zwingen, die Stadt zu versorgen | rL
+~ Licht in achtzigtausend Häusern. Crewe schickt uns die Rechnung. | in+9 loy.crewe-15 b-10
+> Den Streit nutzen, um ins Rechenzentrum zu kommen | rS
+~ 65 In der Nacht des Aufstands achtet niemand auf drei Techniker. | know.crewe know.crewe S+4 in-3
+~ 35 Doch. | in-5 g-5 loy.crewe-20
+> Wegsehen
+~ Man gewöhnt sich an Dunkelheit. | in-4 loy.crewe+6
+
+# e17 | Der ehrliche Buchhalter | us | after=45 d=6
+Ein Buchhalter hat berechnet, dass unser Dienst pro gerettetem Leben vier Millionen Dollar kostet und pro verlorenem neunhunderttausend. Er hat die Rechnung an alle verschickt.
+! Alle haben sie gelesen. | S-4 M-4
+> Ihn befördern
+~ Seine nächste Rechnung spart uns Geld. | b+30 S-2 L+3
+> Ihn entlassen
+~ Es war die richtige Rechnung. Deshalb. | M+3 S-3 g-3
+> Die Rechnung prüfen lassen
+~ Sie stimmt nicht. Es sind fünf Millionen. | L-2 S+3
+
+# e18 | Dürre im Kanal | pa | p=sandoval d=6
+Der Panamakanal hat zu wenig Wasser. Pym kann am Tag nur noch zwanzig Schiffe durchlassen. Er bittet um eine Liste, welche zwanzig.
+! Er versteigert die Plätze. | pa-3 oil+4
+> Unsere zuerst
+~ Alle anderen warten und merken es sich. | oil-2 pa+2 cn-4 jp-3 br-3
+> Verkaufen, wer am meisten zahlt, und teilen
+~ Ein Land lebt vom Durst eines Kanals. | s+28 g-3 loy.sandoval+10 oil+3
+> Lebensmittel zuerst | rL
+~ Drei Häfen danken. Meridian nicht. | pa+6 ph+3 co+3 loy.ellery-10 mood+1
+
+# e19 | Der Baron von Macau | cn | d=6
+Ein Kasinobesitzer in Macau hat Schuldscheine von vierzehn Ministern aus neun Ländern. Er verkauft sie einzeln. Für alle zusammen will er etwas anderes: einen amerikanischen Pass für seinen Hund.
+! Peking schließt sein Kasino und öffnet seinen Tresor. | cn+4
+> Den Pass besorgen | rL
+~ Es ist der teuerste Hund der Geschichte. | know.akintola know.hutchens know.larrazo e+3
+> Nur drei Scheine kaufen | c18
+~ Man muss nicht alles wissen. | know.akintola know.yurdag
+> Den Tresor holen | rM
+~ 40 Vierzehn Minister schlafen ab jetzt schlecht. | know.akintola know.hutchens know.larrazo know.yurdag e+4
+~ 60 Das Kasino hat bessere Wachen als die meisten Staaten. | cn-5 g-6 spy-
+
+# e20 | Der freie Hafen | ma | d=6
+Marokko bietet uns einen Hafen an, zollfrei, kontrollfrei, fragenfrei. Madrid und Paris werden es hassen. In fünf Jahren wäre es der wichtigste Umschlagplatz für alles, was es nicht geben darf.
+! Peking sagt zu. | ma-6 cn+2
+> Annehmen | c40
+~ Die ersten Schiffe kommen nachts. | ma+10 s+30 fr-6 g-3
+> Annehmen und Paris beteiligen | c25 rL
+~ Geteilte Schuld, geteilter Gewinn. | ma+7 fr+5 s+12
+> Ablehnen
+~ Eine Versuchung weniger. | fr+4 ma-4 g+3

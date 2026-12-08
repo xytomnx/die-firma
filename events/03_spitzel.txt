@@ -1,0 +1,295 @@
+# s01 | Drei Anrufe ohne Stimme | iq | d=5
+Dein Spitzel in Bagdad ruft an und sagt nichts. Dreimal, immer um 4:10 Uhr. Entweder wird er bedroht, oder jemand anderes hat sein Telefon.
+! Der vierte Anruf kommt nicht. | spy-
+> Ihn herausholen | c18 rM
+~ 60 Er saß in einer Küche, mit einer Waffe im Nacken. Er lebt. | S+4 iq-2
+~ 40 In der Küche lag nur das Telefon. | spy- iq-3
+> Zurückrufen und falsche Befehle geben | rS
+~ 55 Der Mann am anderen Ende schreibt mit. Jetzt wissen wir, für wen. | ir-2 know.kavehpour S+2
+~ 45 Sie lachen, dann hört man einen Schuss. | spy- S-4
+> Die Nummer sperren
+~ So macht man das. So steht es im Handbuch. | spy- g+3 S-3
+
+# s02 | Der Mann, der zu gut arbeitet | us | d=6
+Einer deiner Agenten liefert seit Monaten perfekte Berichte. Zu perfekt, sagt die Innenrevision. Entweder ist er der Beste, den wir je hatten, oder er bekommt sie diktiert.
+! Die Frage bleibt offen. Das ist die schlechteste Antwort. | S-4
+> Ihn prüfen lassen | c10
+~ 50 Er ist der Beste. Er weiß jetzt, dass wir gezweifelt haben. | S-2 e+2
+~ 50 Er bekommt sie diktiert, seit zwei Jahren. | spy- g-4 cn+2 S+2
+> Ihm eine Falschmeldung geben und warten | rS
+~ 60 Sie taucht neun Tage später in Peking auf. | know.shen S+4 spy-
+~ 40 Sie taucht nirgends auf. Er gehört uns, oder sie sind klüger. | S+1
+> Ihn befördern
+~ Wenn er ein Verräter ist, dann jetzt ein wichtiger. | S+5 >s02b:60
+
+# s02b | Was der Beste mitnahm | us | chain d=5 u
+Der perfekte Agent ist nicht zur Arbeit erschienen. Seine Wohnung ist leer, sein Schreibtisch ordentlich. Es fehlt eine einzige Festplatte.
+! Sie wird in Moskau geöffnet. | g-12 spy- ru+4
+> Flughäfen schließen | rL
+~ 45 Er sitzt am Gate, mit Kaffee. Er leistet keinen Widerstand. | g-3 S+3
+~ 55 Er flog schon am Vorabend. Das Land fragt, warum nichts mehr fliegt. | g-8 mood-3
+> Alle Agenten warnen, sofort | c30
+~ Es wird teuer, aber sie leben. | g-4 S+5
+> Behaupten, er sei immer unser Mann gewesen | rS
+~ 55 Moskau traut der Festplatte nicht mehr. | ru-4 S+3
+~ 45 Moskau traut ihr trotzdem. | g-9 spy-
+
+# s03 | Ein Kind von vier Jahren | ng | d=6
+Deine Agentin in Abuja ist schwanger gewesen und hat es verschwiegen. Das Kind ist vier. Der Vater ist ein Offizier der Gegenseite, und er hat es gerade erfahren.
+! Sie läuft über, mit Kind. | spy- g-4
+> Sie und das Kind ausfliegen | c14
+~ Sie wird nie wieder für uns arbeiten. Sie schickt jedes Jahr eine Zeichnung. | spy- g+4 S+3
+> Den Offizier anwerben | rS
+~ 50 Er will sein Kind sehen. Wir bestimmen, wann. | ng+7 S+3 g-2
+~ 50 Er will sein Kind sehen und bringt Soldaten mit. | spy- ng-6
+> Sie auf ihrem Posten lassen
+~ Sie bleibt. Sie hat keine Wahl, und sie weiß, wer ihr keine ließ. | S-4 M+2
+
+# s04 | Der Händler der Namen | ae | p=haddad d=6
+Yusuf Haddadin verkauft eine Liste mit zwölf Namen. Sieben davon arbeiten für uns. Er weiß es nicht, glaubt er. Morgen kommen drei andere Bieter nach Dubai.
+! Die Liste wechselt den Besitzer. | spy- g-6
+> Die Liste kaufen | c45
+~ 75 Zwölf Namen, ein Original, hofft man. | g+2 loy.haddad+8
+~ 25 Es gab vier Originale. | g-5 spy-
+> Die anderen Bieter aufhalten | rM
+~ 55 Drei Männer verpassen ihren Flug. Haddadin senkt den Preis. | s-10 M+3
+~ 45 Einer von ihnen war Diplomat. | ae-7 g-5 spy-
+> Haddadins Verluste öffentlich machen | need.haddad
+~ Seine Kunden kommen vor den Bietern. Die Liste verbrennt mit seinem Büro. | arr.haddad g+3 ae+2
+
+# s05 | Geständnis im Schlaf | cy | d=6
+Dein Mann auf Zypern redet im Schlaf. Seine Frau hat alles aufgeschrieben, aus Sorge, und ihrem Bruder gezeigt. Ihr Bruder ist Priester. Noch.
+! Der Priester predigt am Sonntag über Verräter. | g-5 spy-
+> Mit dem Priester sprechen
+~ 70 Er schweigt. Schweigen ist sein Beruf. | g+1
+~ 30 Er verlangt, dass der Mann beichtet. Öffentlich. | spy- g-3
+> Den Mann versetzen | c8
+~ Die Ehe hält es nicht aus. Die Tarnung schon. | S-1
+> Die Aufzeichnungen holen | rS
+~ 65 Ein Heft weniger auf der Welt. | g+2
+~ 35 Die Frau wachte auf. | g-5 cy-4
+
+# s06 | Der Überläufer am Bahnhof | at | d=5 u
+Am Wiener Westbahnhof sitzt ein russischer Oberst mit einer Reisetasche. Er hat unsere Nummer gewählt. Er sagt, er habe vierzig Minuten, und das war vor zehn Minuten.
+! Man findet die Reisetasche. | ru+2
+> Ihn holen | c15 rM
+~ 65 Er steigt in unseren Wagen. In der Tasche ist der Beweis, dass Strugan jemanden in Washington hat. | know.strugan know.strugan e+4 ru-6 +maulwurf
+~ 35 Es war eine Übung, unsere Reaktionszeit zu messen. | g-5 M-3
+> Ihn nur fotografieren
+~ Wir sehen, wer ihn abholt. Das ist auch eine Information. | S+3 ru-1
+> Wien den Vortritt lassen
+~ Wien verhört ihn drei Wochen und schickt uns zwei Seiten. | at+8 know.strugan
+
+# s07 | Jemand in Washington | us | if=maulwurf d=7
+Der Überläufer sagte, Strugan habe einen Mann in Washington. Drei kommen in Frage: ein Analyst, ein Mitarbeiter der Senatorin, ein Fahrer des Stabschefs. Wir können nur einen rund um die Uhr beobachten.
+! Der Maulwurf hört, dass gesucht wird. | g-6 -maulwurf
+> Den Analysten
+~ 40 Owen Praeger trifft niemanden. Er weint nur in seinem Auto. | know.praeger loy.praeger-10 -maulwurf
+~ 60 Praeger führt uns zu einem toten Briefkasten. Er war es nicht, aber jetzt wissen wir, wer. | g+10 S+6 -maulwurf e+3
+> Den Mitarbeiter der Senatorin
+~ 50 Er ist es. Calloway erfährt es von uns, nicht aus der Zeitung. | loy.calloway+25 g+8 -maulwurf
+~ 50 Er ist es nicht. Calloway erfährt, dass wir ihn beschattet haben. | loy.calloway-25 L-8 -maulwurf
+> Den Fahrer
+~ 50 Er ist es. Vier Jahre lang hörte Moskau auf der Rückbank mit. | loy.thayer+15 L+6 g+6 -maulwurf
+~ 50 Er ist nur untreu. | -maulwurf S-2
+
+# s08 | Die alte Rechnung | rs | d=6
+In Belgrad sitzt ein früherer Spitzel im Gefängnis, den dein Vorgänger fallen ließ. Er kommt frei und will wissen, warum ihn damals niemand holte. Er kennt noch jede Adresse.
+! Er findet eine der Adressen. | g-4 spy-
+> Ihn entschädigen | c20
+~ Er zählt das Geld und fragt, ob das alles sei. Es ist alles. | g+2
+> Ihm die Wahrheit sagen
+~ 50 Dein Vorgänger hielt ihn für entbehrlich. Er nickt und arbeitet wieder für uns. | spy+ S+2
+~ 50 Er geht zur Zeitung. | g-7
+> Ihn beobachten, bis er einen Fehler macht | rS
+~ Er macht keinen. Wir verlieren drei Monate. | S-2 rs-2
+
+# s09 | Zwei Spitzel, eine Liebe | fr | d=6
+Zwei deiner Leute in Paris haben sich verliebt und wissen nicht, dass beide für dich arbeiten. Jeder berichtet über den anderen als verdächtige Person. Die Berichte werden zärtlicher.
+! Sie heiraten. Auf dem Standesamt stehen zwei falsche Namen. | S-2
+> Es ihnen sagen
+~ 60 Sie arbeiten ab jetzt doppelt so gut. | S+5 fr+3
+~ 40 Sie verschwinden gemeinsam. | spy- S-3
+> Einen versetzen
+~ Beide werden schlechter. | S-4
+> Nichts sagen und weiterlesen
+~ Manchmal ist Wissen nur Wissen. | S+1
+
+# s10 | Der Junge mit dem Funkgerät | lb | d=6
+Ein Siebzehnjähriger in Beirut hat unsere Verschlüsselung gebrochen, aus Langeweile. Er hat es niemandem erzählt, außer seinem Lehrer. Der Lehrer hat es uns erzählt.
+! Er erzählt es noch jemandem. | g-6
+> Ihm ein Studium bezahlen | c10
+~ Er fliegt in die USA. In vier Jahren wird er hier arbeiten. | g+2 lb+2 S+3
+> Die Verschlüsselung wechseln | c25
+~ Teuer und richtig. | g+5
+> Den Lehrer bitten, ihn zu erschrecken
+~ 60 Er hört auf. | g+1
+~ 40 Er macht jetzt weiter, aus Wut. | g-6 lb-3
+
+# s11 | Ein Grab ohne Namen | pl | d=6
+Bei Warschau wurde ein Skelett gefunden. Es ist einer unserer Leute, vermisst seit 1987. Seine Tochter lebt noch. Sie hat dreißig Jahre lang geglaubt, er habe sie verlassen.
+! Die Polen finden den Namen selbst. | pl-3
+> Es ihr sagen
+~ Sie stellt keine Fragen. Sie möchte nur die Uhr. | g-1 S+5 L+2
+> Schweigen
+~ Es ist sicherer. Es ist immer sicherer. | g+3 S-4
+> Den Fund gegen Moskau verwenden | rS
+~ Das Bild geht um die Welt. Die Tochter erfährt es aus dem Fernsehen. | ru-5 pl+5 S-3 e+2
+
+# s12 | Lohnverhandlung | mx | d=6
+Deine Spitzel haben gemerkt, dass sie verschieden bezahlt werden. Jemand hat es ihnen gesagt. Jetzt wollen alle dasselbe, nämlich das meiste.
+! Sie verhandeln mit anderen. | spy- S-3
+> Alle gleich bezahlen | c30
+~ Ruhe, für ein Jahr. | S+6
+> Den Anführer fallen lassen | rS
+~ 55 Die anderen verstehen. | spy- S+2
+~ 45 Die anderen verstehen falsch. | spy- spy- S-4
+> Herausfinden, wer es ihnen sagte | c6
+~ Es war Shen Muyao. Sie hat nicht einmal gelogen. | know.shen S+1
+
+# s13 | Die Dolmetscherin | ch | d=6
+Bei geheimen Gesprächen in Genf übersetzt eine Frau, die seit Jahren für uns arbeitet. Heute könnte sie einen Satz falsch übersetzen. Nur einen. Es würde zwei Staaten für lange Zeit trennen.
+! Sie übersetzt richtig. Die Gespräche gelingen. | cn+2 ru+2
+> Einen Satz ändern | rS
+~ 60 Zwei Delegationen verlassen den Saal durch verschiedene Türen. | ru-3 cn-3 e+5
+~ 40 Einer der Minister spricht die Sprache besser, als er zugab. | spy- g-6 ch-5
+> Nur zuhören
+~ Wir kennen ihre roten Linien. | know.liang know.strugan
+> Sie bitten, den Frieden zu retten
+~ Sie übersetzt eine Beleidigung als Höflichkeit. Niemand wird es je erfahren. | ch+4 L+3 oil-3
+
+# s14 | Wer hat den Wagen gefahren | co | d=6
+Einer deiner Agenten hat in Bogotá betrunken eine Frau überfahren. Er sitzt in einer Zelle und hat seine Tarnung noch nicht aufgegeben. Er wird es tun, wenn niemand kommt.
+! Er gibt sie auf. | g-6 spy- co-4
+> Ihn freikaufen | c15 bl
+~ 65 Er ist draußen. Die Familie der Frau wartet vor dem Gericht auf niemanden. | g-3 co-2
+~ 35 Der Richter hat das Geld gefilmt. | g-8 co-6
+> Ihn verurteilen lassen und seine Familie versorgen | c8
+~ Er schweigt sechs Jahre lang. | spy- S+2 co+2
+> Der Familie der Frau die Wahrheit sagen | rL
+~ Sie bedanken sich. Das ist schwer zu ertragen. | co+5 spy- S-3 L+2
+
+# s15 | Das Alphabet | jp | d=6
+Ein alter Kryptologe in Tokio hat einen Code gelöst, an dem wir seit 1962 arbeiten. Die Nachricht ist kurz. Sie beweist, dass ein Krieg damals auf einem Irrtum von uns beruhte.
+! Er veröffentlicht sie in einer Fachzeitschrift. Nach drei Wochen liest es jemand. | g-5
+> Ihn um Schweigen bitten
+~ Er verbeugt sich. Er ist sehr alt. | g+2 jp+2
+> Veröffentlichen, mit Entschuldigung | rL
+~ Die Welt staunt einen Tag lang. | e+5 M-6 L-3 ph+5 jp+4
+> Die Nachricht fälschen | rS
+~ 60 Jetzt beweist sie das Gegenteil. | M+4
+~ 40 Er hat das Original in den Safe seiner Bank gelegt. | g-7 jp-6
+
+# s16 | Der Friseur von Ankara | tr | p=yurdag d=6
+Der Friseur von Sicherheitsberater Yurdag hört alles, denn im Stuhl redet jeder. Er will hunderttausend im Jahr und einen Laden in Florida.
+! Er verkauft an die Russen. | tr-3
+> Einverstanden | c12
+~ 70 Yurdag spricht beim Rasieren über Drohnen. | know.yurdag know.yurdag
+~ 30 Yurdag wechselt den Friseur. | tr-1
+> Ihm drohen
+~ 45 Er redet umsonst. | know.yurdag tr-1
+~ 55 Er erzählt es dem nächsten Kunden. Es ist Yurdag. | tr-6 loy.yurdag-15
+> Yurdag davon erzählen
+~ Er lacht, dankt und lädt dich zum Rasieren ein. | loy.yurdag+20 tr+4
+
+# s17 | Nebel über Tiflis | ge | d=6
+In Georgien sind innerhalb einer Woche drei Informanten krank geworden. Dieselben Symptome. Ein vierter bittet darum, nach Hause zu dürfen, obwohl er noch gesund ist.
+! Der vierte wird krank. | spy- S-5
+> Alle abziehen
+~ Georgien wird dunkel für uns. | ge-4 S+3 g+2
+> Einen Arzt und einen Ermittler schicken | c16
+~ 60 Es war das Wasser im Büro. Perelygs Chemiker in Belgrad hat Besuch. | know.perelyg ru-3 S+3
+~ 40 Der Ermittler wird krank. | S-4
+> Öffentlich machen | rL
+~ Die Bilder aus dem Krankenhaus überzeugen Europa. | ru-6 e+4 ge+5 g-3
+
+# s18 | Das letzte Band | gb | p=penhall d=6
+Alistair Penhall ruft betrunken an. Er sagt, London habe ein Band, auf dem dein Vorgänger über dich spricht. Es sei nicht schmeichelhaft. Er könne es verlieren, wenn er wolle.
+! London hört es auf einer Weihnachtsfeier. | L-4 gb-2
+> Ihn bitten, es zu verlieren
+~ Er verliert es. Und er verliert es nie zu erwähnen. | loy.penhall+5 gb+1
+> Es anhören
+~ Dein Vorgänger nennt dich entbehrlich. Dann nennt er ein Konto. | s+20 S+2
+> Penhall in eine Klinik bringen | c5
+~ Nach drei Monaten ruft er nüchtern an. Er weint wieder, aber anders. | loy.penhall+30 gb+5
+
+# s19 | Der Spiegel | cn | after=80 d=6
+In Peking arbeitet eine Abteilung, die nichts anderes tut, als unseren Dienst nachzuahmen: dieselben Räume, dieselben Rollen. Ein Informant hat dort einen Mann getroffen, der dich spielt.
+! Er spielt dich immer besser. | cn+2 g-2
+> Ihm falsche Gewohnheiten beibringen | rS
+~ 65 Der Doppelgänger greift jetzt immer zuerst zum Militär. Peking bereitet sich auf den falschen Krieg vor. | cn-3 S+5
+~ 35 Er hat gemerkt, dass der Informant ihn mustert. | spy- S-2
+> Ihn anwerben | c30
+~ 35 Er sagt, er denke sowieso schon wie wir. | know.shen know.liang e+4
+~ 65 Er sagt, du hättest das auch versucht, und ruft die Wache. | spy- cn-4
+> Die eigenen Gewohnheiten ändern
+~ Es kostet Kraft, unberechenbar zu sein. | g+6
+
+# s20 | Das Haus am See | ch | d=6
+Dein sicherstes Versteck in der Schweiz gehört seit gestern einer neuen Eigentümerin. Die alte ist verstorben, die Erbin will renovieren. Im Keller steht ein Schrank, den niemand öffnen darf.
+! Die Handwerker öffnen ihn. | g-7 ch-4
+> Das Haus kaufen | c28
+~ Die Erbin wundert sich über den Preis und fragt nicht. | ch+1
+> Den Schrank nachts holen | rM
+~ 70 Vier Männer, ein Lastwagen, kein Kratzer im Parkett. | M+2
+~ 30 Die Erbin kam früher zurück. Sie hat eine gute Stimme. | g-5 ch-3
+> Sie einweihen | rS
+~ 55 Sie ist siebzig und gelangweilt. Sie macht mit. | spy+ ch+3
+~ 45 Sie ist siebzig und prinzipienfest. | g-6
+
+# s21 | Freundliche Übernahme | in | d=6
+Der indische Dienst bietet an, zwei eurer Spitzelnetze zusammenzulegen. Ihr würdet doppelt so viel hören. Sie auch.
+! Neu-Delhi fragt stattdessen Paris. | in-4 fr+2
+> Zusammenlegen | rS
+~ 60 Zum ersten Mal seit Jahren wissen wir, was in Islamabad geredet wird. | in+7 pk-4 S+4 spy+
+~ 40 Sie behalten unsere Quellen und geben uns ihre schlechtesten. | in+3 S-5
+> Nur Pakistan teilen
+~ Vorsichtig, kühl, nützlich. | in+4 pk-2
+> Ablehnen und Pakistan davon erzählen
+~ Islamabad ist gerührt. Neu-Delhi nicht. | pk+8 in-9
+
+# s22 | Die Hand im Schreibtisch | us | p=praeger d=6
+In Owen Praegers Schreibtisch liegt ein Brief an seine Frau. Er schreibt, er könne die Stimmen nicht mehr vergessen, die er täglich abhört. Er ist dein bester Analyst.
+! Er kommt am Montag nicht zur Arbeit. Er sitzt bei Dana Whitlock. | g-9 loy.praeger-40 +praegerredet
+> Ihm ein Jahr Urlaub geben | rL
+~ Er fährt ans Meer. Wir verlieren ein Gehirn und behalten einen Menschen. | loy.praeger+25 S-3 g+3
+> Ihn überwachen | rS
+~ Er merkt es nach zwei Tagen. Er hat das Programm selbst geschrieben. | loy.praeger-30 g-3 +praegerredet
+> Mit ihm reden
+~ 60 Er bleibt. Er bittet um andere Aufgaben. | loy.praeger+15
+~ 40 Er hört zu, nickt und kopiert am Abend vier Akten. | loy.praeger-15 +praegerredet
+
+# s23 | Was Praeger gesagt hat | us | if=praegerredet p=whitlock d=5 u
+Dana Whitlock hat vier Dokumente, und sie sind echt. Sie gibt dir vierundzwanzig Stunden für eine Stellungnahme. Praeger sitzt in einem Motel in Delaware und wartet darauf, ein Held zu werden.
+! Er wird ein Held. | g-18 L-8 mood-4 -praegerredet
+> Praeger zurückholen
+~ 50 Zwei Kollegen, kein Wort, eine Autofahrt. Ohne ihn druckt der Verlag nicht. | g-3 loy.praeger-10 -praegerredet
+~ 50 Der Nachtportier hat das Nummernschild notiert. | g-14 -praegerredet
+> Zwei der vier Dokumente als Fälschung entlarven | rS
+~ 60 Niemand weiß mehr, welche zwei. | g-4 S+3 -praegerredet
+~ 40 Whitlock weiß es. | g-14 -praegerredet
+> Alle vier selbst veröffentlichen | rL
+~ Es ist unser schlechtester Tag und kein Skandal. | g-8 L+5 mood+2 loy.whitlock+10 -praegerredet
+
+# s24 | Erbschaft | us | after=100 d=6
+Dein Vorgänger ist wieder da. Er sitzt in einem Diner in Virginia und bestellt Rührei. Er sagt, er sei fort gewesen, um dir Zeit zu geben. Nun wolle er wissen, was du damit getan hast.
+! Er zahlt und geht. Am nächsten Tag ruft er Calloway an. | L-6 g-5
+> Ihm alles erzählen
+~ 55 Er nickt. Er gibt dir drei Namen, die in keiner Akte stehen. | spy+ S+5 loy.calloway+5
+~ 45 Er hat mitgeschnitten. | g-9
+> Ihm nichts erzählen
+~ Er lächelt zum ersten Mal. So hätte er es auch gemacht. | S+3 e+2
+> Ihn festnehmen lassen | rM
+~ Ohne Anklage, vorerst. Viele im Haus verstehen es nicht. | S-6 M+3 g+4
+
+# s25 | Alle Lichter aus | ir | rk=3 d=5 u
+In einer Nacht verlieren wir jeden Kontakt im Iran. Sieben Funkgeräte, sieben Mal Stille. Brigadegeneral Kavehpour tritt am Morgen vor die Presse, ausgeruht.
+! Er zeigt sieben Gesichter. | S-8 ir-4 g-5
+> Kavehpour zeigen, was sein Stellvertreter stiehlt | need.kavehpour
+~ 65 Er tauscht drei der sieben gegen unser Schweigen. | S+4 loy.kavehpour+5
+~ 35 Er erschießt den Stellvertreter und behält alle sieben. | S-5 ir-3
+> Eigene Gefangene zum Tausch anbieten | rL
+~ Es dauert Monate. Vier kehren zurück. | S+3 L-4 ir+3
+> Vergeltung | rM a
+~ 50 Ein Gebäude weniger in Teheran. Die sieben hilft das nicht. | M+5 ir-9 g-4 oil+5
+~ 50 Das Gebäude war das Gefängnis. | M-6 S-10 g-8 ir-9

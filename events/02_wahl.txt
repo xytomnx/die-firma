@@ -1,0 +1,375 @@
+# wahl_start | Vier Kandidaten | de | chain ch=de u d=12
+Die Regierung in Berlin ist zerbrochen. Vier Parteien können gewinnen. Jede hätte ihren Preis und ihren Nutzen. Wen stützen wir?
+! Wir legen uns nicht fest. In Berlin nennt man das Neutralität. | e-3
+> Heimatblock (rechts): gegen Brüssel, für bilaterale Verträge
+~ Ruprecht Hallgart empfängt unseren Mann im Hinterzimmer. Er misstraut uns, aber er braucht Geld. | loy.hallgart+15 fr-5
+> Bürgerforum (konservativ): mehr Rüstung, feste Bündnisse
+~ Henrike Vossberg hört zu und macht sich keine Notizen. | loy.vossberg+10 M+2
+> Sozialer Aufbruch (links): gegen Konzerne, gegen Stützpunkte
+~ Tarik Wendland weiß nicht, wer ihm hilft. So soll es bleiben. | loy.wendland+8 M-5 S+3
+> Klimabund (ökologisch-liberal): neue Industrie, kein fremdes Gas
+~ Mira Osterkam fragt als Erste, was wir dafür wollen. | loy.osterkam+10 ru-4
+> Niemanden. Wir beobachten.
+~ Vielleicht ist es das Klügste. Vielleicht ist es nur bequem. | g+4
+
+# w01 | Das Fernsehduell | de | ch=de d=5 u
+Vier Kandidaten, neunzig Minuten, zwanzig Millionen Zuschauer. Wir haben die Fragen. Jemand in der Redaktion schuldet uns einen Gefallen.
+! Das Duell läuft ohne uns. Alle wirken müde. | 
+> Die Fragen an Vossberg geben
+~ 70 Sie antwortet, als hätte sie nie etwas anderes getan. | pB+3 pS-1
+~ 30 Sie antwortet zu schnell. Eine Moderatorin runzelt die Stirn. | pB-2 g-3
+> Die Fragen an Wendland geben
+~ 70 Er macht aus einer Falle einen Applaus. | pS+3 pB-1
+~ 30 Er weigert sich, sie zu lesen, und erzählt davon. | pS+1 g-5
+> Die Fragen an Hallgart geben
+~ 65 Er wirkt plötzlich staatsmännisch. | pH+3 pK-1
+~ 35 Er liest sie, vergisst sie und brüllt. | pH-2 pK+1
+> Die Fragen an Osterkam geben
+~ 70 Sie zerlegt drei Gegner mit Zahlen. | pK+3 pH-1
+~ 30 Ihre Zahlen stimmen. Niemand versteht sie. | pK-1
+
+# w02 | Geld aus Belgrad | rs | ch=de p=hallgart d=6
+Der Heimatblock hat Geld über eine Belgrader Firma erhalten. Dahinter steht Moskau. Wir haben die Überweisungen, Hallgart weiß es nicht.
+! Eine Zeitung findet die Überweisungen. Ohne Datum, ohne Wirkung. | pH-1
+> Veröffentlichen | rS
+~ 65 Hallgart spricht von Verrat. Seine Wähler auch, nur meinen sie ihn. | pH-5 ru-3
+~ 35 Die Wähler nennen es Lügenpresse und rücken zusammen. | pH+3
+> Ihm die Belege schenken
+~ Er trennt sich von den Russen und gewöhnt sich an uns. | loy.hallgart+25 know.hallgart g-3 pH+1
+> Moskau wissen lassen, dass wir es wissen
+~ Das Geld bleibt aus. Der Heimatblock kann die Plakate nicht bezahlen. | pH-3 ru+3
+
+# w03 | Die Doktorarbeit | de | ch=de p=vossberg d=6
+Ein Student hat bewiesen, dass Henrike Vossbergs Doktorarbeit von jemand anderem stammt. Er will nur Gerechtigkeit. Das macht ihn schwer zu kaufen.
+! Er stellt seinen Beweis ins Netz. | pB-4
+> Dem Studenten ein Stipendium in Boston besorgen | c8
+~ 60 Er nimmt an und sagt sich, er werde es später veröffentlichen. | g-1
+~ 40 Er lehnt ab und veröffentlicht auch das. | pB-5 g-4
+> Den Beweis verstärken
+~ Am Freitag weiß es das ganze Land. Vossberg entschuldigt sich. | pB-5 loy.vossberg-20 pK+2 pS+2
+> Vossberg warnen
+~ Sie gesteht es selbst, am Sonntag, mit fester Stimme. Man verzeiht ihr halb. | pB-2 loy.vossberg+22
+
+# w04 | Zwölf Jahre alte Fotos | de | ch=de p=wendland d=6
+Auf alten Überwachungsfotos steht Tarik Wendland neben Männern, die später verurteilt wurden. Er war zwanzig. Er hat mit ihnen gegessen, mehr nicht. Das sieht man auf Fotos nicht.
+! Die Fotos tauchen von selbst auf. | pS-3
+> Die Fotos verbreiten | rS
+~ 60 Man fragt nicht, was er tat, sondern neben wem er saß. | pS-5 g-2
+~ 40 Seine Mutter spricht im Fernsehen. Danach schämt sich das halbe Land. | pS+3 g-3
+> Die Fotos vernichten
+~ Er wird nie erfahren, dass wir es waren. | pS+1 loy.wendland+5 S+1
+> Siebold fragen, warum es sie gibt | rL
+~ Der deutsche Dienst hatte keine Erlaubnis. Siebold bittet dich, das zu vergessen. | know.siebold loy.siebold+10 de+3
+
+# w05 | Siebold will seinen Fall | de | ch=de p=siebold d=6 u
+Albrecht Siebold, Chef des deutschen Dienstes, hat unsere Leute in Berlin gezählt. Er nennt die richtige Zahl. Er sagt, er gehe im Frühjahr in Pension und wolle nicht als blind gelten.
+! Siebold hebt eine Wohnung von uns aus, vor Kameras. | g-9 de-5 spy-
+> Ihm einen Russen schenken | c10 rS
+~ 70 Er verhaftet seinen großen Fall und vergisst unsere Adresse. | de+5 loy.siebold+25 ru-4
+~ 30 Der Russe redet auch über uns. | g-7
+> Drei Viertel der Leute abziehen
+~ Siebold ist zufrieden. In Berlin wird es still. | g+5 S-5
+> Ihm seine illegale Überwachung zeigen | need.siebold
+~ Er schließt die Akte. Er grüßt nicht mehr. | loy.siebold-30 g+2
+
+# w06 | Das Stahlwerk | de | ch=de p=rottmar d=6
+Gesine Rottmar will ihr Werk verkaufen. Achttausend Stellen im Ruhrgebiet. Gibt sie es vor der Wahl bekannt, kippt der Westen. Sie fragt, welcher Termin uns passt.
+! Sie gibt es an einem Dienstag bekannt, der niemandem passt. | pB-2 pS+2 pH+2
+> Vor der Wahl
+~ Achttausend wütende Familien. Die Ränder wachsen. | pH+4 pS+3 pB-5
+> Nach der Wahl, gegen Schweigegeld | c25 bl
+~ Das Werk raucht bis zum Wahlabend. | pB+3 loy.rottmar+10
+> Meridian soll das Werk kaufen
+~ Ellery kauft, um uns einen Gefallen zu tun. Die Stellen bleiben, für ein Jahr. | pB+2 pK-1 loy.ellery+5 de+4 s-5
+
+# w07 | Kalter Januar | de | ch=de d=6
+Ein Gasterminal fällt aus, mitten im Frost. Wir könnten in zwei Tagen Schiffe schicken oder in zehn. Jeder Tag verändert die Umfragen.
+! Moskau bietet Hilfe an. Man nimmt sie. | de-8 ru+3 pH+2
+> Sofort liefern | c30
+~ Die Schiffe tragen unsere Fahne. Deutschland friert nicht. | de+9 pB+2
+> In zehn Tagen liefern
+~ Zehn Tage Kerzenlicht. Die Regierungsparteien stürzen. | pH+3 pS+3 pB-4 de-4
+> Nur Krankenhäuser beliefern, mit Kameras | c12
+~ Es ist richtig, und es sieht gut aus. | de+5 pK+2
+
+# w08 | Der Redenschreiber | de | ch=de p=hallgart d=6
+Hallgarts Redenschreiber will den Heimatblock verlassen. Er hat Hunderte interne Chats. Er hat außerdem eine Tochter, die seit Wochen nicht mehr mit ihm spricht.
+! Er bleibt. Seine nächste Rede ist die beste. | pH+3
+> Ihn auspacken lassen | c8
+~ 65 Das Land liest mit, was der Heimatblock nachts schreibt. | pH-5
+~ 35 Er wird vor seinem Haus zusammengeschlagen. Das Land ist entsetzt, für drei Tage. | pH-2 mood-1
+> Ihn als Quelle behalten | rS
+~ Er schreibt weiter, jetzt für zwei Leser. | know.hallgart know.hallgart S+3
+> Ihn überreden zu bleiben
+~ Seine Reden sind gut. Sehr gut sogar. | pH+3 loy.hallgart+6
+
+# w09 | Drohne über Ramstein | de | ch=de d=4 u
+Eine fremde Drohne ist über unserem größten Stützpunkt abgestürzt. Niemand bekennt sich. In vier Stunden wird die Presse es wissen. Was es bedeutet, entscheidet, wer zuerst spricht.
+! Wendland spricht zuerst. Er fragt, warum es den Stützpunkt gibt. | pS+3 M-3
+> Moskau beschuldigen
+~ 60 Die Republik rückt zusammen, rechts der Mitte. | pB+4 pS-3 ru-5
+~ 40 Die Drohne war türkisch. Jemand hatte sie gekauft. | g-4 tr-4 pS+2
+> Als Übung ausgeben | rM
+~ 70 Niemand glaubt es, niemand widerlegt es. | M+2 g-1
+~ 30 Ein Landwirt hat den Sprengkopf fotografiert. | g-6 de-4
+> Die Wahrheit sagen: Wir wissen es nicht
+~ Es ist ungewohnt. Es wirkt. | de+4 g+2 M-3
+
+# w10 | Osterkams Umfragen | de | ch=de p=osterkam d=6
+Der Klimabund hat Umfragen gefälscht, um kleine Parteien aus den Debatten zu drängen. Osterkam wusste davon. Ihr Wahlkampfleiter hat die Dateien seinem Freund gezeigt. Der Freund arbeitet für uns.
+! Der Freund wird eifersüchtig. Die Dateien landen im Netz. | pK-4
+> Die Dateien an Vauquel geben
+~ Paris veröffentlicht, Berlin tobt. | pK-6 loy.vauquel+10 pB+2 pS+2
+> Osterkam anrufen
+~ 60 Sie feuert ihn, noch am selben Abend. Sie weiß, wem sie das verdankt. | loy.osterkam+20 know.osterkam
+~ 40 Sie zeigt uns an. | g-6 pK+1
+> Aufheben
+~ Manche Dinge sind nach der Wahl mehr wert. | know.osterkam know.osterkam
+
+# w11 | Zwei Geldgeber | ch | ch=de p=rottmar,amsler d=6
+Gesine Rottmar finanziert über Urs Amslers Bank zwei Parteien gleichzeitig, Bürgerforum und Heimatblock. Keine weiß von der anderen. Amsler zeigt uns die Kontonummern, weil er Angst vor der Steuerfahndung hat.
+! Die Steuerfahndung zeigt sie allen. | pB-3 pH-3
+> Rottmar vor die Wahl stellen | rL
+~ Sie entscheidet sich für das Bürgerforum. Der Heimatblock merkt es an den Rechnungen. | pB+3 pH-3 loy.rottmar-10
+> Rottmar überreden, rechts zu wählen
+~ Sie überweist und wäscht sich danach die Hände. | pH+4 pB-2 loy.rottmar-5
+> Beide Konten leeren | rS
+~ 60 Achtzehn Millionen, und niemand kann sich beschweren. | s+18 pB-2 pH-2
+~ 40 Amsler meldet den Zugriff. Er musste. | g-6 ch-5
+
+# w12 | Die Bombe, die keine war | de | ch=de d=5 u
+In einem Koffer am Leipziger Bahnhof lag nichts als Wäsche. Trotzdem wurde drei Stunden lang geräumt, und eine Frau ist im Gedränge gestorben. Alle Parteien schreiben an ihren Reden.
+! Die lauteste Rede gewinnt. | pH+3
+> Den Kofferbesitzer diskret finden
+~ Ein Vertreter aus Kassel, der sich nicht getraut hat, sich zu melden. Die Reden fallen aus. | de+3 g+2
+> Eine Spur nach Teheran legen | rS a
+~ 50 Plötzlich geht es um Sicherheit. Das hilft, wem Sicherheit hilft. | pB+4 pS-3 ir-5 g-4
+~ 50 Der Vertreter aus Kassel meldet sich doch. | g-9 de-6
+> Der Familie der Toten helfen | c5
+~ Niemand erfährt es. Der Witwer schreibt einen Brief an die Botschaft. | g+1 de+2
+
+# w13 | Junge Stimmen | de | ch=de p=crewe d=6
+Nathan Crewes App entscheidet, was vier Millionen Erstwähler sehen. Crewe bietet an, den Regler ein wenig zu verschieben. Er sagt, er tue es sowieso, nur noch ohne Richtung.
+! Crewe verschiebt ihn, wie es ihm gefällt. | pH+2 pS+2
+> Nach rechts
+~ Aus Neugier wird Gewohnheit. | pH+5 pK-3 g-4 loy.crewe+8
+> Nach links und grün
+~ Aus Gewohnheit wird Überzeugung. | pS+3 pK+3 pH-3 g-4 loy.crewe+8
+> Zur Mitte
+~ Die Mitte langweilt. Aber sie hält. | pB+3 g-2 loy.crewe+5
+> Den Regler abschalten lassen | rL
+~ Crewe gehorcht. Für den Moment. | g+5 loy.crewe-15 de+4
+
+# w14 | Der Brief aus Moskau | ru | ch=de p=strugan d=6
+Generaloberst Strugan lässt uns über einen Priester ausrichten, dass Moskau sich aus der deutschen Wahl heraushält, wenn wir es auch tun. Er meint es ernst. Er meint es meistens ernst.
+! Moskau legt los. | pH+3 pS+2
+> Annehmen und einhalten
+~ Drei Monate Ruhe. Es fühlt sich an wie Fasten. | g+8 ru+6 S-4
+> Annehmen und brechen | rS
+~ 55 Strugan merkt es zu spät. | e+4 loy.strugan-25
+~ 45 Strugan merkt es sofort und veröffentlicht den Brief. | g-8 de-6 loy.strugan-25
+> Ablehnen
+~ Der Priester segnet unseren Mann und geht. | ru-3
+
+# w15 | Was Dana Whitlock fragt | us | ch=de p=whitlock d=5
+Dana Whitlock fragt nach einer Wohnung in Berlin, nach einem Stromvertrag und nach einem Mann, der dort nie schläft. Drei Fragen, alle drei zu genau.
+! Ihr Artikel hat die Überschrift: Wer wählt in Berlin? | g-10 de-5
+> Ihr etwas Größeres geben | rS
+~ 60 Sie lässt Berlin liegen und stürzt sich auf Ironvale. | loy.lockhart-20 know.lockhart g+2
+~ 40 Sie nimmt das Größere und fragt weiter nach Berlin. | g-5 loy.lockhart-20
+> Die Wohnung auflösen
+~ Als sie klingelt, öffnet eine Studentin. | g+1 S-2
+> Sie treffen
+~ 50 Sie glaubt dir nicht. Aber sie wartet bis nach der Wahl. | loy.whitlock+12
+~ 50 Sie hat das Treffen fotografieren lassen. | g-9
+
+# w16 | Der Generalstreik | de | ch=de d=6
+Züge, Häfen, Müll: Alles steht. Die Gewerkschaften verlangen eine Stimme im Wahlkampf. Sie haben genug Geld für zwei Wochen. Wir könnten daraus vier machen oder eine.
+! Nach zwei Wochen endet es, wie es enden musste. | pS+1
+> Die Streikkasse füllen | c15 bl
+~ 70 Vier Wochen Stillstand. Das Land sucht Schuldige und findet die Mitte. | pS+5 pB-4
+~ 30 Ein Kassierer fragt, woher das Geld kommt. | g-5 pS-2
+> Eine Einigung erzwingen | rL
+~ Nach neun Tagen fahren die Züge. | pB+3 de+4
+> Streikbrecher bezahlen | c10 rM
+~ Es kommt zu Blut vor den Toren. | pH+3 pS+3 pB-4 g-3
+
+# w17 | Ein Kandidat bricht zusammen | de | ch=de p=wendland d=4 u
+Tarik Wendland ist auf der Bühne zusammengebrochen. Erschöpfung, sagen die Ärzte. Seine Krankenakte liegt seit einer Stunde auf unserem Server. Darin steht mehr als Erschöpfung.
+! Er kommt nach drei Tagen zurück, blass und beliebt. | pS+3
+> Die Akte löschen
+~ Es gibt Dinge, die niemanden etwas angehen. | S-1 g+2
+> Die Akte durchsickern lassen | rS
+~ 50 Seine Partei fragt, ob er es bis zur Wahl schafft. | pS-5 g-3
+~ 50 Die Menschen stehen mit Blumen vor der Klinik. | pS+4 g-6
+> Ihm unseren besten Arzt schicken | c4
+~ Er wird gesund. Der Arzt bleibt in seiner Nähe. | loy.wendland+18 know.wendland
+
+# w18 | Die Koalition im Keller | de | ch=de after=420 d=6
+Vossberg und Osterkam treffen sich heimlich im Keller eines Restaurants. Sie verhandeln über eine Regierung, die es erst geben kann, wenn beide gewinnen. Der Kellner arbeitet für uns.
+! Der Kellner verschüttet Wein. Mehr erfahren wir nicht. |
+> Mithören und schweigen
+~ Wir kennen jetzt den Preis von beiden. | know.vossberg know.osterkam S+2
+> Das Treffen öffentlich machen
+~ 60 Ihre Anhänger fühlen sich verkauft. | pB-3 pK-3 pH+3 pS+2
+~ 40 Ihre Anhänger sind erleichtert. | pB+3 pK+3
+> Ein eigenes Papier dazulegen | rL c15
+~ Die Verteidigungsquote steht jetzt im Entwurf. Niemand weiß, wer sie hineinschrieb. | de+8 M+4
+
+# w19 | Das Netz der Alten | at | ch=de d=6
+In Wien treffen sich pensionierte Offiziere aus drei Ländern. Sie reden über einen Plan für den Fall, dass die Falschen gewinnen. Sie haben Listen. Auf einer stehen Namen von Richtern.
+! Sie reden weiter. | pH+1
+> Siebold informieren | rL
+~ Neun Verhaftungen im Morgengrauen. | de+6 loy.siebold+15 pH-3
+> Einen von ihnen anwerben | rM c12
+~ 60 Wir sitzen jetzt mit am Tisch. | M+3 S+2 spy+
+~ 40 Er hat es den anderen gesagt, bevor wir zahlten. | g-4
+> Sie bewaffnen lassen und filmen | rS a
+~ 45 Der Film läuft eine Woche vor der Wahl. | pH-8 pB+4 g-4
+~ 55 Sie haben geschossen, bevor wir fertig waren. Zwei Polizisten sind tot. | g-10 mood-2 de-5
+
+# w20 | Die letzte Woche | de | ch=de after=520 d=6 u
+Noch wenige Tage. In jedem Lager liegt eine letzte Geschichte bereit. Wir könnten eine davon auslösen, oder alle, oder dafür sorgen, dass keine erscheint.
+! Alle erscheinen, am selben Morgen. | pH-1 pB-1 pS-1 pK-1
+> Unsere Seite schützen | c35
+~ Ihre Geschichte erscheint nicht. Die anderen drei schon. | +schutz e+2
+> Alles freigeben | rS
+~ Deutschland liest vier Skandale an einem Tag und glaubt keinen. | pH+3 pS+2 pB-3 g-3
+> Alles zurückhalten | c20
+~ Es wird eine ruhige Wahl. Manche nennen das Demokratie. | de+6 g+4
+
+# w21 | Die Frau aus dem Wahlamt | de | ch=de rk=3 d=6
+Eine Beamtin im Wahlamt hat bemerkt, dass ein Wahlkreis seit Jahren falsch gezählt wird, aus Versehen, um zweitausend Stimmen. Sie will es melden. Wem es nützt, hängt davon ab, wann.
+! Sie meldet es sofort. Niemand versteht es. |
+> Sie darin bestärken
+~ Das Amt entschuldigt sich. Das Vertrauen steigt, seltsamerweise. | de+5 g+2
+> Sie bitten zu warten | c6
+~ 60 Wir haben jetzt einen Grund, jedes Ergebnis anzufechten. | +wahlfehler S+2
+~ 40 Sie hat die Bitte zu Protokoll gegeben. | g-6 de-3
+> Den Fehler vergrößern | rS a
+~ 45 Aus zweitausend werden zwanzigtausend, gerade richtig verteilt. | pB+2 pH+2 g-6
+~ 55 Ein Statistiker in Mannheim bemerkt es in einer Nacht. | g-12 de-9
+
+# w22 | Polnische Sorgen | pl | ch=de d=6
+Warschau fürchtet jeden deutschen Wahlausgang, aber einen besonders. Der polnische Dienst bietet uns Aufnahmen aus dem Umfeld des Sozialen Aufbruchs an. Sie wurden auf deutschem Boden gemacht.
+! Warschau benutzt sie selbst, ungeschickt. | pS+2 pl-4
+> Annehmen
+~ 60 Das Material ist gut. | pS-4 pl+6 g-2
+~ 40 Das Material ist gefälscht, und das sieht man. | pS+3 pl-3 g-4
+> Ablehnen und Berlin warnen
+~ Berlin dankt. Warschau nicht. | de+6 pl-8
+> Ablehnen und schweigen
+~ Warschau versteht. Es hat Geduld. | pl+2
+
+# w23 | Der Pfarrer | de | ch=de d=6
+Ein Pfarrer aus Sachsen hält jeden Montag eine Rede. Erst kamen dreißig Menschen, jetzt kommen dreißigtausend. Er gehört zu keiner Partei. Jede hätte ihn gern.
+! Er ruft zum Nichtwählen auf. Viele hören auf ihn. | pS-1 pB-1 de-3
+> Ihn mit dem Heimatblock zusammenbringen
+~ 55 Sie beten gemeinsam, vor Kameras. | pH+4
+~ 45 Er predigt gegen Hallgart, mit Namen. | pH-4
+> Ihn mit dem Sozialen Aufbruch zusammenbringen
+~ 55 Er spricht von den Armen, und Wendland steht neben ihm. | pS+4
+~ 45 Er fragt Wendland nach Gott. Die Antwort gefällt niemandem. | pS-3
+> Ihn in Ruhe lassen
+~ Am letzten Montag sagt er, man solle wählen, wen man wolle, aber in Würde. | de+3 g+1
+
+# w24 | Die Rechnung der Wähler | de | ch=de if=dollarlost d=6
+Seit der Dollar wankt, ist das Leben auch in Deutschland teurer geworden. Die Parteien streiten, wer schuld ist. Zum ersten Mal lautet eine Antwort: wir.
+! Die Antwort setzt sich durch. | de-8 pS+2 pH+2
+> Peking beschuldigen | rS
+~ 60 Es ist nicht ganz falsch. Das hilft. | cn-4 de+3 pB+2
+~ 40 Peking legt Zahlen vor. | de-5 e-2
+> Einen Preisnachlass für Öl anbieten | c45
+~ Teuer, sichtbar, wirksam. | de+9 pB+2
+> Schweigen
+~ Wer schweigt, gibt anderen das Wort. | de-4
+
+# w25 | Das Interview | fr | ch=de p=vauquel d=5
+Claire Vauquel möchte ein Interview mit dir, ohne Namen, ohne Bild. Sie schreibt über fremde Dienste in Berlin und sagt, sie schreibe den Text so oder so. Deine Version koste nur eine Stunde.
+! Ihr Text kommt ohne deine Version aus. | g-7
+> Das Interview geben
+~ 50 Sie hält sich an die Abmachung. Der Text ist hart, aber er nennt niemanden. | g-2 loy.vauquel+15
+~ 50 Sie hält sich an die Abmachung. Ihr Fotograf nicht. | g-9
+> Einen Doppelgänger schicken | rS
+~ 60 Er erzählt ihr eine Stunde lang nichts. | g+1 S+2
+~ 40 Sie erkennt es an den Schuhen. | g-6 loy.vauquel-10
+> Ihren Bruder erwähnen | need.vauquel
+~ Sie schreibt den Text nicht. Sie wird dich suchen, ihr Leben lang. | g+3 loy.vauquel-40 +vauquelfeind
+
+# w26 | Spende für die Mitte | us | ch=de p=lockhart d=6
+Judith Lockhart will, dass die nächste deutsche Regierung bei Ironvale bestellt. Dreißig Milliarden, zehn Jahre. Sie bietet an, unseren Einsatz zu bezahlen, wenn wir die Bestellung zur Bedingung machen.
+! Sie fährt selbst nach Berlin und redet zu viel. | g-4 de-3
+> Annehmen
+~ Das Geld ist da. Die Bedingung auch. | s+35 pB+2 pS+2 loy.lockhart+12 g-3 +ironvale
+> Annehmen, ohne die Bedingung zu stellen
+~ 50 Sie merkt es erst, wenn es zu spät ist. | s+35 loy.lockhart-15
+~ 50 Sie merkt es jetzt. | L-5 loy.lockhart-25
+> Ablehnen | rL
+~ Im Kongress fragt jemand, warum du gegen Arbeitsplätze bist. | L-5 g+3 de+3
+
+# w27 | Die Nacht vor dem Parteitag | de | ch=de mp d=5
+Zwei Delegierte können den Parteitag des Bürgerforums drehen. Einer will Geld, einer will Angst vor seiner Frau haben müssen. Für beide reicht die Zeit nicht.
+! Der Parteitag dreht sich von selbst, in die falsche Richtung. | pB-3
+> Den ersten bezahlen | c15 rL
+~ Er stimmt richtig und nimmt die U-Bahn nach Hause. | pB+3 loy.vossberg+8
+> Den zweiten erschrecken | rS
+~ 65 Er stimmt richtig. Er sieht sich auf dem Heimweg um. | pB+3 g-2
+~ 35 Er gesteht seiner Frau alles, auch uns. | pB-2 g-5
+> Das Licht ausfallen lassen | rM
+~ Der Parteitag wird verschoben. Alle haben Zeit nachzudenken, leider. | pB-1 g-2
+
+# w28 | Siegerlächeln | de | ch=de p=siebold after=560 d=5
+Siebold hat die Prognose für den Wahlabend, zwei Tage zu früh. Er gibt sie uns aus Freundschaft. Er sagt dazu, dass er für seine Freundschaft bald keinen Titel mehr habe.
+! Siebold geht in Pension und schreibt ein Buch. | g-5
+> Ihm eine Stelle in Washington geben | c10
+~ Er bringt dreißig Jahre Wissen mit. | de+4 know.hallgart know.vossberg loy.siebold+20
+> Ihm danken
+~ Dank ist keine Währung. Er schreibt trotzdem kein Buch. | loy.siebold-5
+> Die Prognose an der Börse nutzen | rL
+~ Vor Öffnung der Wahllokale sind wir reicher. | s+30 g-4
+
+# w29 | Der Kanzlerflieger | de | ch=de rk=4 d=5 u
+Die geschäftsführende Kanzlerin fliegt morgen nach Riad. Ein Techniker in Köln sagt, er könne dafür sorgen, dass sie dort ein paar Tage festsitzt. Er sagt ausdrücklich: festsitzt, nicht abstürzt.
+! Sie fliegt, landet und unterschreibt, was sie will. |
+> Festsitzen lassen | rM a
+~ 60 Vier Tage Wüste, während zu Hause die Krise tobt. | pB-3 pK+2 pS+2 g-3
+~ 40 Das Flugzeug kehrt brennend um. Alle leben, aber niemand glaubt an Zufall. | g-12 de-8
+> Den Techniker melden
+~ Berlin staunt, dass wir so etwas melden. | de+7 g+3
+> Den Techniker behalten
+~ Man weiß nie, welches Flugzeug als Nächstes kommt. | S+3 spy+
+
+# inq1 | Erste Anhörung | us | chain inq u d=6 p=calloway
+Senatorin Calloway hat dich geladen. Kameras, Wasser, ein Mikrofon. Sie fragt, wer die Operationen genehmigt hat. Es gibt ein Protokoll. Sie weiß nicht, ob es noch existiert.
+! Du erscheinst nicht. Man zeigt einen leeren Stuhl, stundenlang. | L-10 mood-3
+> Das Protokoll vernichten | rS
+~ 60 Es hat nie existiert. | g+8
+~ 40 Praeger hat eine Kopie. | g-4 L-8
+> Aussagen
+~ Vier Stunden Wahrheit, sorgfältig ausgewählt. | L+6 loy.calloway+10 g+3
+> Die Verantwortung nach oben schieben
+~ Der Präsident sieht zu. Er macht sich eine Notiz. | g+5 L-8 loy.thayer-15
+
+# inq2 | Zweite Anhörung | us | chain inq u d=6
+Der Ausschuss hat einen Zeugen: einen deiner früheren Männer. Er zittert. Er hat noch nicht gesagt, was er weiß. Morgen um neun sagt er es.
+! Er sagt alles. | g-3 L-6
+> Mit ihm sprechen, bevor es neun ist
+~ 60 Er spricht um neun über etwas anderes. | g+6
+~ 40 Er trägt ein Mikrofon. | g-4 L-8
+> Seine Familie versorgen | c20 bl
+~ Er erinnert sich schlecht. Sehr schlecht sogar. | g+6
+> Ihn reden lassen
+~ Es tut weh, aber es ist danach vorbei. | L+4 mood+2 g+2
+
+# inq3 | Dritte Anhörung | us | chain inq u d=6 p=calloway
+Calloway bietet dir unter vier Augen einen Handel an. Ein Name für das Ende der Untersuchung. Es muss jemand sein, der wichtig genug ist, dass es wehtut.
+! Sie nimmt sich den Namen selbst: deinen. | L-12 e-6
+> Den Vertreter des Militärs opfern | rM
+~ Ein General geht in Pension. Er sagt kein Wort, und das ist schlimmer. | M-15 g+10 L+5
+> Den Archivchef opfern | rS
+~ Ein Mann, der dreißig Jahre geschwiegen hat, schweigt auch jetzt. | S-15 g+10 L+5
+> Keinen Namen nennen | rL
+~ 50 Sie respektiert es. Sie beendet es trotzdem nicht. | L-4 M+6 S+6
+~ 50 Sie nennt es Missachtung und kürzt dir die Mittel. | b-40 M+6 S+6
+> Ihr die Akte ihres Sohnes zeigen | need.calloway
+~ Sie schließt die Sitzung. Sie wird es dir nie verzeihen. | g+12 loy.calloway-50

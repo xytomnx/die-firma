@@ -1,0 +1,343 @@
+# p01 | Der Mann vor der Botschaft | co | p=arboleda d=6
+Mateo Arboleda führt in den Umfragen und will unsere Basis schließen. Heute steht er allein vor der Botschaft in Bogotá und bittet um ein Gespräch. Seine Leibwächter warten um die Ecke.
+! Er wartet eine Stunde, dann gibt er ein Interview. | co-8
+> Ihn hereinbitten
+~ 60 Er will die Basis schließen, aber in fünf Jahren, nicht in einem. Darüber lässt sich reden. | co+6 loy.arboleda+15
+~ 40 Er wollte nur gesehen werden, wie er hineingeht. | co-3
+> Ihm zeigen, woher seine Leibwächter kommen | need.arboleda
+~ Er entlässt sie noch am Abend. Eine Woche später ist er ohne Schutz. | loy.arboleda+5 co+3 +arboledaschutzlos
+> Die Tür geschlossen lassen
+~ Das Bild von ihm vor der geschlossenen Tür hängt bald in jedem Dorf. | co-9
+
+# p02 | Ohne Schutz | co | if=arboledaschutzlos p=arboleda d=4 u
+Wir wissen, dass in zwei Tagen jemand auf Arboleda schießen wird. Es ist sein altes Kartell. Wir müssten nur nichts tun.
+! Wir tun nichts. | co+6 dead.arboleda mood-2 -arboledaschutzlos
+> Ihn warnen
+~ Er überlebt und weiß, wem er es verdankt. Er will die Basis immer noch schließen. | loy.arboleda+30 co+5 -arboledaschutzlos
+> Den Schützen nach der Tat fassen | rM
+~ 60 Wir haben das Kartell und keinen Gegner mehr. Niemand stellt die naheliegende Frage. | co+9 dead.arboleda M+3 -arboledaschutzlos
+~ 40 Jemand stellt sie. | co-8 g-9 dead.arboleda -arboledaschutzlos
+> Zusehen und nichts aufschreiben
+~ Es gibt keine Akte. Es gibt nur eine Beerdigung. | co+6 dead.arboleda S-4 -arboledaschutzlos
+
+# p03 | Die Wahl der Generäle | eg | d=6
+In Kairo streiten zwei Generäle um die Nachfolge. Der eine ist klug und hasst uns. Der andere ist dumm und liebt uns.
+! Der Kluge gewinnt. | eg-8
+> Den Dummen stützen | c30
+~ 60 Er regiert, schlecht und in unserem Sinn. | eg+14 mood-1
+~ 40 Der Kluge lässt ihn verhaften, mit unseren Quittungen in der Tasche. | eg-14 g-5
+> Dem Klugen ein ehrliches Angebot machen | rL
+~ 50 Er hasst uns weiter, aber er hält sich an Verträge. | eg+7 L+3
+~ 50 Er lehnt ab, sehr höflich. | eg-3
+> Den Streit verlängern | rS
+~ Zwei schwache Generäle brauchen einen starken Freund. | eg+6 g-2 sa-2
+
+# p04 | Wasser | et | p=tessema d=6
+Äthiopien füllt seinen Staudamm, Ägypten verdurstet auf dem Papier und bald wirklich. Selam Tessema könnte vermitteln. Sie verlangt nur, dass wir diesmal nichts daran verdienen.
+! Kairo schickt Flugzeuge zur Erkundung. | eg-4 et-4 oil+3
+> Tessema vermitteln lassen | c12
+~ 65 Ein Vertrag über Zentimeter. Er wird Leben retten, und niemand wird es merken. | eg+6 et+7 loy.tessema+20 L+3
+~ 35 Beide Seiten unterschreiben und füllen weiter. | eg-3 et-2
+> Kairo Satellitenbilder verkaufen | rM
+~ Kairo weiß nun, wo der Damm am schwächsten ist. | s+20 eg+7 et-10
+> Den Damm in aller Stille verwundbar machen | rS a
+~ 50 Wir haben den Schlüssel zu einem Land. | e+6 g-4 et-2
+~ 50 Ein Ingenieur findet die Veränderung. | et-16 g-8 loy.tessema-25
+
+# p05 | Der alte Vertrag | pa | p=sandoval d=6
+Ricardo Pym hat im Archiv einen Vertrag von 1977 gefunden. Darin steht, dass uns ein Streifen Land am Kanal noch immer gehört. Peking hat dort gerade einen Hafen gebaut.
+! Er verkauft den Vertrag an Peking. | pa-5 cn+3
+> Den Streifen beanspruchen | rL
+~ 55 Peking sitzt plötzlich auf unserem Grund. | cn-6 e+6 pa-4
+~ 45 In ganz Lateinamerika brennen Fahnen. | pa-12 co-5 mx-5 br-5
+> Den Vertrag kaufen und schweigen | c15
+~ Man wird sich daran erinnern, wenn es nützt. | pa+3 loy.sandoval+10 e+2
+> Ihn Panama zurückgeben, öffentlich
+~ Niemand hätte es je gemerkt. Gerade deshalb wirkt es. | pa+14 co+4 e+3 M-3
+
+# p06 | Die Frau des Präsidenten | ph | d=6
+Die Frau des philippinischen Präsidenten schreibt unserer Botschaft, ihr Mann verliere den Verstand. Er unterschreibe alles, was man ihm morgens hinlegt. Morgens liegt dort meistens etwas aus Peking.
+! Er unterschreibt einen Hafen. | ph-9 cn+3
+> Etwas früher aufstehen als Peking | rS
+~ 65 Er unterschreibt jetzt um sieben für uns. | ph+10 g-3
+~ 35 Um sechs für Peking. | ph-7
+> Ihr helfen, ihn zum Rücktritt zu bewegen | rL
+~ 55 Er tritt ab, mit Würde. Sie wird gewählt. | ph+9
+~ 45 Er hält sie für eine Agentin. An diesem Punkt hat er nicht ganz unrecht. | ph-8
+> Einen Arzt schicken, der beides berichtet | c8
+~ Der Arzt sagt, es dauere noch ein Jahr. | ph+4 S+2
+
+# p07 | Grenzstein 44 | in | d=5 u
+Indische und pakistanische Soldaten prügeln sich um einen Stein in viertausend Metern Höhe. Drei Tote, keine Kugeln. Beide Hauptstädte fragen uns, wer angefangen hat. Wir wissen es.
+! Beide entscheiden es selbst. | in-4 pk-4 oil+5
+> Die Wahrheit sagen: Indien
+~ Neu-Delhi vergisst das nicht. Islamabad auch nicht. | in-10 pk+11
+> Lügen: Pakistan
+~ 60 Niemand sonst hat Bilder. | in+11 pk-10
+~ 40 Peking hat Bilder. | in-2 pk-12 g-5 e-3
+> Sagen, dass Wolken waren
+~ Keiner glaubt es, beide sind erleichtert. | in+2 pk+2 M+1
+
+# p08 | Das Kloster | ge | d=6
+In einem georgischen Kloster lebt ein früherer russischer Präsidentenberater als Mönch. Er hat ein Schweigegelübde abgelegt. Moskau schickt jeden Monat jemanden, um zu prüfen, ob er sich daran hält.
+! In diesem Monat schickt Moskau zwei. Danach schweigt er für immer. | ru+1 ge-2
+> Ihn um ein einziges Gespräch bitten
+~ 45 Er bricht sein Gelübde, schriftlich, auf vierzig Seiten. | know.strugan know.perelyg ru-5
+~ 55 Er schüttelt den Kopf und segnet unseren Mann. | S+1
+> Ihn schützen | rM c10
+~ Im Kloster arbeitet jetzt ein sehr kräftiger Gärtner. | ge+5 ru-2 M+1
+> Behaupten, er habe geredet | rS
+~ Moskau ändert drei Codes und zwei Minister. Der Mönch stirbt im Herbst. | ru-8 S+2 e+4 g-2
+
+# p09 | Fünfzig Schiffe | id | d=6
+Vor Indonesien liegen fünfzig chinesische Fischerboote und fischen nicht. Jakarta bittet uns um Hilfe, aber es darf nicht nach Hilfe aussehen.
+! Aus fünfzig werden hundert. | id-7 cn+2
+> Ein Forschungsschiff mit sehr großen Kränen schicken | rM
+~ 65 Die Boote gehen. Das Forschungsschiff erforscht. | id+9 cn-3
+~ 35 Ein Boot rammt es. Es gibt Tote und zwei Versionen. | id+3 cn-8 M-3
+> Jakarta eigene Boote bezahlen | c30
+~ Sie sind klein, aber sie tragen Jakartas Fahne. | id+10
+> Die Fischer bezahlen
+~ 55 Sie fischen jetzt wirklich. | id+5 cn-1 s-10
+~ 45 Sie nehmen das Geld und bleiben. | id-2 s-10
+
+# p10 | Der Dissident | cu | d=6
+Ein kubanischer Dichter hungert seit vierzig Tagen im Gefängnis. Stirbt er, gibt es Aufstände. Lebt er, gibt es Gespräche. Beides hätte Vorteile, sagt ein Analyst, und niemand widerspricht.
+! Er stirbt. Es gibt keine Aufstände, nur Stille. | cu-3 mood-1
+> Seine Freilassung aushandeln | rL
+~ 60 Er landet in Miami, vierzig Kilo schwer, und liest ein Gedicht. | cu+6 L+5 mood+2
+~ 40 Havanna verlangt einen Spion zurück, der Menschen getötet hat. Wir geben ihn. | cu+9 M-5 mood-1
+> Den Aufstand vorbereiten | c20 rS
+~ 45 Als er stirbt, brennt Havanna drei Nächte. | cu+8 g-4 mood-1
+~ 55 Havanna war vorbereitet. Die Verhafteten sind sehr jung. | cu-6 g-6
+> Dem Wärter Geld für Suppe geben | c2
+~ Er isst. Niemand weiß, warum. | cu+2 g+1
+
+# p11 | Zwei Präsidenten | za | d=6
+Nach einer unklaren Abstimmung in Pretoria nennen sich zwei Männer Präsident. Beide rufen an. Wen wir zuerst zurückrufen, der ist es.
+! Peking ruft zurück. | za-9 cn+2
+> Den Gewählten
+~ 60 Er hält sich, knapp. Er wird unabhängig sein, auch von uns. | za+7 g+2
+~ 40 Er hält sich nicht. | za-7
+> Den Nützlichen
+~ 60 Er hält sich mit fremder Hilfe, und er weiß es. | za+12 g-4
+~ 40 Zwei Millionen gehen auf die Straße. | za-12 g-3
+> Beide gleichzeitig, auf zwei Leitungen
+~ Nach sechs Stunden teilen sie sich das Land wie eine Firma. | za+5 L+3
+
+# p12 | Das Haus der Toten | lb | d=6
+In Beirut wurde ein Archiv gefunden: Geburtsurkunden von Menschen, die nie geboren wurden. Unsere, russische, syrische. Wer es bekommt, kennt jede falsche Identität im Nahen Osten.
+! Es bekommt jemand anderes. | g-8 spy-
+> Kaufen | c40 bl
+~ Sechs Lastwagen. Wir lesen monatelang. | know.kavehpour know.yurdag know.haddad S+5 g+2
+> Verbrennen | rM
+~ Alle fangen von vorn an, auch wir. | S-4 ru-2 g+6
+> Nur unsere Seiten herausreißen | rS
+~ 55 Niemand merkt, dass etwas fehlt. | g+5 S+3
+~ 45 Es fällt auf, wessen Seiten fehlen. | g-7 lb-4
+
+# p13 | Heimkehr des Königs | ma | d=6
+Ein exilierter Prinz will nach Marokko zurück und hat dafür ein Programm: Demokratie, Verfassung, freie Presse. Der jetzige König ist unser ältester Freund in der Region.
+! Der Prinz landet. Er wird am Rollfeld verhaftet. | ma+2 mood-1
+> Den König warnen
+~ Der Prinz kommt nie an. Der König schickt Datteln. | ma+9 g-2
+> Den Prinzen stützen | c25 rS
+~ 35 Ein junges Land, eine neue Fahne, und wir waren dabei. | ma+14 e+5 g-3
+~ 65 Der König überlebt, und unsere Freundschaft nicht. | ma-18
+> Beide an einen Tisch bringen | rL
+~ 50 Der König nennt eine Reform nach sich selbst. Der Prinz wird Minister. | ma+7 L+4
+~ 50 Keiner kommt. | ma-2
+
+# p14 | Bergwerk 9 | cd | p=mbuyi d=6
+Nach einem Einsturz sind hundertzwölf Bergleute verschüttet. Joseph Mbuyi bittet alle um Hilfe, auch uns, auch Peking. Peking schickt Maschinen, in neun Tagen.
+! In neun Tagen ist es zu spät. | cd-4
+> Unsere Pioniere schicken | rM c15
+~ 70 Neunzig kommen lebend heraus. Mbuyi kniet vor den Kameras. | cd+14 loy.mbuyi+30 M+6 mood+2
+~ 30 Ein zweiter Einsturz, acht von uns darunter. | cd+6 loy.mbuyi+15 M-8 mood-2
+> Nur gegen die Rechte am Bergwerk
+~ Er unterschreibt auf einem Stein. | cd+5 s+25 loy.mbuyi-20 g-3
+> Geld schicken | c8
+~ Geld kann man nicht unter Steine schieben. | cd+1
+
+# p15 | Das Reservat | br | p=fontoura d=6
+Unter einem geschützten Wald liegt, was Brasilien reich machen würde. Außenministerin Fontoura will ihn schützen und fragt, ob die Welt dafür zahlt. Meridian fragt, ob wir das verhindern.
+! Der Präsident verkauft den Wald, ehe jemand antwortet. | br-4 loy.fontoura-10
+> Zahlen | c45
+~ Der Wald bleibt. Fontoura auch. | br+10 loy.fontoura+20 mood+2
+> Meridian helfen | rL
+~ 60 Die Straße ist in drei Monaten gebaut. | s+30 loy.ellery+10 loy.fontoura-25 br-5
+~ 40 Ein Dorf stellt sich vor die Bagger. | s+10 br-9 g-5
+> Fontoura Beweise gegen Meridian geben | need.ellery
+~ Sie kippt den Vertrag an einem Vormittag. | br+9 loy.fontoura+15 loy.ellery-25
+
+# p16 | Der ehrliche Polizist | mx | p=barragan d=6
+Polizeichef Barragán will aussteigen und ins Schutzprogramm. Er hat einen unserer Männer verschwinden lassen, das wissen wir. Er kann uns zwanzig andere zeigen, die Schlimmeres taten.
+! Er hängt am Morgen von einer Brücke. | mx-3 dead.barragan
+> Ihn aufnehmen
+~ Er redet elf Tage. Die Familie unseres Mannes erfährt, wer nun in Arizona lebt. | mx+8 S-5 M-4 e+3 arr.barragan
+> Ihn ausfragen und zurückschicken | rM
+~ Man findet ihn zwei Tage später. Unsere Leute trinken darauf, einige nicht. | mx+4 dead.barragan M+5 g-4
+> Ihn im Amt lassen und führen | rS
+~ 55 Wir besitzen jetzt die Polizei einer Millionenstadt. | mx+9 know.barragan g-3
+~ 45 Das Kartell erhöht sein Gehalt. | mx-5
+
+# p17 | Sieben Minuten Stille | jp | d=5 u
+In Tokio sind alle Banken für sieben Minuten ausgefallen. Es war ein Test, sagt unser bester Mann, und der Ernstfall komme am Freitag. Wir könnten Tokio warnen, müssten aber sagen, woher wir es wissen: Wir hören dort mit.
+! Am Freitag fällt alles aus. | jp-6 mood-3 oil+2
+> Warnen
+~ Der Freitag bleibt ruhig. Tokio dankt und reißt unsere Kabel heraus. | jp+4 S-6
+> Anonym warnen | rS
+~ 55 Tokio ist vorbereitet und fragt nicht weiter. | jp+6
+~ 45 Tokio hält es für einen Scherz. | jp-5 mood-2
+> Selbst am Freitag eingreifen | rM c20
+~ 60 Wir fangen den Angriff ab. Er kam aus Pjöngjang. | jp+9 M+4 e+3
+~ 40 Wir sind zu langsam und stehen in den Protokollen. | jp-9 g-6
+
+# p18 | Der Trauermarsch | tr | p=yurdag d=6
+Ein beliebter Bürgermeister in Anatolien ist gestorben, mit zweiundfünfzig, am Herzen. Hunderttausende trauern. Yurdag möchte wissen, ob wir etwas gesehen haben. Wir haben alles gesehen.
+! Er nimmt an, wir hätten geholfen. | tr-5 loy.yurdag-8
+> Ihm die Bilder geben
+~ Es waren seine eigenen Leute. Er wusste es. Er wollte nur wissen, ob wir es wissen. | tr-2 know.yurdag loy.yurdag-5
+> Sagen, wir hätten nichts gesehen
+~ Er nickt. Wir teilen jetzt etwas. | tr+7 loy.yurdag+15 g-2
+> Die Bilder der Opposition geben | rS
+~ 50 Ankara bebt einen Monat. | tr-10 e+4 mood+1
+~ 50 Die Opposition wird verhaftet, mit unseren Bildern. | tr-6 g-6
+
+# p19 | Ein Volk zieht um | ng | after=50 d=6
+Der Regen ist zum dritten Mal ausgeblieben. Vierhunderttausend Menschen gehen nach Süden. Auf ihrem Weg liegen eine Grenze, eine Pipeline und eine Wahl.
+! Sie gehen weiter. An der Grenze wird geschossen. | ng-6 mood-3
+> Lager bauen | c35
+~ Zelte bis zum Horizont. Man nennt sie nach uns. | ng+9 mood+2 L+3
+> Die Pipeline sichern | rM c12
+~ Das Öl fließt. Die Menschen gehen daran entlang. | ng+3 oil-3 M+2 mood-2
+> Nachbarländer bezahlen, damit sie öffnen | c20
+~ 60 Drei Grenzen gehen auf. | ng+6 et+3 e+2
+~ 40 Zwei nehmen das Geld und schließen wieder. | ng-3
+
+# p20 | Der Dolmetscher, den wir vergaßen | iq | d=6
+Ein irakischer Dolmetscher, der uns neun Jahre gedient hat, bekommt seit neun Jahren kein Visum. Heute hat man ihm den Kopf seines Hundes vor die Tür gelegt.
+! Morgen ist es nicht der Hund. | iq-5 S-5 mood-2
+> Ihn ausfliegen
+~ Ein Flugzeug, ein Mann, eine Frau, drei Kinder. Es hätte immer so einfach sein können. | iq+3 S+6
+> Alle Dolmetscher ausfliegen | c35 rL
+~ Elfhundert Menschen. In Washington fragt man, wer das bezahlt. | iq+6 S+10 L-5 mood+2
+> Ihn bitten, noch einmal zu helfen
+~ Er hört sich an, was wir brauchen. Dann schließt er die Tür. | S-6 iq-3
+
+# p21 | Das rote Telefon | ru | after=120 d=4 u
+Das alte Telefon nach Moskau klingelt. Es ist nicht der Präsident, es ist Strugan. Er sagt, in seinem Land gebe es heute Nacht Bewegung, und wir sollten nichts Dummes tun.
+! Wir tun nichts. Am Morgen gibt es in Moskau zwei Minister weniger. | ru+2
+> Ihm Glück wünschen
+~ 50 Er ist am Morgen mächtiger. Er hat es gehört. | ru+10 loy.strugan+30
+~ 50 Er ist am Morgen tot, und das Telefon wird abgehört. | ru-8 dead.strugan
+> Den russischen Präsidenten warnen | rL
+~ Er bedankt sich mit zwei Worten. Strugan verschwindet in einem Sanatorium. | ru+8 arr.strugan
+> Die Truppen in Bereitschaft versetzen | rM
+~ 60 Sie sehen es auf ihren Schirmen und bleiben in den Kasernen. | ru-3 M+5 pl+4
+~ 40 Sie sehen es auf ihren Schirmen und verstehen es falsch. Elf Stunden lang steht alles still. | ru-8 oil+10 mood-5
+
+# p22 | Die Stadt ohne Namen | kz | after=70 d=6
+In der kasachischen Steppe liegt eine Stadt, die auf keiner Karte steht. Früher wurden dort Krankheiten entwickelt. Der letzte Wächter ist seit zwei Monaten nicht bezahlt worden und schreibt jetzt an Botschaften.
+! Jemand bezahlt ihn. | kz-3 g-2 mood-3
+> Ihn bezahlen und alles vernichten | c30 rM
+~ 80 Sechs Wochen Feuer unter Aufsicht. Die Welt ist etwas sicherer und weiß nichts davon. | kz+6 e+4 M+3
+~ 20 Es fehlen zwei Kisten. | kz+3 +kisten
+> Astana übergeben | rL
+~ Astana sichert, filmt und verhandelt mit dem, was es findet. | kz+8 ru-2
+> Die Proben hierherbringen | rS a
+~ 60 Sie liegen nun in Maryland, hinter vier Türen. | M+5 g-5
+~ 40 Der Lastwagen hatte einen Unfall. | kz-12 g-12 mood-4
+
+# p23 | Zwei Kisten | ae | if=kisten d=5 u
+Eine der verschwundenen Kisten aus der Steppe steht in einem Lagerhaus in Dubai. Yusuf Haddadin hat den Schlüssel und weiß nicht, was darin ist. Der Käufer kommt heute Abend.
+! Der Käufer kommt. | mood-6 g-5 -kisten
+> Das Lagerhaus stürmen | rM
+~ 70 Die Kiste ist versiegelt. Niemand atmet, bis sie im Flugzeug ist. | M+6 ae-3 e+3 -kisten
+~ 30 Sie war schon leer. | M-4 mood-5 -kisten
+> Haddadin sagen, was darin ist
+~ Er wird weiß, gibt uns den Schlüssel und reist ab. | loy.haddad+20 arr.haddad e+3 -kisten
+> Dem Käufer folgen | rS
+~ 50 Er führt uns zu allen, die je gefragt haben. | e+7 S+5 -kisten
+~ 50 Wir verlieren ihn im Verkehr. | mood-8 g-8 S-6 -kisten
+
+# p24 | Die zweite Hauptstadt | id | d=6
+Jakarta versinkt, und Indonesien baut eine neue Hauptstadt im Wald. Wer die Glasfaser verlegt, hört für fünfzig Jahre jedes Ministerium. Peking bietet zum halben Preis an.
+! Peking verlegt sie. | id-8 cn+3
+> Ein Viertel des Preises bieten | c45
+~ Wir verlieren Geld und gewinnen ein halbes Jahrhundert. | id+10 S+6
+> Crewe schicken
+~ 55 Helix verlegt sie, mit einem Extra, von dem wir wissen, und vielleicht einem zweiten. | id+6 loy.crewe+10 S+2
+~ 45 Jakarta misstraut ihm mehr als Peking. | id-4
+> Peking bauen lassen und das Kabelwerk kaufen | rS c25
+~ 65 Wir hören mit. Peking bezahlt. | S+8 cn-2
+~ 35 Das Werk gehört bereits Peking. | S-2
+
+# p25 | Ein Freund wird alt | sa | p=nawwar d=6
+Der König von Saudi-Arabien erkennt niemanden mehr. Prinz Fahd möchte, dass wir es drei Monate lang nicht merken.
+! Andere merken es. Es wird laut im Palast. | sa-6 oil+6
+> Nichts merken
+~ Drei Monate regiert, wer das Tablett mit der Post trägt. | sa+9 loy.nawwar+18 g-2
+> Den Thronfolger informieren | rL
+~ Er wusste es. Er wollte wissen, ob wir es ihm sagen. | sa+7 loy.nawwar-25
+> Den König filmen | rS
+~ 60 Wer den Film hat, hat das Land. | +koenigfilm e+4 S+2
+~ 40 Ein Diener hat ein besseres Auge als wir dachten. | sa-14 g-5
+
+# p26 | Zwölf Sekunden Film | sa | if=koenigfilm d=6
+Der Film vom alten König dauert zwölf Sekunden. Er ist das Wertvollste, was wir besitzen, und wird mit jedem Tag wertloser.
+! Der König stirbt. Der Film ist jetzt nur noch traurig. | -koenigfilm
+> Gegen billiges Öl tauschen
+~ 70 Riad dreht auf, ein halbes Jahr lang. | oil-14 mood+5 sa-6 -koenigfilm
+~ 30 Riad fragt, wie viele Kopien es gibt. | sa-14 oil+6 -koenigfilm
+> Dem Thronfolger schenken
+~ Er sieht ihn einmal an und verbrennt ihn. Er wird lange regieren. | sa+18 -koenigfilm
+> Dem Prinzen verkaufen | 
+~ Zu einem Preis, den nur Prinzen kennen. | s+50 sa+2 loy.nawwar+10 g-3 -koenigfilm
+
+# p27 | Das Dorf, das nicht unterschreibt | cy | d=6
+Für eine neue Abhörstation auf Zypern fehlt ein Grundstück. Es gehört einer Neunzigjährigen. Sie will kein Geld. Sie will wissen, wer ihren Mann 1974 erschossen hat. Wir wissen es.
+! Die Station wird woanders gebaut, schlechter. | S-3
+> Es ihr sagen
+~ Er lebt noch, zwei Dörfer weiter. Sie unterschreibt und geht ihn besuchen. | S+5 cy+2 g-1
+> Einen anderen Namen nennen
+~ 60 Sie glaubt es. Sie unterschreibt. | S+4
+~ 40 Sie kannte den anderen. Er war ihr Bruder. | cy-5 g-3
+> Warten
+~ Neunzigjährige haben weniger Zeit als wir. | S-1
+
+# p28 | Die Schachpartie | ch | d=6
+Bei einem Turnier in Zürich spielt ein iranischer Physiker. Er hat zwischen zwei Zügen eine halbe Stunde Zeit, in der niemand auf ihn achtet. Er spielt unter seinem Niveau, seit drei Tagen.
+! Er verliert, gibt die Hand und fliegt nach Hause. | ir-1
+> Sich zu ihm setzen
+~ 60 Er will nicht überlaufen. Er will nur, dass jemand weiß, wie weit sie sind: nicht weit. | ir+3 e+4 S+2
+~ 40 Seine Bewacher spielen auch Schach. | ir-4 spy-
+> Ihn mitnehmen | rM a
+~ 55 Er wehrt sich nicht. Er fragt nach seiner Frau, und darauf waren wir nicht vorbereitet. | ir-5 e+5 ch-7 g-3
+~ 45 Der Schachclub hat Kameras. | ch-12 g-9
+> Ihm einen Zettel zustecken | rS
+~ Darauf steht eine Nummer. Er isst ihn auf, aber er hat ihn gelesen. | S+3 ir+1
+
+# p29 | Das Wrack | gb | d=6
+Vor Schottland liegt ein russisches U-Boot auf Grund, manövrierunfähig. Zweiundzwanzig Männer, Luft für sechzig Stunden. Moskau leugnet, dass es existiert.
+! Nach sechzig Stunden existiert es nicht mehr. | ru-2 gb-2
+> Retten | rM c12
+~ 75 Zweiundzwanzig Männer leben. Moskau nennt es eine Provokation und schickt nachts eine Kiste Wodka. | ru+8 gb+5 M+6 mood+2
+~ 25 Der Kapitän sprengt die Luke von innen. | ru-5 M-3
+> Warten, bis sie aufgeben, und dann das Boot nehmen
+~ 50 Achtzehn überleben. Das Boot verrät uns zehn Jahre Forschung. | M+8 ru-6 e+5 g-3
+~ 50 Keiner gibt auf. | M+4 ru-8 g-6 S-3
+> Moskau zwingen, darum zu bitten | rL
+~ 60 Der Anruf kommt in Stunde einundfünfzig. | ru+3 e+6
+~ 40 Der Anruf kommt nicht. | ru-4 mood-3
+
+# p30 | Nachbarn | pl | after=90 d=6
+An der polnischen Grenze sind Männer ohne Abzeichen gesehen worden. Sie helfen Bauern bei der Ernte, sagen die Bauern. Warschau will sie verhaften. Es sind unsere.
+! Warschau verhaftet sie. | pl-8 g-7
+> Warschau einweihen | rL
+~ Warschau ist gekränkt und dann begeistert. | pl+6 g-2
+> Sie abziehen
+~ Die Bauern vermissen sie. | pl+1 M-3 g+3
+> Sie als Russen ausgeben | rS
+~ 50 Polen rüstet auf, mit unseren Waffen. | pl+8 s+20 ru-5
+~ 50 Einer von ihnen hat dem Bauern aus Ohio erzählt. | pl-12 g-9
