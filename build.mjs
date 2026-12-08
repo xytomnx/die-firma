@@ -21,6 +21,6 @@ export function parseEvents(src,file){const out=[];let e,o,r;src.split('\n').for
  else e.x+=(e.x?' ':'')+l}catch(x){throw Error(`${file}:${i+1} ${x.message}: ${l}`)}});return out}
 const all=fs.readdirSync('events').filter(f=>f.endsWith('.txt')).sort().flatMap(f=>parseEvents(fs.readFileSync('events/'+f,'utf8'),f.replace('.txt','')));
 fs.writeFileSync('src/events.gen.js','export default '+JSON.stringify(all)+';\n');
-await esbuild.build({entryPoints:['src/engine.js'],bundle:true,format:'esm',minify:true,outfile:'server/engine.js'});
+await esbuild.build({entryPoints:['server/main.ts'],bundle:true,format:'esm',minify:true,outfile:'server/main.js'});
 if(fs.existsSync('src/app.js'))await esbuild.build({entryPoints:['src/app.js'],bundle:true,format:'iife',minify:true,outfile:'app.js',loader:{'.json':'json'}});
 console.log(all.length,'Ereignisse');

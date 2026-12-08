@@ -1,0 +1,12 @@
+import fs from 'fs';import{feature,mesh}from'topojson-client';import{geoPath,geoProjection}from'd3-geo';import{LANDS}from'./src/data.js';
+const t=JSON.parse(fs.readFileSync('node_modules/world-atlas/countries-110m.json'));const W=2000,H=940;
+const R=Math.PI/180;
+const raw=(lon,lat)=>[lon/360*W+W/2,520-lat*6.6-Math.max(0,lat-40)*.9];
+const proj=geoProjection((l,p)=>{const[x,y]=raw(l/R,p/R);return[x-W/2,-(y-520)]}).scale(1).translate([W/2,520]).precision(.3);
+const path=geoPath(proj).digits(1);
+const iso={us:840,ve:862,ir:364,iq:368,ng:566,kz:398,de:276,fr:250,gb:826,ru:643,cn:156,tr:792,sa:682,ae:784,eg:818,et:231,za:710,cd:180,br:76,co:170,mx:484,pa:591,cu:192,at:40,pl:616,ge:268,in:356,pk:586,id:360,ph:608,jp:392,ch:756,cy:196,lb:422,rs:688,ma:504};
+const inv=Object.fromEntries(Object.entries(iso).map(([k,v])=>[v,k]));
+const f=feature(t,t.objects.countries).features.filter(x=>x.properties.name!=='Antarctica');
+const C=f.map(x=>[inv[+x.id]||'',path(x)]).filter(x=>x[1]);
+const pos=Object.fromEntries(Object.entries(LANDS).map(([k,l])=>[k,raw(l[3],l[2]).map(n=>Math.round(n))]));
+fs.writeFileSync('src/map.gen.js','export const W=2000,H=940,C='+JSON.stringify(C)+',POS='+JSON.stringify(pos)+';\n');console.log(C.length,Object.keys(iso).filter(k=>!C.some(c=>c[0]===k)));
