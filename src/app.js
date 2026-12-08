@@ -44,7 +44,7 @@ function login(err=''){const w=saved(),inv=(new URLSearchParams(location.search)
 let ui={},cam={k:1,x:0,y:0},cache={};
 // ui: sheet, arg, pop (Land), tel, dlg
 function startGame(){cache={};ui={};root.innerHTML=`<div id="g"><header id="top"><div class="vals" id="vals"></div><div class="time"><time id="clk"></time><div class="spd" id="spd"></div></div></header>
-<aside id="side"><button id="chap" data-a="sheet:kap"></button><div id="log"></div></aside>
+<aside id="side"><button id="chap" data-a="sheet:kap"></button><p id="hint" hidden></p><div id="log"></div></aside>
 <section id="map"><svg class="w" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${C.map(c=>`<path d="${c[1]}"${c[0]?` data-c="${c[0]}" class="l"`:''}/>`).join('')}</svg><div id="mks"></div><div id="run"></div><div id="zoom"><button data-a="zoom:1.4" aria-label="Vergrößern">+</button><button data-a="zoom:0.7" aria-label="Verkleinern">−</button></div><div id="pop" hidden></div></section>
 <nav id="nav"><button data-a="sheet:akten">${ic('file')}Akten</button><button data-a="sheet:spitzel">${ic('hat')}Spitzel</button><button id="plus" data-a="sheet:neu" aria-label="Neue Aktion"><span>${ic('plus')}</span></button><button data-a="sheet:medien">${ic('news')}Medien</button><button id="tel" data-a="tel">Handy<span class="pho"><i></i></span><span id="telb"></span></button></nav></div><div id="ov" hidden></div>`;
  root.onclick=click;initMap();ui.lastMsg=ls.get('msg.'+V.code+V.me.name,'');if(!V.me.roles.length)ui.dlg='roles';else if(!ls.get('help',0))ui.dlg='help';loop()}
@@ -64,6 +64,7 @@ function render(){if(!V||!$('#g'))return;
  set('#vals',`<button data-a="sheet:geld">${ic('coin')}Budget <b class="${V.b<30?'low':''}">${mio(V.b)} $</b></button><div>${ic('inf')}Einfluss <b>${V.e} %</b></div><div>${ic('lock')}Geheimhaltung <b class="${V.g<30?'low':''}">${V.g} %</b></div>`);
  set('#spd',[[0,ic('pause')],[.5,'0,5x'],[1,'1x'],[2,'2x'],[3,'3x'],[4,'4x'],[5,'5x']].map(x=>`<button data-a="speed:${x[0]}" class="${V.speed===x[0]?'on':x[0]===5&&V.v5.length?'vote':''}" aria-label="${x[0]?x[1]:'Pause'}">${x[1]}</button>`).join(''));
  set('#chap',`<h3>${esc(V.ch.n)}<span>${days(V.ch.end-V.t)}</span></h3><div class="cps">${V.ch.pr.map(p=>`<div class="cp ${p[2]?'ok':''}">${esc(p[0])}<b>${esc(p[1])}</b></div>`).join('')}</div>${V.inq?`<div class="cp"><b style="color:var(--rt)">Untersuchungsausschuss, ${low(days(V.inq.end-V.t))}</b></div>`:''}`);
+ const hint=V.me.xp>=24?'':V.me.xp<4&&V.evs.length?`Tipp auf den roten Punkt in ${LANDS[E.evl(V.evs[0])][1]}.`:!V.run.length&&V.me.xp<16?'Starte mit dem roten Plus eine Aktion, zum Beispiel Diplomaten nach Nigeria.':!local&&V.players.length<2?'Lade deine Freunde ein: Handy, dann Team.':V.speed===1&&V.me.xp<16?'Oben rechts kannst du die Zeit schneller laufen lassen.':'';set('#hint',hint?esc(hint):'');$('#hint').hidden=!hint;
  set('#log',[...V.log].reverse().map(l=>`<div class="le ${l.k==='!'||l.k==='u'?'bad':l.k==='K'?'K':''}"><time>${dS(l.t)}</time>${esc(l.x)}</div>`).join(''));
  const n=waiting()+unread()+declined();set('#telb',n?`<span class="bdg">${n}</span>`:'');
  set('#run',`${V.run.length} von ${3+V.up.slots} Aktionen laufen`);
