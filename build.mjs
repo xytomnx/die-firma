@@ -25,5 +25,5 @@ const IM=[['ship',/Schiff|U-Boot|Kreuzer|Flotte|Seeleute|Fischer|Marine|Kanal|Bo
 for(const e of all){const t=e.n+' '+e.x;e.im=(IM.find(([,r])=>r.test(t))||[['gov','hotel','gov','bank','radar'][[...e.id].reduce((a,c)=>a*7+c.charCodeAt(0),0)%5]])[0]}
 fs.writeFileSync('src/events.gen.js','export default '+JSON.stringify(all)+';\n');
 await esbuild.build({entryPoints:['server/main.ts'],bundle:true,format:'esm',minify:true,outfile:'server/main.js'});
-if(fs.existsSync('src/app.js'))await esbuild.build({entryPoints:['src/app.js'],bundle:true,format:'iife',minify:true,outfile:'app.js',loader:{'.json':'json'}});
+if(fs.existsSync('src/app.js'))await esbuild.build({entryPoints:['src/app.js'],bundle:true,format:'iife',minify:true,target:['safari15','chrome100'],outfile:'app.js',loader:{'.json':'json'}});
 console.log(all.length,'Ereignisse');
