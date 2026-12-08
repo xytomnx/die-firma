@@ -1,0 +1,430 @@
+# q01 | Der Lotse von Istanbul | tr | d=6
+Durch den Bosporus fährt heute Nacht ein Frachter, auf dem laut Papieren Zement liegt. Der Lotse an Bord arbeitet seit dreißig Jahren und sagt, er habe noch nie Zement gesehen, der bewacht werden müsse.
+! Der Zement erreicht sein Ziel. | ru+2 lb-3
+> Den Lotsen bitten, auf Grund zu laufen
+~ 60 Der Frachter liegt quer. Unter der Plane stehen Raketenwerfer. | ru-5 tr+4 e+3
+~ 40 Der Lotse tut es. Man verhaftet ihn, nicht die Ladung. | tr-4 S-3
+> Den Frachter ziehen lassen und markieren | rS
+~ 65 Er legt in Tartus an. Wir kennen jetzt die Halle. | know.strugan S+4
+~ 35 Der Sender wird gefunden. | S-3 g-2
+> Ankara informieren | rL
+~ Yurdag findet die Ladung, behält die Hälfte und bedankt sich. | tr+7 loy.yurdag+8 ru-3
+
+# q02 | Siebzehn Jahre Schweigen | gb | d=6
+Ein britischer Arzt hat vor siebzehn Jahren einen Totenschein für uns gefälscht. Heute liegt er selbst im Sterben und möchte den richtigen ausstellen.
+! Er stellt ihn aus. | g-6 gb-2
+> Ihn besuchen
+~ 55 Er will nur hören, dass es einen Grund gab. Du nennst ihm einen. | g+2 S+2
+~ 45 Es gab keinen guten Grund. Er hört es dir an. | g-5
+> Den Betroffenen wieder aufleben lassen
+~ Ein Mann in Uruguay darf nach siebzehn Jahren seine Mutter anrufen. Sie legt zweimal auf. | S+4 g-3 mood+1
+> Penhall bitten, sich zu kümmern
+~ Er sitzt am Bett und trinkt Tee. Niemand erfährt, worüber sie sprachen. | g+3 loy.penhall+5
+
+# q03 | Eine Stadt verkauft sich | cy | d=6
+Ein Investor aus Moskau kauft in Limassol Straße um Straße. Wenn er die Promenade hat, gehört ihm der Blick auf unsere Station. Er zahlt bar und lächelt.
+! Er hat den Blick. | cy-4 g-4 ru+2
+> Mitkaufen | c30
+~ Wir besitzen nun zwölf Häuser und ein Fischrestaurant. | cy+6 s+8
+> Die Station verlegen | c20 rM
+~ Er blickt auf ein leeres Feld. | g+5 M-2
+> Seine Herkunft veröffentlichen | rS
+~ 60 Nikosia friert die Käufe ein. | cy+4 ru-4 loy.perelyg-10
+~ 40 Nikosia hat selbst verkauft. | cy-6
+
+# q04 | Der Schmied | in | d=6
+In einem Dorf bei Jaipur fertigt ein Schmied Schlüssel, die jede Botschaft der Welt öffnen. Er hat es von seinem Vater gelernt. Er verkauft an jeden, einmal im Leben.
+! Er hat an jemand anderen verkauft. | g-4
+> Einen Schlüssel kaufen: Peking | c12
+~ 70 Er passt. | know.shen know.liang S+3
+~ 30 Er passt. Das Schloss wurde gestern gewechselt. | S-1
+> Einen Schlüssel kaufen: Moskau | c12
+~ 70 Er passt. | know.strugan S+3
+~ 30 Hinter der Tür sitzt jemand und wartet seit Jahren. | spy- ru-2
+> Ihn bitten, unsere Schlösser zu prüfen
+~ Er lacht eine ganze Minute und tauscht sie dann alle aus. | g+8
+
+# q05 | Die Brücke von Pretoria | za | d=5 u
+In Pretoria ist eine Brücke eingestürzt, gebaut von einer Firma, die über drei Ecken uns gehört. Zweiundsechzig Tote. Der Ingenieur hatte vor dem Beton gewarnt, schriftlich.
+! Das Schreiben taucht auf. | za-12 g-9 s-10
+> Alles offenlegen | rL
+~ Es folgt ein Prozess. Wir zahlen, und zum ersten Mal sagt jemand den Namen der Firma laut. | za+2 g-4 s-25 mood+1
+> Den Ingenieur gewinnen | c15
+~ 50 Er nimmt das Geld für die Familien und schweigt. Er sieht sich nie wieder im Spiegel an. | g+1 za-2
+~ 50 Er gibt das Geld an die Familien und spricht. | g-9 za-9
+> Den Zulieferer opfern | rS
+~ 65 Ein Mann in Durban hat tatsächlich gespart. Nur nicht allein. | za-2 g-1
+~ 35 Er hat unsere Bestellung noch. | g-9 za-8
+
+
+# q07 | Der Schatten des Ministers | fr | d=6
+In Paris tritt ein Minister zurück, ohne Grund. Vier Dienste behaupten, sie hätten ihn gestürzt. Wir waren es nicht. Drei davon bieten uns an, die Ehre zu teilen.
+! Die Ehre geht an London. | fr-1 gb+1
+> Den wahren Grund suchen | rS
+~ 60 Er hat eine Krankheit, von der er niemandem erzählte. Wir erzählen es auch niemandem. | fr+3 S+3
+~ 40 Er hat einen Vertrag mit Meridian. | know.ellery fr-1
+> Die Ehre annehmen
+~ Man fürchtet uns für etwas, das wir nicht taten. Das ist billig. | e+4 fr-5
+> Dem Minister helfen | c8
+~ Er wird gesund und vergisst nicht, wer fragte. | fr+8
+
+# q08 | Nachtzug nach Belgrad | rs | d=5 u
+Im Nachtzug sitzt ein Chemiker, der für Perelyg arbeitet. Er trägt eine Aktentasche, die er nicht abstellt. In Budapest steigen zwei Männer zu, die nicht zu uns gehören.
+! In Belgrad steigt niemand aus Abteil vier aus. | rs-1 loy.perelyg-5
+> Vor den Männern handeln | rM
+~ 60 Der Chemiker steigt mit uns aus, samt Tasche. | know.perelyg know.perelyg M+3 ru-3
+~ 40 Drei Schüsse im Tunnel. Die Tasche ist leer. | M-4 rs-4 g-4
+> Den Chemiker warnen
+~ 55 Er versteckt sich im Gepäckwagen und ruft uns danach an. | spy+ S+3
+~ 45 Er springt. Der Zug fuhr schneller, als er dachte. | S-2
+> Beobachten, wer die Tasche bekommt | rS
+~ Es ist Yurdags Fahrer. Das erwartet niemand. | know.yurdag S+3 tr-2
+
+# q09 | Das leere Dorf | ge | d=6
+In einem georgischen Grenzdorf sind über Nacht alle Einwohner verschwunden. Die Betten sind gemacht. Die Hunde sind da. Moskau sagt, es habe dort nie jemand gewohnt.
+! Im Frühjahr wohnen dort andere. | ge-6 ru+2
+> Satellitenbilder veröffentlichen | rM
+~ Man sieht sieben Busse. Moskau nennt es eine Bustour. | ge+6 ru-5 M-2 e+2
+> Die Menschen suchen | c15 rS
+~ 60 Sie leben, in einem Lager, hundert Kilometer weiter. Man kann sie tauschen. | ge+9 S+3
+~ 40 Man findet die Busse. | ge-3 S-2
+> Tiflis zur Ruhe mahnen
+~ Es gibt keinen Krieg. Es gibt auch kein Dorf. | ge-7 ru+3 mood-1
+
+# q10 | Drei Wünsche | sa | d=6
+Ein saudischer Geschäftsmann erfüllt dem Dienst drei Wünsche, sagt er, weil jemand von uns 1991 seinen Bruder rettete. Er ist sehr alt. Nach ihm gilt das Versprechen nicht mehr.
+! Er stirbt. Es wäre viel gewesen. | sa-1
+> Geld
+~ Er lächelt, weil alle das nehmen. | s+45
+> Ein Name: Wer bezahlt die Milizen im Irak?
+~ Es ist jemand, mit dem du letzte Woche gegessen hast. | know.rubaidi know.nawwar iq+6
+> Dass er mit dem Prinzen spricht | rL
+~ Was die beiden sagen, weiß niemand. Das Öl wird billiger. | sa+10 oil-8 mood+2
+
+# q11 | Die Prüfungsfrage | us | d=6
+Bei der Aufnahmeprüfung des Dienstes hat eine Bewerberin als Einzige die letzte Frage beantwortet: Was würden Sie niemals tun? Alle anderen ließen das Feld frei, wie erwartet. Sie schrieb eine halbe Seite.
+! Sie wird abgelehnt, wie vorgesehen. | S-2
+> Sie einstellen
+~ Sie ist unbequem und fast immer im Recht. | S+5 g+4 M-2
+> Sie einstellen und prüfen, ob es stimmt | rS
+~ 50 Es stimmt. Man entschuldigt sich bei ihr. | S+3
+~ 50 Es stimmt nicht. Sie erschrickt mehr als wir. | S+4 g-2
+> Die Frage streichen
+~ Das Formular ist jetzt kürzer. | M+2 S-3
+
+# q12 | Salz | et | d=6
+Händler in Äthiopien weigern sich, unsere Karawane durch die Salzwüste zu führen. Sie sagen, dort lägen Menschen, die wir hineingeschickt haben. Es waren elf. Wir dachten, sie seien übergelaufen.
+! Man lässt sie dort liegen. | et-3 S-4
+> Sie holen | rM c8
+~ Elf Säcke, elf Namen. Man hatte sie elf Jahre lang Verräter genannt. | S+7 M+4 et+3
+> Die Familien informieren
+~ Elf Anrufe. In einem Fall nimmt ein Enkel ab, der den Namen nicht kennt. | S+5 g-2
+> Einen anderen Weg nehmen
+~ Der Weg ist länger. Niemand spricht. | S-4
+
+# q13 | Die Uhr des Generals | pk | d=6
+Ein pakistanischer General hat seine Uhr bei einer Frau vergessen, die für uns arbeitet. Auf der Rückseite sind zwölf Ziffern eingraviert. Er ruft alle zehn Minuten an.
+! Er holt die Uhr selbst, mit zwanzig Mann. | spy- pk-3
+> Die Ziffern abschreiben und die Uhr zurückgeben
+~ 60 Es ist ein Konto in Zürich. | s+15 know.amsler pk+2
+~ 40 Es ist der Geburtstag seiner Tochter und ihr Todestag. | pk+4 S+1
+> Die Uhr austauschen | rS
+~ 55 Er trägt jetzt ein Mikrofon am Handgelenk. | S+6 pk-1
+~ 45 Seine ging immer zwei Minuten nach. | spy- pk-5
+> Ihn erpressen
+~ Er zahlt sofort und schämt sich sehr. | pk+6 g-2
+
+# q14 | Regen über Manila | ph | d=6
+Ein Damm bei Manila wird in drei Tagen brechen. Der Betreiber hat die Gutachten gefälscht, und der Betreiber ist der Bruder der Innenministerin, die uns die Stützpunkte sichert.
+! In drei Tagen bricht er. | ph-10 mood-2
+> Die Gutachten veröffentlichen | rS
+~ Vierzigtausend Menschen ziehen um. Die Ministerin kündigt uns die Freundschaft. | ph-2 g+3 mood+2 M-4
+> Unsere Pioniere schicken, als Übung | rM c18
+~ 70 Der Damm hält. Es war eine sehr gründliche Übung. | ph+11 M+5
+~ 30 Er hält bis zum vierten Tag. | ph-5 M-3
+> Es der Ministerin sagen
+~ 50 Sie opfert ihren Bruder und rettet die Stadt. | ph+8
+~ 50 Sie rettet ihren Bruder. | ph-8 g-3
+
+# q15 | Ein Platz auf dem Friedhof | pl | d=6
+Auf einem Warschauer Friedhof legt jemand jede Woche Blumen auf das Grab eines Mannes, den wir erschossen haben. Es ist der Schütze. Er ist einer von uns.
+! Die polnische Polizei fragt ihn, woher er den Toten kannte. | g-5 pl-3
+> Mit ihm reden
+~ Er will nicht aufhören. Er will nur, dass es jemand weiß. | M+3 S+2
+> Ihn versetzen | rM
+~ In Alaska gibt es andere Gräber. | M-3 g+2
+> Blumen schicken lassen, anonym
+~ Er muss nicht mehr hingehen. Er geht trotzdem. | M+2 g+1
+
+# q16 | Der zweite Pass | at | d=6
+In Wien stellt ein Beamter seit Jahren Pässe für uns aus. Er hat sich nie verrechnet, bis heute: Zwei unserer Leute haben denselben Namen, und beide stehen am selben Schalter.
+! Beide werden verhaftet, unter demselben Namen. | at-5 spy-
+> Einer soll ohnmächtig werden
+~ 70 Im Krankenwagen liegen dann beide. | at+1 S+2
+~ 30 Der Sanitäter vergleicht die Pässe. | at-4 g-4
+> Den Beamten anrufen
+~ Er stempelt einen davon ungültig, entschuldigt sich und kündigt. | at-2 S-3
+> Wien um einen Gefallen bitten | rL
+~ Wien tut uns den Gefallen und schreibt ihn auf. | at+3 g-2
+
+# q17 | Der Chor | ru | d=6
+Ein russischer Knabenchor tourt durch Europa. Der Dirigent ist Offizier, die Busfahrer auch. Sie singen wunderschön, und in jeder Stadt verschwindet am selben Abend ein Emigrant.
+! In Paris verschwindet der vierte. | fr-3 ru+1
+> Den nächsten Emigranten warnen
+~ Er sitzt im Publikum, zwischen unseren Leuten, und weint bei der Zugabe. | S+3 ru-2
+> Die Busfahrer festnehmen lassen | rL
+~ 60 Vierzig Kinder stehen ohne Bus da. Man kümmert sich. Drei bitten um Asyl. | ru-4 fr+5 e+3
+~ 40 Die Presse sieht nur die Kinder. | g-3 fr-3
+> Den Dirigenten anwerben | rS
+~ 45 Er sagt ja, zwischen zwei Takten. | spy+ know.strugan S+3
+~ 55 Das Konzert ist danach etwas schneller. | ru-1
+
+# q18 | Der Wald | id | d=6
+In Sumatra brennt der Wald, weil jemand dort Palmen pflanzen will. Der Rauch liegt über drei Ländern. Einer der Eigentümer spendet großzügig an Senatorin Calloways Wahlkampf.
+! Man hustet bis Singapur. | id-4 ph-2
+> Calloway darauf hinweisen
+~ 60 Sie gibt die Spende zurück, am selben Tag, vor Kameras. | loy.calloway+12 L+2
+~ 40 Sie fragt, wer es noch weiß. | loy.calloway-8 know.calloway
+> Beim Löschen helfen | c18 rM
+~ Es regnet am selben Tag. Man schreibt uns den Regen gut. | id+9 M+2
+> Die Eigentümer bloßstellen | rS
+~ Einer davon ist ein Pensionsfonds unserer eigenen Angestellten. | id+4 S-3 g-2
+
+# q19 | Das Kind, das nichts vergisst | jp | d=6
+In Osaka gibt es einen Zehnjährigen, der sich jede Zahl merkt, die er je gesehen hat. Sein Vater ist Reinigungskraft in der chinesischen Botschaft und nimmt ihn manchmal mit.
+! Die Botschaft verbietet Kinder. | cn+1
+> Den Vater ansprechen | c10
+~ 50 Er hört zu und nimmt den Jungen nie wieder mit. | S-1 jp+1
+~ 50 Er fragt, ob es für ein Studium reicht. Es reicht. | S+6 know.shen g-3
+> Nichts tun
+~ Es gibt Grenzen, und manchmal sieht man sie. | S+2 g+3
+> Den Jungen testen lassen, offiziell | rL
+~ Er wird berühmt. Alle Botschaften der Welt putzen jetzt selbst. | jp+3 g+1
+
+# q20 | Das Referat | us | mp d=6
+Der Präsident hat eine Stunde Zeit und will die größte Gefahr kennen. Jede Abteilung hat eine andere. Wer spricht, bekommt das Geld. Wer schweigt, behält vielleicht recht.
+! Er geht Golf spielen. | L-4
+> Militär: Moskau | rM
+~ Er bewilligt Panzer. | M+8 b+25 S-4 ru-3
+> Spionage: Crewe | rS
+~ Er hat Crewes App auf dem Telefon. Er löscht sie, zögernd. | S+7 know.crewe loy.crewe-12 M-4
+> Leitung: Das Vertrauen der Bürger | rL
+~ Er nickt lange. Niemand weiß, was man dafür kaufen kann. | mood+5 g+4 L+3 M-2 S-2
+
+# q21 | Wer den Koffer trägt | ch | mp d=5 u
+In Genf steht ein Koffer mit drei Millionen bereit, für einen Mann, der nur mit einem von euch spricht. Er sagt nicht, mit wem. Er sagt: mit dem, der am wenigsten lügt.
+! Er spricht mit niemandem. | ch-2 S-2
+> Die Leitung geht | rL c3
+~ 45 Er redet zwei Stunden. Es geht um Peking. | know.liang know.shen L+3
+~ 55 Er steht nach zehn Minuten auf. | L-2
+> Das Militär geht | rM c3
+~ 50 Er mag, dass jemand nicht lächelt. Es geht um Moskau. | know.strugan know.strugan M+3
+~ 50 Er mag es nicht. | M-2
+> Die Spionage geht | rS c3
+~ 35 Er lacht, weil ausgerechnet ihr kommt, und redet trotzdem. | know.kavehpour know.yurdag S+5
+~ 65 Er lacht und geht. | S-3
+
+# q22 | Der geheime Garten | us | mp d=6
+Jemand hat eurem Hauptquartier einen Baum geschenkt. In seinen Wurzeln steckt ein Mikrofon. Es ist von einem Verbündeten. Das Militär will es zerstören, die Spionage will es füttern.
+! Der Baum wächst. | g-4
+> Zerstören | rM
+~ Der Baum ist Brennholz. London ist auffallend höflich. | M+3 gb-2 g+3
+> Füttern | rS
+~ 65 Wir erzählen dem Baum, was London glauben soll. | S+5 gb+2
+~ 35 London erkennt Märchen. Es hat sie erfunden. | S-3 gb-4
+> Zurückschenken | rL
+~ Mit einer Schleife. Penhall ruft an und lacht, bis er hustet. | gb+5 loy.penhall+10
+
+# q23 | Der letzte Flug | ve | d=5 u
+In Caracas steht eine Maschine mit zweihundert Oppositionellen auf der Startbahn. Der Tower gibt keine Freigabe. Der Lotse hat unsere Nummer und fragt, ob er sie trotzdem geben soll. Er könnte danach nicht bleiben.
+! Die Maschine rollt zurück. | ve-3 mood-2
+> Ja, und ihn mit herausholen | rM c12
+~ 65 Zweihundertundeins. | ve+3 mood+3 M+4 loy.quintero+10
+~ 35 Er gibt sie frei und kommt nicht mehr bis zum Zaun. | ve+1 M-3 S-3
+> Den Tower übernehmen | rS
+~ 55 Eine fremde Stimme, ruhig, in bestem Spanisch: Start frei. | S+5 mood+2
+~ 45 Man merkt es an der Grammatik. | g-5 ve-4
+> Mit dem Präsidenten verhandeln | rL
+~ Sie dürfen fliegen. Einer muss bleiben. Es ist Quinteros Bruder. | ve+5 loy.quintero-25 mood-1
+
+# q24 | Stille Post | cn | d=6
+Vier Beamte in vier Städten geben einander seit Jahren unsere Nachrichten weiter, bis sie in Peking ankommen. Heute kam eine an, die wir nie abgeschickt haben. Sie klingt nach uns. Sie ist klüger.
+! Man befolgt sie. | cn-2 S-4
+> Alle vier abziehen
+~ Es waren fünf. | g+5 S-3 spy-
+> Antworten | rS
+~ 50 Es ist jemand in Pekings Führung, der nur so mit uns sprechen kann. | cn+6 know.liang S+5
+~ 50 Es ist Shen. Sie wollte sehen, ob wir antworten. | spy- know.shen S-3
+> Die Nachricht zurückverfolgen | c15
+~ Der dritte Beamte hat Langeweile und Talent. Man befördert ihn. | S+4 spy+
+
+# q25 | Unter Eid | us | d=6
+Ein Veteran des Dienstes soll vor Gericht bezeugen, dass ein Mann 1999 unschuldig verurteilt wurde. Er kann es beweisen. Der Beweis ist eine Operation, die es nie gab.
+! Er schweigt. Der Mann bleibt in Haft. | S-5 g+1
+> Aussagen lassen | rL
+~ Ein Mann kommt nach achtundzwanzig Jahren frei. Wir werden ein wenig gehasst und ein wenig nicht. | g-6 mood+4 L+2 S+3
+> Einen anderen Beweis finden | rS c10
+~ 65 Ein Haar, ein Labor, ein Zufall. Er kommt frei. | g+2 S+5
+~ 35 Der Richter erkennt, dass das Haar neu ist. | g-7
+> Nein
+~ Der Veteran geht in Pension und spricht nicht mehr mit dir. | S-6 M+2
+
+# q26 | Die Fähre | eg | d=5
+Eine Fähre auf dem Nil wird von einem Mann gesteuert, der bei jeder Überfahrt zwölf Minuten lang allein mit den wichtigsten Männern Ägyptens ist. Er hat nie zugehört. Wir fragen, ob er es könnte.
+! Er hört weiter auf den Fluss. |
+> Ihn bezahlen | c8
+~ 60 Er hat ein gutes Gedächtnis, wie sich zeigt. | eg+3 S+4
+~ 40 Er erzählt den Männern, dass er jetzt etwas wert ist. | eg-5 g-2
+> Die Fähre verwanzen | rS
+~ 65 Man hört viel Wasser und etwas Politik. | S+3 eg+1
+~ 35 Der Fluss gewinnt gegen die Technik. | S-1
+> Ihm eine neue Fähre schenken | c15
+~ Sie ist schneller. Die Männer haben nun nur noch acht Minuten und reden hastiger. | eg+6
+
+# q27 | Das Erbe des Dolches | ma | d=6
+Ein Museum in Rabat besitzt einen Dolch, der zwei Stämme seit hundert Jahren entzweit. Beide Stämme kontrollieren eine Hälfte unseres Nachschubwegs.
+! Man stiehlt ihn, und der Weg ist drei Monate zu. | ma-4 M-3
+> Ihn einem geben
+~ Eine Hälfte des Wegs ist jetzt sicher, die andere tödlich. | ma-2 M-2 s+5
+> Eine Kopie anfertigen und jedem einen geben | rS c8
+~ 65 Jeder glaubt, den echten zu haben. | ma+7 M+3
+~ 35 Bei einer Hochzeit liegen plötzlich zwei auf dem Tisch. | ma-7 M-4
+> Beide ins Museum einladen | rL
+~ Zwei alte Männer stehen lange davor. Dann fragt einer nach den Enkeln. | ma+9
+
+# q28 | Fahrstuhl | us | p=thayer d=4 u
+Du steckst mit Stabschef Thayer im Aufzug fest. Vierzig Minuten, kein Empfang. Er sieht blass aus und sagt, er habe noch nie jemandem davon erzählt.
+! Der Aufzug fährt weiter, ehe er beginnt. |
+> Zuhören
+~ 70 Er hat eine Anweisung des Präsidenten verbrannt. Sie hätte einen Krieg begonnen. | know.thayer loy.thayer+20
+~ 30 Er erzählt es, und er wird es dir nie verzeihen. | know.thayer loy.thayer-15
+> Ihn daran hindern
+~ Manche Dinge sollte man nicht wissen müssen. Er ist dankbar. | loy.thayer+12 L+2
+> Selbst etwas erzählen
+~ Als die Tür aufgeht, wisst ihr beide zu viel. | loy.thayer+25 L+4 g-3
+
+# q29 | Das Orakel | kz | d=6
+In der Steppe lebt eine Frau, die angeblich die Zukunft kennt. Minister Dzhaksylov besucht sie vor jeder Entscheidung. Sie ist siebzig und verdient schlecht.
+! Sie sieht für ihn eine Reise nach Osten. | kz-3 cn+1
+> Sie bezahlen | c6
+~ 70 Sie sieht jetzt grüne Scheine, sagt sie ihm. Er deutet es richtig. | kz+8
+~ 30 Sie sieht, dass er verraten wird, und sagt ihm, von wem. | kz-5 loy.dzhaksyb-15
+> Sie aufklären, wer er ist
+~ Sie wusste es. Sie verlangt einen Ofen. Danach hilft sie. | kz+5
+> Sie belauschen | rS
+~ 65 Er erzählt ihr alles, vor allem, wovor er Angst hat. | know.dzhaksyb kz+2
+~ 35 Sie findet das Gerät ohne hinzusehen. | kz-2 S-2
+
+# q30 | Der Beweis | iq | after=60 d=6
+Vor zwanzig Jahren behauptete unser Dienst, es gebe an einem Ort Waffen. Es gab keine. Heute wurden dort welche gefunden, frisch vergraben, mit unseren alten Koordinaten. Jemand will uns recht geben.
+! Man findet heraus, dass sie neu sind. | g-8 iq-5
+> Den Fund feiern
+~ 40 Zwanzig Jahre später haben wir recht behalten. | mood+3 M+4 g-3
+~ 60 Ein Student liest die Seriennummern. | g-14 iq-8 M-4
+> Den Fund selbst entlarven | rL
+~ Es ist das erste Mal, dass wir gegen uns recht haben. Die Welt ist verwirrt und beeindruckt. | g+7 e+4 iq+5 M-3
+> Herausfinden, wer uns helfen will | rS c10
+~ 60 Ein pensionierter Kollege, der es nicht ertragen konnte. | S+3 g+3
+~ 40 Teheran. Es wollte sehen, ob wir zugreifen. | know.kavehpour S+2
+
+# q31 | Der Koch des Präsidenten | cd | d=6
+Der Koch des kongolesischen Präsidenten soll seinen Herrn vergiften, sagen drei verschiedene Auftraggeber. Er hat dreimal Geld genommen und kocht weiter wie bisher. Nun fragt er uns, was er tun soll.
+! Er nimmt noch einmal Geld. |
+> Weiterkochen, gegen Namen
+~ Drei Namen. Einer davon ist Ellery. | cd+3 know.ellery know.mbuyi S+3
+> Dem Präsidenten alles sagen | rL
+~ Der Präsident isst ab jetzt nur noch Eier und liebt uns. | cd+11
+> Ihm eine Pension in Belgien geben | c10
+~ Der nächste Koch kocht schlechter und ist ehrgeiziger. | cd-5 S-1
+
+# q32 | Die Linie auf der Karte | in | d=6
+Ein Kartenhersteller hat eine Grenze um drei Millimeter verschoben, aus Versehen. In der Wirklichkeit sind das vierzig Kilometer. Beide Länder haben die Karte gedruckt und in alle Schulen gegeben.
+! Eine Generation lernt, dass die anderen Diebe sind. | in-3 pk-3 mood-1
+> Den Hersteller korrigieren lassen | c12
+~ Neue Karten, alte Lehrer. Es hilft ein wenig. | in+4 pk+4
+> Den Fehler einem Land zuspielen | rS
+~ 60 Islamabad beweist mit Delhis eigener Karte, wem das Tal gehört. | pk+9 in-9 e+2
+~ 40 Delhi hat den besseren Anwalt. | in-3 pk-5 g-3
+> Das Tal zum Naturschutzgebiet erklären lassen | rL
+~ 45 Niemand darf hinein, auch keine Soldaten. | in+7 pk+7 e+4
+~ 55 Soldaten dürfen immer hinein. | in-2 pk-2
+
+# q33 | Das Versprechen von Havanna | cu | d=6
+Ein kubanischer Oberst will uns das Archiv der Insel öffnen. Er verlangt, dass wir danach sagen, er sei gefoltert worden. Seine Enkel sollen nicht glauben, er habe es freiwillig getan.
+! Er öffnet es nicht. | cu-1
+> Einverstanden
+~ Man dreht einen Film, mit Schminke. Er spielt erschreckend gut. | cu+5 know.strugan S+6 g-4
+> Ablehnen, aber anders helfen | c15
+~ 55 Man findet einen Grund, der seine Enkel stolz macht. | cu+6 know.strugan S+4
+~ 45 Er will keinen anderen. | cu-2
+> Das Archiv stehlen | rM
+~ 50 Vier Kisten in einer Nacht. | S+4 M+3 cu-4 know.strugan
+~ 50 Man hat ihn danach tatsächlich gefoltert. | cu-6 S-6 g-5
+
+# q34 | Die Frau, die alle kannte | lb | d=6
+In Beirut ist eine Barbesitzerin gestorben, bei der vierzig Jahre lang jeder Spion der Welt anschreiben ließ. Ihr Schuldenbuch wird versteigert. Auf Seite neun steht dein Deckname.
+! Seite neun bringt einen guten Preis. | g-6
+> Das Buch ersteigern | c35
+~ Wir wissen jetzt, wer in vierzig Jahren mit wem getrunken hat. | know.penhall know.strugan know.haddad know.yurdag
+> Seite neun herausreißen | rS
+~ 70 Man bemerkt es nicht. Auf Seite zehn steht, was du getrunken hast. | g+3
+~ 30 Der Auktionator hat Fotos. | g-6 lb-2
+> Die Schulden bezahlen
+~ Alle, von allen. Es ist eine sehr große Summe und eine sehr gute Geste. | s-25 lb+7 S+5 e+3
+
+
+# q36 | Ein Schiff voller Kohl | ng | d=6
+Im Hafen von Lagos verfault ein Schiff voller Lebensmittel, weil ein Beamter den Stempel verweigert. Der Beamte will kein Geld. Er will, dass jemand seine Gedichte liest.
+! Das Schiff wird versenkt. | ng-4
+> Sie lesen
+~ Sie sind gut. Man druckt sie in Boston. Er stempelt weinend. | ng+6 L+1
+> Seinen Vorgesetzten bezahlen | c10
+~ 70 Der Stempel fällt. Der Beamte auch. | ng+3
+~ 30 Der Vorgesetzte will mehr. | ng-2
+> Den Stempel fälschen | rS
+~ 65 Zwölftausend Kinder essen Kohl. | ng+5 S+1
+~ 35 Der Hafenmeister prüft die Tinte. | ng-4 g-2
+
+# q37 | Die Doppelgängerin | de | no=gov_H d=6
+Eine Schauspielerin aus Leipzig sieht der deutschen Außenministerin so ähnlich, dass selbst deren Leibwächter sich irren. Sie ist arbeitslos und hat uns ihre Dienste angeboten.
+! Moskau besetzt sie. | de-4 ru+2
+> Sie einmal einsetzen | rS
+~ 50 Vierzig Minuten mit einem russischen Botschafter. Er redet sich um Kopf und Kragen. | know.strugan S+5 de-1
+~ 50 Die echte Ministerin sitzt zur selben Zeit im Fernsehen. | de-9 g-8
+> Sie der Ministerin vorstellen | rL
+~ Die beiden verstehen sich. Seitdem kann die Ministerin an zwei Orten sein. | de+8
+> Ihr eine Filmrolle verschaffen | c8
+~ Sie spielt eine Spionin. Es ist kein guter Film. | de+2 g+1
+
+# q38 | Die zehnte Plage | eg | d=6
+Heuschrecken fressen Ägyptens Ernte. Wir besitzen ein Mittel, das in vier Tagen wirkt. Es wurde als Waffe entwickelt, und das steht noch auf den Fässern.
+! Es wird ein Hungerwinter. | eg-7 mood-1
+> Umfüllen und liefern | rM c12
+~ 75 Die Heuschrecken sterben, die Bienen auch, aber das merkt man erst später. | eg+8 g-1
+~ 25 Ein Fass war noch beschriftet. | eg-6 g-8
+> Getreide statt Gift | c35
+~ Teuer, langsam, richtig. | eg+9
+> Nur gegen einen Stützpunkt
+~ Kairo unterschreibt mit zusammengebissenen Zähnen. | eg-2 M+6 g-2
+
+# q39 | Der Abend der Wahrheit | us | after=200 d=7
+Ein Sender bietet eine Million für den ersten Mitarbeiter des Dienstes, der live eine einzige wahre Geschichte erzählt. Siebzehn haben sich gemeldet. Wir könnten bestimmen, wer gewinnt.
+! Der Beste gewinnt. | g-9
+> Einen eigenen Erzähler schicken | rS
+~ 65 Seine Geschichte ist rührend, alt und ungefährlich. Das Land weint. | g+5 mood+3
+~ 35 Er weicht vom Text ab. | g-10
+> Alle siebzehn befördern | c25
+~ Niemand hat mehr etwas zu erzählen. | g+6 S-2
+> Es geschehen lassen
+~ 50 Eine Frau erzählt von einem Kind, das sie nicht retten durfte. Danach versteht man uns ein wenig. | mood+5 g-3 S+3
+~ 50 Ein Mann erzählt von dir. | g-11
+
+# q40 | Grenzgänger | mx | d=6
+Ein Tunnel unter der mexikanischen Grenze wird von beiden Seiten benutzt: von Schmugglern in die eine Richtung und, wie sich zeigt, von unserer eigenen Abteilung in die andere.
+! Die Grenzpolizei findet ihn und alle darin. | g-7 mx-4
+> Den Tunnel teilen
+~ Montags wir, dienstags sie. Man grüßt sich nicht. | s+15 mx-2 g-3
+> Ihn fluten, nach Vorwarnung | rM
+~ Der Tunnel ist Schlamm. Niemand ist darin, hoffen wir. | mx+3 M+2 g+2
+> Ihn der Polizei übergeben | rL
+~ Ein großer Fund, viel Lob. Unsere Abteilung braucht einen neuen Weg nach Hause. | mx+5 L+4 S-3
