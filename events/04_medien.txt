@@ -97,7 +97,7 @@ Ein vierzehnjähriges Mädchen aus Iowa hat für die Schule öffentliche Flugdat
 > Die Basen verlegen | c35
 ~ Als der Aufsatz erscheint, stimmt er nicht mehr. | g+4
 > Das Mädchen einladen
-~ Sie bekommt eine Führung und eine Mütze. Sie versteht mehr, als sie sagt. | g+2 L+2 S+2
+~ Sie bekommt eine Führung und eine Mütze. Sie versteht mehr, als sie sagt. | g+2 L+2 S+2 +maedchen
 > Die Lehrerin unter Druck setzen | rS
 ~ 45 Der Aufsatz verschwindet. | g+1 mood-1
 ~ 55 Die Lehrerin ruft den Lokalsender an. | g-10 mood-3
@@ -106,7 +106,7 @@ Ein vierzehnjähriges Mädchen aus Iowa hat für die Schule öffentliche Flugdat
 In Havanna sendet jemand jede Nacht Zahlenreihen, in unserem alten Code, mit der Stimme einer Toten. Es ist eine Agentin, die 1994 hingerichtet wurde. Entweder lebt sie, oder jemand hat viele Bänder.
 ! Die Sendung hört auf. Wir werden es nie wissen. | S-2
 > Antworten
-~ 50 Sie lebt. Sie will nicht zurück. Sie will nur, dass jemand weiß, wer sie verriet. | S+5 cu+3 know.strugan
+~ 50 Sie lebt. Sie will nicht zurück. Sie will nur, dass jemand weiß, wer sie verriet. | S+5 cu+3 know.strugan +totestimme
 ~ 50 Jetzt weiß Havanna, dass der alte Code noch gilt. | g-5 spy-
 > Den Sender orten | rM
 ~ 60 Er steht auf dem Dach der russischen Botschaft. | ru-3 cu-2 M+2
@@ -207,7 +207,7 @@ Imogen Tarrant hat bei einer Zeitung einen Text hinterlegt, der im Fall ihres To
 Eine philippinische Meteorologin beweist, dass wir einen Taifun zwei Tage früher kannten als ihr Land. Wir hatten die Daten zurückgehalten, um eine Satellitenbahn zu verbergen. Vierhundert Menschen sind ertrunken.
 ! Sie hält die Zahlen in die Kamera. | ph-12 g-8
 > Alle Wetterdaten künftig teilen | rL
-~ Die Bahn des Satelliten ist jetzt bekannt. Die Küsten auch. | ph+8 cn+2 M-5 id+4
+~ Die Bahn des Satelliten ist jetzt bekannt. Die Küsten auch. | ph+8 cn+2 M-5 id+4 +satellit
 > Wiederaufbau bezahlen, ohne Erklärung | c40
 ~ Geld fragt nicht und antwortet nicht. | ph+3 g-1
 > Ihre Methode anzweifeln | rS

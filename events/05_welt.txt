@@ -24,7 +24,7 @@ Wir wissen, dass in zwei Tagen jemand auf Arboleda schießen wird. Es ist sein a
 In Kairo streiten zwei Generäle um die Nachfolge. Der eine ist klug und hasst uns. Der andere ist dumm und liebt uns.
 ! Der Kluge gewinnt. | eg-8
 > Den Dummen stützen | c30
-~ 60 Er regiert, schlecht und in unserem Sinn. | eg+14 mood-1
+~ 60 Er regiert, schlecht und in unserem Sinn. | eg+14 mood-1 +dummergeneral
 ~ 40 Der Kluge lässt ihn verhaften, mit unseren Quittungen in der Tasche. | eg-14 g-5
 > Dem Klugen ein ehrliches Angebot machen | rL
 ~ 50 Er hasst uns weiter, aber er hält sich an Verträge. | eg+7 L+3
@@ -41,14 +41,14 @@ In Kairo streiten zwei Generäle um die Nachfolge. Der eine ist klug und hasst u
 > Kairo Satellitenbilder verkaufen | rM
 ~ Kairo weiß nun, wo der Damm am schwächsten ist. | s+20 eg+7 et-10
 > Den Damm in aller Stille verwundbar machen | rS a
-~ 50 Wir haben den Schlüssel zu einem Land. | e+6 g-4 et-2
+~ 50 Wir haben den Schlüssel zu einem Land. | e+6 g-4 et-2 +damm
 ~ 50 Ein Ingenieur findet die Veränderung. | et-16 g-8 loy.tessema-25
 
 # p05 | Der alte Vertrag | pa | p=sandoval d=6
 Ricardo Pym hat im Archiv einen Vertrag von 1977 gefunden. Darin steht, dass uns ein Streifen Land am Kanal noch immer gehört. Peking hat dort gerade einen Hafen gebaut.
 ! Er verkauft den Vertrag an Peking. | pa-5 cn+3
 > Den Streifen beanspruchen | rL
-~ 55 Peking sitzt plötzlich auf unserem Grund. | cn-6 e+6 pa-4
+~ 55 Peking sitzt plötzlich auf unserem Grund. | cn-6 e+6 pa-4 +streifen
 ~ 45 In ganz Lateinamerika brennen Fahnen. | pa-12 co-5 mx-5 br-5
 > Den Vertrag kaufen und schweigen | c15
 ~ Man wird sich daran erinnern, wenn es nützt. | pa+3 loy.sandoval+10 e+2
@@ -62,7 +62,7 @@ Die Frau des philippinischen Präsidenten schreibt unserer Botschaft, ihr Mann v
 ~ 65 Er unterschreibt jetzt um sieben für uns. | ph+10 g-3
 ~ 35 Um sechs für Peking. | ph-7
 > Ihr helfen, ihn zum Rücktritt zu bewegen | rL
-~ 55 Er tritt ab, mit Würde. Sie wird gewählt. | ph+9
+~ 55 Er tritt ab, mit Würde. Sie wird gewählt. | ph+9 +phpraes
 ~ 45 Er hält sie für eine Agentin. An diesem Punkt hat er nicht ganz unrecht. | ph-8
 > Einen Arzt schicken, der beides berichtet | c8
 ~ Der Arzt sagt, es dauere noch ein Jahr. | ph+4 S+2
@@ -142,7 +142,7 @@ Ein exilierter Prinz will nach Marokko zurück und hat dafür ein Programm: Demo
 > Den König warnen
 ~ Der Prinz kommt nie an. Der König schickt Datteln. | ma+9 g-2
 > Den Prinzen stützen | c25 rS
-~ 35 Ein junges Land, eine neue Fahne, und wir waren dabei. | ma+14 e+5 g-3
+~ 35 Ein junges Land, eine neue Fahne, und wir waren dabei. | ma+14 e+5 g-3 +prinz
 ~ 65 Der König überlebt, und unsere Freundschaft nicht. | ma-18
 > Beide an einen Tisch bringen | rL
 ~ 50 Der König nennt eine Reform nach sich selbst. Der Prinz wird Minister. | ma+7 L+4
@@ -152,7 +152,7 @@ Ein exilierter Prinz will nach Marokko zurück und hat dafür ein Programm: Demo
 Nach einem Einsturz sind hundertzwölf Bergleute verschüttet. Joseph Mbuyi bittet alle um Hilfe, auch uns, auch Peking. Peking schickt Maschinen, in neun Tagen.
 ! In neun Tagen ist es zu spät. | cd-4
 > Unsere Pioniere schicken | rM c15
-~ 70 Neunzig kommen lebend heraus. Mbuyi kniet vor den Kameras. | cd+14 loy.mbuyi+30 M+6 mood+2
+~ 70 Neunzig kommen lebend heraus. Mbuyi kniet vor den Kameras. | cd+14 loy.mbuyi+30 M+6 mood+2 +bergleute
 ~ 30 Ein zweiter Einsturz, acht von uns darunter. | cd+6 loy.mbuyi+15 M-8 mood-2
 > Nur gegen die Rechte am Bergwerk
 ~ Er unterschreibt auf einem Stein. | cd+5 s+25 loy.mbuyi-20 g-3
@@ -174,7 +174,7 @@ Unter einem geschützten Wald liegt, was Brasilien reich machen würde. Außenmi
 Polizeichef Barragán will aussteigen und ins Schutzprogramm. Er hat einen unserer Männer verschwinden lassen, das wissen wir. Er kann uns zwanzig andere zeigen, die Schlimmeres taten.
 ! Er hängt am Morgen von einer Brücke. | mx-3 dead.barragan
 > Ihn aufnehmen
-~ Er redet elf Tage. Die Familie unseres Mannes erfährt, wer nun in Arizona lebt. | mx+8 S-5 M-4 e+3 arr.barragan
+~ Er redet elf Tage. Die Familie unseres Mannes erfährt, wer nun in Arizona lebt. | mx+8 S-5 M-4 e+3 arr.barragan +arizona
 > Ihn ausfragen und zurückschicken | rM
 ~ Man findet ihn zwei Tage später. Unsere Leute trinken darauf, einige nicht. | mx+4 dead.barragan M+5 g-4
 > Ihn im Amt lassen und führen | rS
@@ -221,7 +221,7 @@ Ein irakischer Dolmetscher, der uns neun Jahre gedient hat, bekommt seit neun Ja
 > Ihn ausfliegen
 ~ Ein Flugzeug, ein Mann, eine Frau, drei Kinder. Es hätte immer so einfach sein können. | iq+3 S+6
 > Alle Dolmetscher ausfliegen | c35 rL
-~ Elfhundert Menschen. In Washington fragt man, wer das bezahlt. | iq+6 S+10 L-5 mood+2
+~ Elfhundert Menschen. In Washington fragt man, wer das bezahlt. | iq+6 S+10 L-5 mood+2 +dolm
 > Ihn bitten, noch einmal zu helfen
 ~ Er hört sich an, was wir brauchen. Dann schließt er die Tür. | S-6 iq-3
 
@@ -229,7 +229,7 @@ Ein irakischer Dolmetscher, der uns neun Jahre gedient hat, bekommt seit neun Ja
 Das alte Telefon nach Moskau klingelt. Es ist nicht der Präsident, es ist Strugan. Er sagt, in seinem Land gebe es heute Nacht Bewegung, und wir sollten nichts Dummes tun.
 ! Wir tun nichts. Am Morgen gibt es in Moskau zwei Minister weniger. | ru+2
 > Ihm Glück wünschen
-~ 50 Er ist am Morgen mächtiger. Er hat es gehört. | ru+10 loy.strugan+30
+~ 50 Er ist am Morgen mächtiger. Er hat es gehört. | ru+10 loy.strugan+30 +strugankreml
 ~ 50 Er ist am Morgen tot, und das Telefon wird abgehört. | ru-8 dead.strugan
 > Den russischen Präsidenten warnen | rL
 ~ Er bedankt sich mit zwei Worten. Strugan verschwindet in einem Sanatorium. | ru+8 arr.strugan
@@ -246,7 +246,7 @@ In der kasachischen Steppe liegt eine Stadt, die auf keiner Karte steht. Früher
 > Astana übergeben | rL
 ~ Astana sichert, filmt und verhandelt mit dem, was es findet. | kz+8 ru-2
 > Die Proben hierherbringen | rS a
-~ 60 Sie liegen nun in Maryland, hinter vier Türen. | M+5 g-5
+~ 60 Sie liegen nun in Maryland, hinter vier Türen. | M+5 g-5 +maryland
 ~ 40 Der Lastwagen hatte einen Unfall. | kz-12 g-12 mood-4
 
 # p23 | Zwei Kisten | ae | if=kisten d=5 u
@@ -270,7 +270,7 @@ Jakarta versinkt, und Indonesien baut eine neue Hauptstadt im Wald. Wer die Glas
 ~ 55 Helix verlegt sie, mit einem Extra, von dem wir wissen, und vielleicht einem zweiten. | id+6 loy.crewe+10 S+2
 ~ 45 Jakarta misstraut ihm mehr als Peking. | id-4
 > Peking bauen lassen und das Kabelwerk kaufen | rS c25
-~ 65 Wir hören mit. Peking bezahlt. | S+8 cn-2
+~ 65 Wir hören mit. Peking bezahlt. | S+8 cn-2 +kabelwerk
 ~ 35 Das Werk gehört bereits Peking. | S-2
 
 # p25 | Ein Freund wird alt | sa | p=nawwar d=6
@@ -316,13 +316,13 @@ Bei einem Turnier in Zürich spielt ein iranischer Physiker. Er hat zwischen zwe
 ~ 55 Er wehrt sich nicht. Er fragt nach seiner Frau, und darauf waren wir nicht vorbereitet. | ir-5 e+5 ch-7 g-3
 ~ 45 Der Schachclub hat Kameras. | ch-12 g-9
 > Ihm einen Zettel zustecken | rS
-~ Darauf steht eine Nummer. Er isst ihn auf, aber er hat ihn gelesen. | S+3 ir+1
+~ Darauf steht eine Nummer. Er isst ihn auf, aber er hat ihn gelesen. | S+3 ir+1 +zettel
 
 # p29 | Das Wrack | gb | d=6
 Vor Schottland liegt ein russisches U-Boot auf Grund, manövrierunfähig. Zweiundzwanzig Männer, Luft für sechzig Stunden. Moskau leugnet, dass es existiert.
 ! Nach sechzig Stunden existiert es nicht mehr. | ru-2 gb-2
 > Retten | rM c12
-~ 75 Zweiundzwanzig Männer leben. Moskau nennt es eine Provokation und schickt nachts eine Kiste Wodka. | ru+8 gb+5 M+6 mood+2
+~ 75 Zweiundzwanzig Männer leben. Moskau nennt es eine Provokation und schickt nachts eine Kiste Wodka. | ru+8 gb+5 M+6 mood+2 +uboot
 ~ 25 Der Kapitän sprengt die Luke von innen. | ru-5 M-3
 > Warten, bis sie aufgeben, und dann das Boot nehmen
 ~ 50 Achtzehn überleben. Das Boot verrät uns zehn Jahre Forschung. | M+8 ru-6 e+5 g-3

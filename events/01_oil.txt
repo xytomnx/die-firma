@@ -20,7 +20,7 @@ Der Ölminister Venezuelas hat in Madrid zwei Töchter unter falschem Namen. Ein
 ~ 60 Er unterschreibt, was wir ihm hinlegen. Seine Hand zittert. | ve+10 loy.larrazo-20 know.larrazo g-3
 ~ 40 Er nennt es vor dem Parlament einen Angriff auf seine Familie. | ve-9 e-3
 > Der Polizei den Namen geben
-~ Das Gesetz nimmt seinen Lauf. Larrazo verliert an Macht, und wir bleiben sauber. | ve+3 g+3 loy.larrazo-30
+~ Das Gesetz nimmt seinen Lauf. Larrazo verliert an Macht, und wir bleiben sauber. | ve+3 g+3 loy.larrazo-30 +larrazotochter
 
 # o03 | Nachtflug nach Peking | cn | ch=oil p=liang d=5
 Drei Delegationen der Ölstaaten fliegen in derselben Nacht nach Peking. Liang Zhiwen empfängt sie persönlich. Auf dem Rollfeld liegt ein roter Teppich für Männer, die offiziell gar nicht da sind.
@@ -130,7 +130,7 @@ Haruto Minakawas Schiffe schalten vor dem Iran den Sender ab und tauchen Tage sp
 Farhad Moazzens Sohn sitzt seit den Protesten im Gefängnis. Der Vizeminister schreibt jede Nacht an uns und verbrennt die Seiten. Unser Spitzel hat eine davon aus dem Ofen geholt.
 ! Der Sohn wird verlegt. Der Vater schreibt nicht mehr. | loy.moazzen-10 ir-2
 > Den Sohn freikaufen | c30 bl
-~ 65 Ein Wärter lässt eine Tür offen. Moazzen gehört uns. | loy.moazzen+40 ir+8
+~ 65 Ein Wärter lässt eine Tür offen. Moazzen gehört uns. | loy.moazzen+40 ir+8 +moazzenunser
 ~ 35 Der Wärter nahm das Geld. Die Tür blieb zu. | loy.moazzen-5 g-2
 > Moazzen die verbrannte Seite zeigen
 ~ 55 Er begreift, dass es kein Zurück gibt. | loy.moazzen+10 ir+6 know.moazzen g-2
@@ -164,7 +164,7 @@ Ellery verlangt eine Gegenleistung für sein Geld. Eine Bohrplattform vor Venezu
 Nigerias Finanzministerin will den Dollar behalten, braucht aber einen Grund, den ihr Volk versteht. Sie schlägt vor, dass wir einen Kredit anbieten, den sie erst ablehnt und dann nach großen Verhandlungen annimmt.
 ! Sie findet einen anderen Grund, für die andere Seite. | ng-6
 > Das Theater mitspielen | c45
-~ Sie verhandelt drei Nächte vor Kameras. Das Land feiert sie. | ng+12 loy.bassey+20
+~ Sie verhandelt drei Nächte vor Kameras. Das Land feiert sie. | ng+12 loy.bassey+20 +basseydank
 > Weniger zahlen und ihr die Akte ihres Mannes zeigen | c15 need.bassey
 ~ 70 Sie nimmt die kleinere Summe. Ihr Blick bleibt. | ng+9 loy.bassey-20
 ~ 30 Ihr Mann tritt zurück, bevor wir drohen können. | ng-4 loy.bassey-30
@@ -222,7 +222,7 @@ Aigerim Tulegen weiß, wer den letzten Energieminister vergiftet hat. Sie will d
 ! Sie wird auf der Straße in ein Auto gezogen. | arr.tulegen kz-2
 > Sie herausbringen | c20 spy
 ~ 65 Kranich fährt sie selbst über die Grenze. Das Archiv ist echt. | know.dzhaksyb know.perelyg arr.tulegen kz+4
-~ 35 Sie schafft es. Unser Mann nicht. | know.dzhaksyb arr.tulegen spy-
+~ 35 Sie schafft es. Unser Mann nicht. | know.dzhaksyb arr.tulegen spy- +kranichtot
 > Sie bleiben lassen und veröffentlichen | c6
 ~ 50 Der Text geht um die Welt. Solange sie berühmt ist, lebt sie. | kz+6 ru-4 loy.tulegen+10
 ~ 50 Der Text geht um die Welt. Sie stürzt aus dem vierten Stock. | kz+3 dead.tulegen g-2
@@ -250,7 +250,7 @@ Larrazo verkauft dasselbe Öl zweimal: einmal an uns, einmal an Peking. Einer de
 ~ 65 Peking bricht ab. Larrazo hat nur noch uns. | ve+12 cn-3 loy.larrazo-15
 ~ 35 Peking wusste es. Peking hat es vorgeschlagen. | ve-6 know.liang
 > General Berrendo informieren | rM
-~ Berrendo lässt den Hafen besetzen, zum Schutz, wie er sagt. | ve+6 loy.berrendo+18 oil+2
+~ Berrendo lässt den Hafen besetzen, zum Schutz, wie er sagt. | ve+6 loy.berrendo+18 oil+2 +hafen
 
 # o23 | Zwei Brigaden | ve | ch=oil p=berrendo rk=3 d=7
 General Berrendo fragt, was wir täten, wenn er eines Morgens früher aufstünde als der Präsident. Er braucht kein Geld. Er braucht die Zusage, dass niemand ihn aufhält.

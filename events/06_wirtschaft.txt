@@ -2,7 +2,7 @@
 Imogen Tarrant weiß, dass am Freitag eine Währung fallen wird. Sie weiß es, weil sie dafür sorgt. Sie bietet uns an mitzuverdienen, wenn wir am Donnerstag wegsehen.
 ! Sie verdient allein. | tr-4
 > Wegsehen und mitverdienen
-~ Dreißig Millionen und ein Land mit leeren Regalen. | s+30 tr-6 g-3 loy.tarrant+10
+~ Dreißig Millionen und ein Land mit leeren Regalen. | s+30 tr-6 g-3 loy.tarrant+10 +lirafall
 > Ankara warnen | rL
 ~ Yurdag schließt die Börse am Donnerstag. | tr+12 loy.yurdag+12 loy.tarrant-25
 > Sie bitten, eine andere Währung zu nehmen | rS
@@ -36,9 +36,9 @@ Haruto Minakawa will eines seiner Schiffe versenken, um die Versicherung zu kass
 In einem Werk von Gesine Rottmar hat ein Team eine Batterie entwickelt, die Öl in zwanzig Jahren überflüssig machen könnte. Meridian will das Patent kaufen, um es zu begraben.
 ! Meridian kauft. | loy.ellery+8 de-2
 > Den Verkauf verhindern | rL
-~ Das Team arbeitet weiter. Die Ölstaaten werden nervös, auf gute Weise. | de+8 loy.ellery-18 kz+2 ng+2 iq+2
+~ Das Team arbeitet weiter. Die Ölstaaten werden nervös, auf gute Weise. | de+8 loy.ellery-18 kz+2 ng+2 iq+2 +batterie
 > Es stehlen | rS
-~ 60 Es entsteht jetzt auch in Nevada. | e+5 de-1 S+2
+~ 60 Es entsteht jetzt auch in Nevada. | e+5 de-1 S+2 +batterie
 ~ 40 Siebold erkennt die Handschrift. | de-9 loy.siebold-15 g-4
 > Meridian kaufen lassen, gegen Beteiligung
 ~ Zwanzig Jahre sind lang. Das Geld kommt sofort. | s+40 loy.ellery+12 g-2
@@ -52,7 +52,7 @@ Eine Handelsfirma hat fast die gesamte Weizenernte des Schwarzen Meeres aufgekau
 ~ 65 Er verkauft über Nacht, mit Verlust. | eg+8 loy.perelyg-15 ru-2
 ~ 35 Er verkauft an Peking. | eg-3 cn+3
 > Selbst auf steigende Preise setzen | rL
-~ Man kann mit Hunger Geld verdienen. Man muss es nur wollen. | s+35 g-5 eg-7
+~ Man kann mit Hunger Geld verdienen. Man muss es nur wollen. | s+35 g-5 eg-7 +hunger
 
 # e06 | Die Tochter des Bankiers | ch | p=amsler d=6
 Urs Amslers Tochter hat die Konten der Toten entdeckt. Sie ist Staatsanwältin, seit vier Wochen. Er bittet uns, ihr zu erklären, warum er ein guter Mensch ist.
@@ -113,7 +113,7 @@ Vor Manila ist eine Rakete im Magazin explodiert. Neunzehn Seeleute sind tot. Di
 In Havanna druckt ein Mann Dollar, die besser sind als unsere. Er ist sechsundsiebzig und hat fünf Schüler. Er sagt, er habe nie einen ausgegeben. Es gehe ihm um die Schönheit.
 ! Einer der Schüler denkt anders. | mood-2 cu+2 oil+1
 > Ihn einstellen | rS
-~ 60 Unsere Agenten zahlen jetzt weltweit mit Kunst. | s+25 g-2 S+2
+~ 60 Unsere Agenten zahlen jetzt weltweit mit Kunst. | s+25 g-2 S+2 +falschgeld
 ~ 40 Er lehnt ab und zeigt, wo unsere Scheine Fehler haben. | g-1
 > Die Werkstatt verbrennen | rM
 ~ Die Platten schmelzen. Der alte Mann sieht zu. | cu-3 M+2
@@ -125,7 +125,7 @@ In Havanna druckt ein Mann Dollar, die besser sind als unsere. Er ist sechsundsi
 Georgien hat noch ein Kraftwerk, das Moskau nicht gehört. Der Besitzer ist bankrott. Moskau bietet bar. Wir hätten bis Mittwoch Zeit.
 ! Am Donnerstag gehört es Moskau. | ge-9 ru+2
 > Kaufen | c45
-~ Wir besitzen ein altes Kraftwerk und ein junges Land. | ge+14
+~ Wir besitzen ein altes Kraftwerk und ein junges Land. | ge+14 +kraftwerk
 > Rottmar überreden, es zu kaufen
 ~ 60 Sie kauft, weil niemand sonst in Europa es wagt. | ge+9 de+2 loy.rottmar+5
 ~ 40 Sie prüft die Bücher und lehnt ab. | ge-7
@@ -149,7 +149,7 @@ Die Buchhaltung hat ein Schwarzgeldkonto gefunden, das keiner von euch angelegt 
 ! Das Konto leert sich. | g-6 S-4
 > Das Geld nehmen
 ~ 60 Niemand beschwert sich. Das ist das Unheimliche. | s+60 S-3
-~ 40 Am Abend ruft jemand an und sagt: Das war meins. | s+60 g-8 M-4
+~ 40 Am Abend ruft jemand an und sagt: Das war meins. | s+60 g-8 M-4 +zweiterdienst
 > Das Konto beobachten | rS
 ~ 65 Es gehört deinem Vorgänger. | S+5 g+3 e+2
 ~ 35 Es gehört niemandem, den es gibt. | S-1
@@ -199,10 +199,10 @@ Der Panamakanal hat zu wenig Wasser. Pym kann am Tag nur noch zwanzig Schiffe du
 ~ Drei Häfen danken. Meridian nicht. | pa+6 ph+3 co+3 loy.ellery-10 mood+1
 
 # e19 | Der Baron von Macau | cn | d=6
-Ein Kasinobesitzer in Macau hat Schuldscheine von vierzehn Ministern aus neun Ländern. Er verkauft sie einzeln. Für alle zusammen will er etwas anderes: einen amerikanischen Pass für seinen Hund.
+Ein Kasinobesitzer in Macau hat Schuldscheine von vierzehn Ministern aus neun Ländern. Er verkauft sie einzeln. Für alle zusammen will er etwas anderes: einen amerikanischen Pass für seine Tochter, unter neuem Namen.
 ! Peking schließt sein Kasino und öffnet seinen Tresor. | cn+4
 > Den Pass besorgen | rL
-~ Es ist der teuerste Hund der Geschichte. | know.akintola know.hutchens know.larrazo e+3
+~ Sie landet in Boston und wird nie erfahren, was ihr Pass gekostet hat. | know.akintola know.hutchens know.larrazo e+3
 > Nur drei Scheine kaufen | c18
 ~ Man muss nicht alles wissen. | know.akintola know.yurdag
 > Den Tresor holen | rM

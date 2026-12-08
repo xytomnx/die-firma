@@ -1,0 +1,506 @@
+# f01 | Was Sohrabian weiß | us | if=zahlen d=7
+Leila Sohrabian sitzt in einem Haus in Virginia und hat dem Kongress drei Stunden lang Zahlen genannt. Jetzt möchte sie reden, worüber sie nicht gefragt wurde: Ein amerikanisches Unternehmen half Teheran, das Geld zu verstecken.
+! Sie erzählt es einer Zeitung. | g-4 mood-2 loy.ellery-10
+> Den Namen hören
+~ Es ist Meridian. | know.ellery know.ellery L+2
+> Sie bitten zu schweigen
+~ Sie ist geflohen, um nicht mehr schweigen zu müssen. Sie schweigt. | loy.ellery+15 S-4 g+2
+> Den Namen dem Ausschuss geben | rL
+~ Ellery wird vereidigt. Er nennt als Erstes deinen Namen. | loy.calloway+15 loy.ellery-35 g-4 L+3
+
+# f02 | Larrazos Tochter bittet um Asyl | ve | if=larrazotochter p=larrazo d=6
+Die Tochter des Ölministers ist in Madrid verurteilt worden und vor dem Haftantritt geflohen, zu uns. Sie hat etwas aus dem Safe ihres Vaters mitgebracht, damit man sie nicht abweist.
+! Madrid holt sie an der Tür ab. | ve-3
+> Aufnehmen
+~ Im Safe lag das zweite Auftragsbuch. Spanien ist empört, Larrazo stumm. | know.larrazo know.larrazo ve+6
+> Ausliefern und das Buch kopieren | rS
+~ Sie sitzt ihre Strafe ab. Ihr Vater erfährt, wer ihr Handgepäck durchsucht hat. | know.larrazo loy.larrazo-20 ve+2
+> Den Vater anrufen | rL
+~ 60 Er weint und stimmt für den Dollar. | ve+12 loy.larrazo+20
+~ 40 Er sagt, er habe keine Tochter. | ve-3
+
+# f03 | Moazzens erste Lieferung | ir | if=moazzenunser p=moazzen d=6
+Farhad Moazzen hat Wort gehalten. Er liefert den Schiffsplan der iranischen Schattenflotte. Wer ihn benutzt, verrät, dass es ihn gibt.
+! Der Plan veraltet. | ir-1
+> Alle Schiffe stoppen | rM
+~ Neunzehn Tanker an einem Tag. Am Abend wird Moazzen abgeholt. | ir+9 oil+5 arr.moazzen M+4
+> Nur zwei stoppen, wie aus Zufall | rS
+~ 75 Niemand zieht Schlüsse. | ir+5 S+3 loy.moazzen+8
+~ 25 Kavehpour glaubt nicht an Zufälle. | arr.moazzen ir-3
+> Den Plan nur lesen
+~ Manche Quellen sind wertvoller als ihr Wasser. | S+4 know.minakawa loy.moazzen+10
+
+# f04 | Die Ministerin kassiert | ng | if=basseydank p=bassey d=6
+Nigerias Finanzministerin ist nach den Verhandlungen so beliebt, dass sie Präsidentin werden könnte. Sie fragt, ob unser Theater einen zweiten Akt habe.
+! Sie spielt ihn mit anderen. | ng-5 loy.bassey-8
+> Den zweiten Akt bezahlen | c40
+~ 60 Sie gewinnt die Vorwahl. General Akintola hört nachts Marschmusik. | ng+14 loy.bassey+12 loy.akintola-15
+~ 40 Der General beendet die Vorstellung. | ng-10 arr.bassey +generalstark
+> Ihr abraten
+~ Sie bleibt Ministerin und ist gekränkt. | ng+2 loy.bassey-10
+> Den General zum Vizepräsidenten machen | rM
+~ 55 Beide hassen es. Beide nehmen an. | ng+10 M+3
+~ 45 Einer nimmt an. | ng-4
+
+# f05 | Für den Mann, der nicht zurückkam | kz | if=kranichtot d=6
+Die Frau des Spitzels, der die Journalistin über die Grenze brachte, steht in Astana vor unserer Botschaft. Sie hält ein Schild. Darauf steht sein echter Name.
+! Am dritten Tag steht dort nur noch das Schild. | kz-4 S-5 g-3
+> Sie hereinholen
+~ Sie will kein Geld. Sie will, dass jemand sagt, dass es ihn gab. Man sagt es ihr. | S+6 kz-1
+> Sie ausfliegen | c10
+~ Sie lebt jetzt in Oregon, neben der Frau, die er gerettet hat. | S+7 kz+1
+> Warten, bis sie geht
+~ Sie geht. Man sieht ihr beim Gehen zu. | S-6 g+2
+
+# f06 | Der Hafen gehört dem General | ve | if=hafen p=berrendo d=6
+General Berrendo hat den Hafen nie wieder verlassen. Er verlädt jetzt selbst, Öl und anderes. Auf einem der Schiffe waren Mädchen.
+! Das Schiff läuft aus. | ve-3 g-5 S-3
+> Das Schiff aufbringen | rM
+~ Vierzig Mädchen leben. Berrendo betrachtet es als Vertragsbruch. | M+6 ve-5 loy.berrendo-40 mood+2
+> Den Präsidenten machen lassen | rL
+~ 55 Er holt sich den Hafen zurück. Es dauert eine blutige Woche. | ve+6 arr.berrendo
+~ 45 Er holt sich einen Anteil. | ve-4 g-4
+> Berrendo an die Krankheit erinnern, die er verschweigt | need.berrendo
+~ Er lässt das Schiff umkehren, flucht und stirbt im Sommer. | ve+3 dead.berrendo
+
+# f07 | Eine Zeichnung aus Oregon | us | if=zeichnung d=7
+Die Agentin, die du mit ihrem Kind ausgeflogen hast, schickt wieder eine Zeichnung. Diesmal ist ein fremdes Auto darauf, vor dem Haus, mit Kennzeichen.
+! Im nächsten Jahr kommt keine Zeichnung. | S-7
+> Sofort hinfahren | rM
+~ 70 Zwei Männer sitzen im Auto. Sie kommen nicht bis zur Tür. | M+3 S+6 ng+2
+~ 30 Das Haus ist leer, der Tisch noch gedeckt. | S-7 M-2
+> Das Kennzeichen prüfen | rS
+~ Es ist der Vater. Er ist desertiert, um sein Kind zu sehen. Er weiß sehr viel. | spy+ ng+5 S+4
+> Die Zeichnung zu den anderen hängen
+~ Vielleicht ist es nur ein Auto. | S-3 g+1
+
+# f08 | Der Junge ist erwachsen | us | if=funkjunge d=6
+Der Student aus Beirut, dem wir das Studium bezahlten, hat eine Lücke in jedem Telefon der Welt gefunden. Er hat zwei Angebote: von Crewe, sieben Stellen, und von uns, ein Dankeschön.
+! Er geht zu Crewe. | loy.crewe+8 g-3
+> Ihn an das Studium erinnern
+~ 50 Er bleibt uns treu. | S+9 g+2
+~ 50 Er rechnet uns vor, was wir für ihn ausgaben, und überweist es. | S-3 loy.crewe+5
+> Ihn bezahlen | c30
+~ Wir hören jetzt, was wir hören wollen. | S+11 know.crewe know.shen g-2
+> Ihn bitten, die Lücke zu schließen | rL
+~ Er ist enttäuscht, dann stolz. Vier Milliarden Telefone werden sicherer. | g+8 mood+3 S-4 loy.crewe-5
+
+# f09 | Zwei Delegationen, zwei Jahre | ch | if=satz p=kralik d=6
+Wegen eines einzigen falsch übersetzten Satzes haben Moskau und Peking seit Monaten nicht mehr verhandelt. Nun gibt es Tote an ihrer Grenze. Die Dolmetscherin ruft an. Sie möchte den Satz zurücknehmen.
+! Sie nimmt ihn zurück, öffentlich. | g-10 ru+4 cn+4 spy-
+> Sie daran hindern
+~ Man bringt sie in ein Haus mit Blick auf die Berge. Sie sieht nicht hin. | S-6 g+2 spy-
+> Den Frieden selbst vermitteln | rL c20
+~ 60 Wir löschen das Feuer, das wir gelegt haben, und werden dafür gelobt. | ru+5 cn+5 e+7
+~ 40 Man fragt, warum wir den Anfang so genau kennen. | g-8
+> Zusehen
+~ Es sterben viele, die weit weg wohnen. | ru-5 cn-5 e+3 oil+6 mood-2
+
+# f10 | Das Konto des Vorgängers | ch | if=vorkonto p=amsler d=6
+Das Konto, das dein Vorgänger auf dem Band nannte, hat sich wieder gefüllt. Jemand zahlt jeden Monat ein, pünktlich, seit neun Jahren. Der Absender ist ein Waisenhaus in Beirut.
+! Die Zahlungen enden. | S-1
+> Dem Waisenhaus folgen | rS
+~ Es gibt keine Waisen. Es gibt ein zweites Archiv, das deines Vorgängers. | S+6 know.penhall know.calloway e+3
+> Das Geld nehmen
+~ Es ist nicht viel. Es fühlt sich nach mehr an. | s+18 g-2
+> Deinem Vorgänger eine Nachricht auf dem Konto hinterlassen
+~ Ein Cent, Betreff: Ich weiß es. Er überweist zwei zurück. | S+2 e+2
+
+# f11 | Der Gefangene in Zimmer 3 | us | if=vorhaft d=6
+Dein Vorgänger sitzt noch immer ohne Anklage fest. Er spielt Schach gegen die Wachen und gewinnt. Er bietet dir eine Partie an: Gewinnst du, sagt er alles. Gewinnt er, geht er.
+! Die Wachen fangen an, ihn zu mögen. | M-3 S-3
+> Spielen
+~ 40 Du gewinnst. Er hat dich gelassen, das merkst du erst nachts. Alles, was er sagt, stimmt. | know.strugan know.shen S+6 e+3
+~ 60 Er gewinnt, steht auf und zieht seinen Mantel an. | S-2 g-5
+> Ihn anklagen | rL
+~ Der Prozess ist öffentlich. Er sagt die Wahrheit, langsam. | g-12 L+6
+> Ihn freilassen, ohne Spiel
+~ Er bleibt an der Tür stehen. Er sagt: Das hätte ich nicht getan. | S+5 M-2 g-1
+
+# f12 | Das Mädchen aus Iowa | us | if=maedchen d=6
+Die Schülerin, die unsere Basen fand, hat dir geschrieben. Sie hat weitergesucht. Es gibt eine vierte Basis, schreibt sie. Wir haben nur drei.
+! Sie schreibt an jemand anderen. | g-6
+> Hinfliegen | rM
+~ 60 In Nevada steht ein Hangar mit unserem Zeichen. Niemand von uns hat ihn gebaut. | M+4 S+3 know.crewe e+3
+~ 40 In Nevada steht ein leerer Hangar. Er wurde heute Morgen geräumt. | M-2 g-3
+> Sie bitten, noch genauer zu suchen | rS
+~ Sie findet das Konto, aus dem der Beton bezahlt wurde. Es gehört Helix. | know.crewe know.crewe S+3
+> Ihr sagen, sie irre sich
+~ Sie irrt sich nie. Jetzt weiß sie, dass wir es nicht wussten. | g-5
+
+# f13 | Die Tote sendet weiter | cu | if=totestimme d=6
+Die Agentin, die wir für tot hielten, sendet wieder, diesmal Namen. Es sind die Namen derer, die sie damals verrieten. Der dritte sitzt heute in unserer Leitungsebene.
+! Sie sendet auch seine Adresse. | S-6 g-5
+> Ihn verhören | rS
+~ 55 Er gesteht nach einer Stunde. Er wirkt erleichtert. | S+7 g+5
+~ 45 Er war es nicht. Er hat nur unterschrieben, was man ihm gab. | S-4
+> Ihn warnen
+~ Er verschwindet. Nachts hört man im Radio, wie jemand leise lacht. | S-3 g-2
+> Den Sender stören | rM
+~ Rauschen. Es klingt nach einem Friedhof. | S-5 g+3 cu-1
+
+# f14 | Blind über dem Pazifik | ph | if=satellit d=5 u
+Seit Peking die Bahn unseres Satelliten kennt, fährt jede seiner Flotten, wenn er nicht hinsieht. Heute ist eine davon verschwunden. Sie hat achtzehn Schiffe.
+! Sie taucht dort auf, wo niemand sie haben will. | ph-7 cn+3 M-6
+> Alles in die Luft schicken | rM c20
+~ 70 Man findet sie vor Luzon. Sie dreht ab, als sie unsere Schatten sieht. | ph+6 M+5 cn-2
+~ 30 Man findet sie nicht. | M-6 b-5
+> Manilas Fischer fragen | rS
+~ 75 Achthundert Boote sehen mehr als ein Satellit. | ph+8 S+4
+~ 25 Peking bezahlt sie besser. | ph-4
+> Behaupten, wir wüssten, wo sie ist
+~ 50 Sie glauben es und kehren um. | cn-2 e+4
+~ 50 Sie warten, bis wir es beweisen. | e-4 M-3
+
+# f15 | Der dumme General | eg | if=dummergeneral d=6
+Der General, den wir in Kairo an die Macht brachten, hat das Militärbudget für einen Palast ausgegeben. Seine Soldaten sind seit drei Monaten ohne Sold. Er liebt uns noch immer und möchte einen Kredit.
+! Die Soldaten holen sich den Sold selbst. | eg-16
+> Den Kredit geben | c40
+~ Der Palast bekommt einen zweiten Flügel. Die Soldaten bekommen Sold. | eg+8
+> Ihm einen klugen Berater schicken | rL
+~ 60 Das Land wird jetzt von einem Mann regiert, der bei der Parade hinten steht. | eg+11 S+2
+~ 40 Er macht den Berater zum Koch. | eg-5
+> Den klugen General anrufen | rM
+~ 50 Er hat auf den Anruf gewartet. Er hasst uns weniger als den Palast. | eg+5 M+2 g-3
+~ 50 Er nimmt den Anruf auf und spielt ihn den Soldaten vor. | eg-18 g-4
+
+# f16 | Der Schlüssel zum Damm | et | if=damm d=5 u
+Niemand weiß, dass wir Äthiopiens Staudamm von hier aus steuern können. Heute Nacht steigt das Wasser nach einem Unwetter so schnell, dass die Ingenieure vor Ort nicht mehr nachkommen. Wir könnten es. Dann wüssten sie es.
+! Die Ingenieure schaffen es beinahe. | et-9 mood-3
+> Die Schleusen öffnen
+~ Das Tal bleibt trocken. Addis Abeba fragt, wer das war. | et+4 g-9 S-3 mood+2
+> Die Schleusen öffnen und einen Ingenieur zum Helden machen | rS
+~ 65 Er versteht es selbst nicht, aber er nimmt den Orden. | et+6 S+3 g-1
+~ 35 Er sagt die Wahrheit: Ich war es nicht. | et-6 g-9
+> Nichts tun
+~ Elf Dörfer. Unser Geheimnis ist sicher. | et-10 S-8 M-3
+
+# f17 | Der Streifen Land | pa | if=streifen p=sandoval d=6
+Auf unserem Streifen am Kanal steht noch immer ein chinesischer Hafen. Peking zahlt jetzt Miete, pünktlich und höflich. Der Hafen wächst. Pym sagt, unter dem neuen Kai sei etwas gebaut worden, das tiefer ist als ein Kai.
+! Es wird fertig. | pa-5 cn+4 M-4
+> Den Vertrag kündigen | rL
+~ Peking zieht ab und vergisst nicht. | cn-6 pa+2 s-5 M+3
+> Taucher schicken | rM
+~ 60 Es ist ein Liegeplatz für U-Boote. Man sprengt ihn als Gasleck. | M+6 cn-5 pa-2
+~ 40 Die Taucher werden erwartet. | M-6 cn-3 g-5
+> Die Miete verdoppeln
+~ Sie zahlen. Das beantwortet die Frage, wie wichtig es ist. | s+25 know.liang
+
+# f18 | Die Präsidentin von Manila | ph | if=phpraes d=6
+Die Frau, der wir zur Präsidentschaft verhalfen, regiert gut. So gut, dass sie uns nicht mehr braucht. Sie möchte über die Stützpunkte neu verhandeln und lächelt dabei.
+! Sie verhandelt mit Peking, zum Vergleich. | ph-6
+> Fair verhandeln | rL c25
+~ Es wird teurer und hält länger. | ph+10 M+2
+> Sie an ihren Mann erinnern
+~ 45 Sie schweigt und unterschreibt. Es ist das Ende einer Freundschaft. | ph+3 g-2
+~ 55 Sie erzählt es ihrem Volk, unter Tränen. Es sind echte. | ph-14 g-5
+> Die Opposition entdecken | rS
+~ 50 Man findet dort jemanden, der billiger ist. | ph+4 g-3
+~ 50 Man findet dort nur ihren Cousin. | ph-5
+
+# f19 | Der reformierte König | ma | if=prinz d=6
+Marokkos neuer Prinz hat die Verfassung wirklich geändert. Die Presse ist frei, die Gerichte auch. Als Erstes untersuchen sie ein Gefängnis in der Wüste. Es war unseres.
+! Sie finden die Listen. | g-9 ma-3
+> Die Listen selbst übergeben | rL
+~ Es ist bitter und richtig. Der Prinz nennt uns Freunde. | g-5 ma+8 M-3
+> Den Prinzen bitten, zu bremsen
+~ 45 Er bremst. Er sieht dabei aus wie sein Onkel. | ma+3 g+2
+~ 55 Er fragt, wofür wir ihm eigentlich geholfen haben. | ma-8 g-5
+> Das Gefängnis räumen | rM
+~ Die Richter finden Sand. | g-1 M+1 ma-3
+
+# f20 | Neunzig Männer | cd | if=bergleute p=mbuyi d=6
+Die neunzig geretteten Bergleute haben Mbuyi gebeten, sie kämpfen zu lassen, für uns. Er hat sie ausgebildet. Es ist die treueste Truppe Afrikas, und sie wartet auf einen Befehl von jemandem, den sie nie gesehen hat.
+! Mbuyi gibt ihnen selbst einen. | cd-4
+> Sie die Minen schützen lassen | rM
+~ Kein Kind arbeitet dort mehr. Kein Söldner traut sich hin. | cd+10 M+4 loy.mbuyi+10
+> Sie über die Grenze schicken | rM a
+~ 55 Ein Rebellenlager weniger, einundachtzig Männer zurück. | cd+6 M+5 e+3
+~ 45 Es waren keine Rebellen. | cd-8 g-7 M-4
+> Sie nach Hause schicken, mit Geld | c12
+~ Einer eröffnet eine Schule. Er nennt sie nach einem Pionier aus Ohio. | cd+7 loy.mbuyi+5 mood+1
+
+# f21 | Der Nachbar in Arizona | us | if=arizona d=6
+Die Witwe des Mannes, den Barragán verschwinden ließ, hat herausgefunden, wo er jetzt wohnt. Sie hat ein Haus in derselben Straße gemietet. Sie backt ihm Kuchen. Er weiß nicht, wer sie ist.
+! Eines Morgens holt niemand mehr seine Zeitung. | g-5 S-2 mx-2
+> Mit ihr sprechen
+~ 60 Sie zieht aus. Den Kuchen hat sie immer weggeworfen, sagt sie, sie habe nur sein Gesicht sehen wollen. | S+4
+~ 40 Sie fragt, warum ausgerechnet wir ihn beschützen. Es gibt keine gute Antwort. | S-4 g-3
+> Ihn verlegen | c8
+~ Er beschwert sich, weil ihm die Nachbarn gefielen. | mx+2 S-2
+> Nichts tun
+~ Man spricht im Haus nicht darüber, worauf man wartet. | S+3 mx-3 g-4 M+2
+
+# f22 | Die Elfhundert | us | if=dolm d=6
+Unter den elfhundert ausgeflogenen Dolmetschern ist einer, der für Teheran arbeitete. Er hat es selbst gestanden, unter Tränen, weil hier jemand freundlich zu seinen Kindern war. Hutchens weiß es seit einer Stunde.
+! Hutchens verlangt, alle elfhundert zurückzuschicken. | mood-4 iq-5 S-5
+> Ihn behalten und zur Gegenspionage machen | rS
+~ 70 Teheran hört weiter von ihm, was wir möchten. | ir+4 S+5 know.kavehpour
+~ 30 Teheran hört es am Tonfall. | ir-2 g-4
+> Ihn anklagen | rL
+~ Die anderen tausendneunundneunzig dürfen bleiben. | L+4 S-2 iq+2
+> Hutchens zum Schweigen bringen | need.hutchens
+~ Er schweigt. Der Mann lernt Englisch. | g+2 loy.hutchens-15 S+2
+
+# f23 | Strugan im Kreml | ru | if=strugankreml p=strugan d=6
+Strugan ist nach jener Nacht der zweite Mann im Staat. Er ruft wieder an. Er sagt, er habe dein Glückwünschen nicht vergessen, und bietet etwas an, das es nie gab: eine ehrliche Woche. Jede Seite stellt sieben Fragen.
+! Er stellt sie jemand anderem. | ru-3
+> Annehmen
+~ 60 Vierzehn Antworten. Danach ist die Welt übersichtlicher. | ru+9 know.strugan know.strugan e+6 S-2
+~ 40 Er hat gelogen, bei der siebten. | ru+3 S-5 g-5
+> Annehmen und lügen | rS
+~ 50 Er merkt es nicht. | e+6 know.strugan
+~ 50 Er merkt es und ist ehrlich gekränkt. | ru-9 loy.strugan-25
+> Ablehnen | rM
+~ Im Generalstab schläft man ruhiger. | M+4 ru-3
+
+# f24 | Hinter vier Türen | us | if=maryland d=4 u
+In dem Labor in Maryland, in dem die Proben aus der Steppe liegen, ist ein Mitarbeiter krank geworden. Wahrscheinlich Grippe. Er hat gestern ein Baseballspiel besucht.
+! Es war Grippe. Aber niemand wusste es, und alle haben es gespürt. | mood-4 g-5
+> Das Stadion nachträglich abriegeln | rM
+~ Vierzigtausend Menschen in Quarantäne. Es war Grippe. | mood-8 g-9 M-4
+> Den Mann isolieren und schweigen | rS
+~ 85 Es war Grippe. Niemand erfährt, wie drei Tage lang niemand atmete. | g+1 S+2
+~ 15 Es war nicht Grippe. Es wurde rechtzeitig bemerkt, knapp, und nicht von uns. | g-16 mood-9 L-8
+> Alles vernichten, jetzt | c15
+~ Vier Türen weniger. Es war Grippe. | g+4 M-4 mood+1
+
+# f25 | Fünfzig Jahre Glasfaser | id | if=kabelwerk d=6
+Über unser Kabel hören wir, dass der indonesische Präsident Geld aus Peking nimmt, dass sein Gegner Geld von uns nimmt und dass beide davon wissen. Sie lachen darüber, jeden Freitag, beim Golf.
+! Sie lachen weiter. | id-2
+> Beide öffentlich machen | rS
+~ Das Land erfährt zwei Wahrheiten. Wir verlieren das Kabel. | id+6 S-5 cn-4 g-3
+> Keinen mehr bezahlen | 
+~ 60 Beide werden plötzlich unsicher und freundlich. | id+5 b+15
+~ 40 Peking bezahlt jetzt beide. | id-6 cn+2
+> Mitspielen
+~ Man sollte wissen, wann man das Opfer des Witzes ist, und trotzdem golfen. | id+3 loy.liang+3 e+2
+
+# f26 | Der Physiker wählt | ir | if=zettel d=5 u
+Eine Nummer, die seit Zürich niemand gewählt hat, klingelt. Es ist der Schachspieler. Er flüstert, sie seien jetzt weit. Er habe einen Generalschlüssel, eine Stunde und keine Frau mehr, um die er Angst haben müsse.
+! Die Stunde vergeht. | ir-5 M-4
+> Ihn bitten, es zu zerstören
+~ 60 Man misst ein kleines Beben in Zentraliran. Es war sehr gezielt. | ir+3 e+8 M+5 oil+4
+~ 40 Man misst nichts. | ir-4 S-5
+> Ihn herausholen | rM a
+~ 50 Er lebt. Er hat alles im Kopf, wie eine lange Partie. | e+6 S+5 ir-4
+~ 50 Er wollte nie heraus. Er wartete am falschen Ort, um unsere Leute zu schonen. | S-6 ir-3
+> Ihn bitten zu bleiben | rS
+~ Er sagt: Matt in neun Zügen. Wir wissen nicht, wer. | S+6 know.kavehpour
+
+# f27 | Wodka, eine Kiste | ru | if=uboot p=strugan d=6
+Von den zweiundzwanzig Männern, die wir aus dem U-Boot holten, hat einer geschrieben. Er ist inzwischen Kommandant. Er teilt mit, wo sein neues Boot im März liegen wird. Er schreibt, er schulde uns ein Leben, nicht zwei.
+! Im März liegt es dort. Wir sind nicht da. | ru+1
+> Nicht hinfahren und danken
+~ Er versteht. Irgendwo im Meer gibt es jetzt einen Feind, der zögern würde. | ru+5 M+3 e+3
+> Hinfahren und horchen | rM
+~ 70 Wir kennen nun das Geräusch ihres besten Bootes. | M+8 e+3
+~ 30 Er hat uns gehört und kehrt heim, um sich zu stellen. | ru-6 M-2
+> Ihn anwerben | rS
+~ 40 Er sagt, das sei ein anderes Wort für dasselbe Leben, und sagt ja. | spy+ S+5
+~ 60 Er schreibt nie wieder. | ru-2 S-2
+
+# f28 | Leere Regale | tr | if=lirafall p=yurdag d=6
+Seit dem Freitag, an dem wir wegsahen, hungert Ankara höflich. Yurdag hat herausgefunden, dass jemand in Washington vorher davon wusste. Er hat noch nicht herausgefunden, wer. Er fragt dich, ob du ihm hilfst zu suchen.
+! Er sucht allein. | tr-8 loy.yurdag-15
+> Ihm Tarrant geben
+~ Sie wird in Istanbul verhaftet, beim Umsteigen. Sie schweigt über uns, vorerst. | tr+9 loy.yurdag+15 arr.tarrant gb-3
+> Ihm helfen zu suchen, in der falschen Richtung | rS
+~ 65 Er findet Moskau. | tr+5 ru-4
+~ 35 Er findet dich. | tr-14 loy.yurdag-35 g-4
+> Es wiedergutmachen, wortlos | c35
+~ Weizen, Medikamente, kein Absender. | tr+7
+
+# f29 | Das Ende des Öls | de | if=batterie d=6
+Die Batterie aus Rottmars Werk funktioniert. In fünf Jahren braucht niemand mehr so viel Öl. Vier Regierungen, die von uns gestützt werden, leben ausschließlich davon.
+! Sie erfahren es aus der Zeitung. | iq-5 ng-5 kz-5 sa-5
+> Sie vorwarnen
+~ Sie sind dankbar, dann panisch, dann billig. | sa+4 ng+4 iq+4 oil-6
+> Die Nachricht um ein Jahr verzögern | rS c20
+~ 65 Ein Jahr ist viel Zeit, um auszusteigen. | s+40 g-4
+~ 35 Osterkam hat gute Freunde in Laboren. | g-8 de-6
+> Feiern lassen | rL
+~ Die Welt atmet auf. Ellery lässt seinen Schreibtisch räumen. | mood+5 de+6 oil-10 loy.ellery-20 e+3
+
+# f30 | Brot | eg | if=hunger d=5 u
+In Kairo ist ein Bäcker erschossen worden, wegen elf Broten. Sein Bruder hat die Handelswege zurückverfolgt, drei Monate lang, zu Fuß und am Telefon. Er steht bei einer Firma vor der Tür, die uns gehört.
+! Er hat Kameras dabei. | g-13 eg-10
+> Ihn hereinlassen
+~ Der Geschäftsführer erzählt ihm alles. Danach kündigt der Geschäftsführer. | g-6 S-3 eg+2
+> Die Firma ist leer, seit einer Stunde | rM
+~ 60 Er steht in einem Raum mit Teppichabdrücken. | g-2
+~ 40 In einer Schublade blieb ein Brief. | g-11 eg-8
+> Getreide schicken, so viel es geht | c45
+~ Es macht niemanden lebendig. Es verhindert den nächsten. | eg+9 g-3 mood+1
+
+# f31 | Zu schöne Scheine | us | if=falschgeld d=6
+Die Scheine aus Havanna sind so gut, dass unsere eigene Notenbank sie für echt hält. Der Präsident der Notenbank hat einen davon neben einen echten gelegt und den echten beanstandet.
+! Er beanstandet weitere echte. | mood-3 g-4
+> Aufhören
+~ Der alte Mann in Havanna legt die Platten in ein Museum, sagt er. | g+4 s-10
+> Ihm die Wahrheit sagen | rL
+~ 55 Er lacht nicht. Er stellt den alten Mann ein. | L+3 mood+1
+~ 45 Er ruft den Präsidenten an. | L-9 g-5
+> Mehr drucken | rS
+~ 50 Wir bezahlen drei Operationen mit Papier. | s+45 mood-2 g-3
+~ 50 In Macau fällt auf, dass zwei Scheine dieselbe Nummer haben. | g-11 cn+2 s+10
+
+# f32 | Winter in Tiflis | ge | if=kraftwerk d=5 u
+Unser Kraftwerk in Georgien ist das einzige, das noch läuft. Moskau hat alle anderen Leitungen gekappt. Mit unserem Strom kann man entweder die Hauptstadt heizen oder die Armee verteidigungsfähig halten.
+! Es reicht für keins von beiden. | ge-8
+> Die Hauptstadt
+~ 70 Niemand erfriert. Und niemand greift an, diesmal. | ge+10 mood+2
+~ 30 In der dritten Nacht rollen Kolonnen. | ge-9 ru-4
+> Die Armee | rM
+~ Die Grenze hält. In den Krankenhäusern brennen Kerzen. | ge+3 M+5 ru-2
+> Moskau eine Rechnung stellen: Ihr Strom gegen unser Schweigen | need.strugan
+~ 65 Die Leitungen gehen wieder an. | ge+11 loy.strugan-10
+~ 35 Moskau zahlt seine Rechnungen nicht. | ge-5
+
+# f33 | Der Mann mit den Minen | cd | if=soeldner d=6
+Der Söldnerführer hält sich für einen König. Er hat eine Fahne, eine Steuer und seit gestern eine Verfassung. Mbuyi lebt im Busch. Peking hat einen Botschafter geschickt.
+! Peking erkennt ihn an. | cd-9 cn+4
+> Ihn stürzen | rM a
+~ 60 Ein kurzer Krieg gegen einen Mann, den wir ausgebildet haben. | cd+9 M+5 loy.mbuyi+20 g-3
+~ 40 Er kennt alle unsere Verfahren. | cd-8 M-9 g-5
+> Ihn ebenfalls anerkennen
+~ Es ist das ehrlichste, was wir über uns gesagt haben. | cd+4 s+25 g-6 loy.mbuyi-30
+> Seine Männer abwerben | rS c25
+~ 65 An einem Freitag ist er ein König ohne Soldaten. | cd+8 S+4
+~ 35 Sie nehmen das Geld und den Titel. | cd-3
+
+# f34 | Der Kadett fragt nach | us | if=kadett d=6
+Der junge Mann, der den perfekten Überfall erdachte, hat eine zweite Arbeit geschrieben. Darin weist er nach, dass jemand die erste bereits gelesen hat. Jemand im Ausland übt gerade Schritt eins.
+! Man übt Schritt zwei. | M-6 mood-2
+> Ihm glauben | rM c20
+~ 75 Schritt drei findet nicht statt. Niemand wird ihm danken können. | M+8 e+5 mood+1
+~ 25 Es war eine Feuerwehrübung in Murmansk. | M-5 b-5
+> Schritt drei selbst durchführen, an einer falschen Stelle | rS
+~ 55 Der Gegner zeigt sich, weil er glaubt, es habe begonnen. | know.strugan S+5 e+4
+~ 45 Auch unsere Leute glauben es. | M-6 mood-4 g-4
+> Ihn schlafen schicken
+~ Er schläft nicht. | M-3
+
+# f35 | Die Kandidatin Calloway | us | if=callowayja p=calloway d=6
+Senatorin Calloway kandidiert. Sie erinnert dich an ein Frühstück. Sie braucht nichts Großes, sagt sie, nur die Gewissheit, dass ihr Gegner nichts gegen sie in der Hand hat. Ihr Gegner ist der Präsident, dem du dienst.
+! Sie verliert und weiß, warum. | loy.calloway-25 L+2
+> Nachsehen und es ihr sagen | rS
+~ Er hat etwas. Nun weiß sie es auch. | loy.calloway+20 know.calloway g-4 loy.thayer-10
+> Es dem Präsidenten sagen | rL
+~ Er freut sich über deine Treue und verlangt sofort mehr davon. | L+9 loy.calloway-35 loy.thayer+15
+> Beiden nichts sagen
+~ Es ist die einzige Antwort, die in einem Lehrbuch stehen könnte. | g+4 S+3 loy.calloway-12
+
+# f36 | Der Sheriff ist alt | us | if=sheriff p=calloway d=6
+Der Sheriff, der Calloways Sohn zweimal für uns davonkommen ließ, liegt im Sterben. Er hat den Pfarrer, einen Anwalt und eine Kamera ans Bett bestellt.
+! Er macht reinen Tisch. | g-9 loy.calloway-15
+> Hinfahren
+~ 55 Du sitzt bei ihm, bis er einschläft. Die Kamera bleibt aus. | g+3 S+2
+~ 45 Er sieht dich an und schaltet sie ein. | g-11
+> Calloway hinschicken | rL
+~ Sie hält seine Hand. Sie gesteht es danach selbst, der Familie des Kindes. Sie wird weicher, sagt man. | loy.calloway+10 g-2 L-2
+> Die Kamera austauschen | rS
+~ 65 Sie hat nichts aufgenommen. | g+2 S-3
+~ 35 Der Pfarrer schon. | g-10
+
+# f37 | Halbiert | us | if=aussenseiter d=6
+Der Außenseiter hat Wort gehalten. Er bringt ein Gesetz ein, das unseren Dienst halbiert. Es ist gut geschrieben. Viele von euch wären danach arbeitslos und einige erleichtert.
+! Es geht knapp durch. | b-60 L-8
+> Ein Viertel freiwillig abgeben | rL
+~ Das Gesetz wird überflüssig. Wir sind kleiner und etwas beliebter. | b-25 g+8 mood+4 M-3 S-3
+> Einen Feind finden, der uns nötig macht | rS a
+~ 50 In derselben Woche wird ein Anschlag vereitelt. Er war echt genug. | L+9 b+30 g-8
+~ 50 Der Vereitelte war ein Verwirrter, den wir ermutigt haben. Er sagt es vor Gericht. | g-18 L-10
+> Es darauf ankommen lassen
+~ 55 Es fehlen zwei Stimmen. | L+3
+~ 45 Es fehlen keine. | b-60 L-6 g+4
+
+# f38 | Nach dem Sieg | us | if=dollarwon d=7
+Der Dollar hält, und die Ölstaaten sind geblieben. Im Weißen Haus gibt es Champagner. Thayer fragt, wie wir das geschafft haben, für das Protokoll. Auf seinem Block steht noch nichts.
+! Er schreibt auf, was Ellery erzählt. | g-4 loy.ellery+10
+> Eine schöne Geschichte erzählen
+~ Diplomatie, Geduld, Freundschaft. Er schreibt mit. | L+6 loy.thayer+10
+> Die Wahrheit erzählen, ohne Protokoll | rL
+~ Er legt den Stift weg. Nach einer Weile trinkt er dein Glas aus. | L+2 know.thayer loy.thayer+5 g-2
+> Um mehr Geld bitten
+~ 70 An diesem Abend bekommt man alles. | b+60
+~ 30 Er findet den Zeitpunkt geschmacklos. | L-4 b+20
+
+# f39 | Nach der Niederlage | us | if=dollarlost d=7
+Der Dollar hat die Ölstaaten verloren. Das Leben wird teurer, erst langsam. Jemand muss schuld sein. Auf dem Tisch des Präsidenten liegen zwei Entwürfe. In einem steht: höhere Gewalt. Im anderen stehst du.
+! Er unterschreibt den zweiten. | L-12 b-30
+> Einen dritten Entwurf schreiben: Ellery
+~ 60 Meridian hat sich verspekuliert. Es stimmt sogar teilweise. | L+4 loy.ellery-35 mood-1
+~ 40 Ellery schreibt einen vierten. | L-8 loy.ellery-35
+> Die Schuld annehmen | rL
+~ Es ist still im Raum. Man kürzt dir das Geld und glaubt dir ab jetzt. | b-40 g+6 L+6 S+3 M+3
+> Einen Gegenschlag anbieten | rM
+~ 55 Er will Stärke sehen. Er bekommt einen Plan. | L+5 M+5 ir-4 cn-4
+~ 45 Er will Stärke sehen, sofort. | L-3 M-4 mood-4 oil+8
+
+# f40 | Kanzler Hallgart | de | if=gov_H p=hallgart d=7
+Der Heimatblock regiert in Berlin. Hallgart kündigt als Erstes einen Vertrag mit uns, als Zeichen der Souveränität. Danach ruft er an und fragt, ob es ein anderer Vertrag hätte sein sollen.
+! Er kündigt noch einen. | de-8
+> Ihm sagen, welchen er braucht | rL
+~ Er kündigt ihn zurück und nennt es einen Sieg. | de+8 loy.hallgart+10
+> Die französischen und polnischen Freunde beruhigen | c15
+~ Europa hält still, mit angehaltenem Atem. | pl+6 fr+6 de-2
+> Seine Geldgeber erwähnen | need.hallgart
+~ Es war das kürzeste Gespräch seiner Amtszeit. | de+12 loy.hallgart-25 g-2
+
+# f41 | Kanzlerin Vossberg | de | if=gov_B p=vossberg d=7
+Das Bürgerforum regiert. Vossberg rüstet auf, so schnell, dass Warschau und Paris gleichzeitig nervös werden. Sie bestellt bei Ironvale. Sie möchte dafür wissen, was wir in Berlin abhören.
+! Sie lässt selbst suchen. | de-5 g-5
+> Es ihr sagen | rS
+~ Es sind neun Leitungen. Sie zählt mit den Fingern und nickt. | de+9 S-5 loy.vossberg+18
+> Sieben von neun nennen
+~ 60 Sie ist beeindruckt, dass es sieben waren. | de+6 loy.vossberg+8
+~ 40 Siebold hatte ihr neun genannt. | de-9 loy.vossberg-20
+> Das Thema wechseln: Raketen | rM c25
+~ Sie bekommt sie früher. Sie fragt nicht noch einmal. | de+5 M+5 pl+3
+
+# f42 | Kanzler Wendland | de | if=gov_S p=wendland d=7
+Der Soziale Aufbruch regiert, und Wendland will tun, was er versprochen hat: Die Stützpunkte sollen schließen. Er weiß nicht, wer ihm ins Amt half. Es wäre leicht, es ihm zu sagen.
+! Die ersten Tore schließen. | M-10 de-3
+> Es ihm sagen
+~ 50 Er setzt sich. Die Stützpunkte bleiben. Er tritt nach einem Jahr zurück und sagt nicht, warum. | M+5 de+4 loy.wendland-40
+~ 50 Er sagt es dem Land, noch am selben Abend. | g-20 de-18 M-8
+> Über einen langen Abzug verhandeln | rL
+~ Fünfzehn Jahre. Alle können behaupten, gewonnen zu haben. | de+8 M-3 L+3
+> Eine Krise an der Ostgrenze brauchen | rM a
+~ 50 Im Frühjahr bittet er uns zu bleiben. | M+6 de+2 g-5 ru-4
+~ 50 Er fragt, warum die Krise genau jetzt kommt, und Siebold weiß es. | g-11 de-9
+
+# f43 | Kanzlerin Osterkam | de | if=gov_K p=osterkam d=7
+Der Klimabund führt die Regierung. Osterkam beendet jeden Gasvertrag mit Moskau und jeden Ölvertrag mit Meridian, am selben Tag. Es ist konsequent. Beide Seiten rufen dich an.
+! Beide handeln ohne dich. | de-4 ru-2 loy.ellery-10
+> Sie unterstützen | c30
+~ Windräder, Kredite, ein kalter Winter, ein stolzes Land. | de+11 loy.ellery-15 oil-4 ru-3
+> Sie zu einer Ausnahme überreden | rL
+~ 55 Meridian darf noch fünf Jahre. | loy.ellery+18 s+20 de+1
+~ 45 Sie macht das Gespräch öffentlich. | de-6 g-5
+> Die Kohleaktien ihres Mannes ins Spiel bringen | need.osterkam
+~ Sie verkauft sie vor laufender Kamera. Danach haben wir nichts mehr. | de-5 loy.osterkam-25 mood+1
+
+# f44 | Der zweite Dienst | us | if=zweiterdienst d=6
+Der Mann, dessen Konto ihr geleert habt, hat wieder angerufen. Er leitet seit elf Jahren einen Dienst, der so heißt wie unserer, dieselben Stempel benutzt und Dinge tut, die man uns vorwirft. Er schlägt vor zusammenzuarbeiten.
+! Er tut etwas Neues, mit unserem Stempel. | g-9
+> Treffen
+~ 55 Er ist müde und übergibt euch Akten, aus denen hervorgeht, dass ihr vieles nie wart. | g+14 S+4
+~ 45 Er hat das Treffen benutzt, um eure Gesichter zu sehen. | g-7 S-4
+> Ihn jagen | rM
+~ 50 Man findet ein Büro, dreißig Stempel und einen warmen Kaffee. | M+3 g+5
+~ 50 Man findet ein Büro, das genau so aussieht wie deines. | M-3 S-3
+> Alles, was schiefging, ihm zuschreiben | rS
+~ Es ist die eleganteste Lüge, weil sie zur Hälfte stimmt. | g+11 L-3
+
+# f45 | Die zweitausend Stimmen | de | if=wahlfehler d=6
+Die Beamtin aus dem Wahlamt hat gewartet, wie wir sie baten. Jetzt fragt sie, worauf. Sie hat ihr Wissen aufgeschrieben und in einen Umschlag gesteckt. Auf dem Umschlag steht ein Datum: übermorgen.
+! Übermorgen kommt. | g-6 de-5
+> Den Fehler jetzt melden lassen
+~ Das Amt entschuldigt sich. Man lobt ihre Geduld. | de+3 g-1
+> Sie noch einmal bitten | c10
+~ 45 Sie wartet. Sie sieht älter aus. | S+1
+~ 55 Sie öffnet den Umschlag. | g-9 de-7
+> Siebold davon erzählen
+~ Er regelt es auf seine Weise, mit Kaffee und Kuchen und einer Versetzung. | de+4 loy.siebold+8

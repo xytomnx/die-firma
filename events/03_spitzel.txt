@@ -38,7 +38,7 @@ Der perfekte Agent ist nicht zur Arbeit erschienen. Seine Wohnung ist leer, sein
 Deine Agentin in Abuja ist schwanger gewesen und hat es verschwiegen. Das Kind ist vier. Der Vater ist ein Offizier der Gegenseite, und er hat es gerade erfahren.
 ! Sie läuft über, mit Kind. | spy- g-4
 > Sie und das Kind ausfliegen | c14
-~ Sie wird nie wieder für uns arbeiten. Sie schickt jedes Jahr eine Zeichnung. | spy- g+4 S+3
+~ Sie wird nie wieder für uns arbeiten. Sie schickt jedes Jahr eine Zeichnung. | spy- g+4 S+3 +zeichnung
 > Den Offizier anwerben | rS
 ~ 50 Er will sein Kind sehen. Wir bestimmen, wann. | ng+7 S+3 g-2
 ~ 50 Er will sein Kind sehen und bringt Soldaten mit. | spy- ng-6
@@ -119,7 +119,7 @@ Zwei deiner Leute in Paris haben sich verliebt und wissen nicht, dass beide für
 Ein Siebzehnjähriger in Beirut hat unsere Verschlüsselung gebrochen, aus Langeweile. Er hat es niemandem erzählt, außer seinem Lehrer. Der Lehrer hat es uns erzählt.
 ! Er erzählt es noch jemandem. | g-6
 > Ihm ein Studium bezahlen | c10
-~ Er fliegt in die USA. In vier Jahren wird er hier arbeiten. | g+2 lb+2 S+3
+~ Er fliegt in die USA. In vier Jahren wird er hier arbeiten. | g+2 lb+2 S+3 +funkjunge
 > Die Verschlüsselung wechseln | c25
 ~ Teuer und richtig. | g+5
 > Den Lehrer bitten, ihn zu erschrecken
@@ -151,7 +151,7 @@ Deine Spitzel haben gemerkt, dass sie verschieden bezahlt werden. Jemand hat es 
 Bei geheimen Gesprächen in Genf übersetzt eine Frau, die seit Jahren für uns arbeitet. Heute könnte sie einen Satz falsch übersetzen. Nur einen. Es würde zwei Staaten für lange Zeit trennen.
 ! Sie übersetzt richtig. Die Gespräche gelingen. | cn+2 ru+2
 > Einen Satz ändern | rS
-~ 60 Zwei Delegationen verlassen den Saal durch verschiedene Türen. | ru-3 cn-3 e+5
+~ 60 Zwei Delegationen verlassen den Saal durch verschiedene Türen. | ru-3 cn-3 e+5 +satz
 ~ 40 Einer der Minister spricht die Sprache besser, als er zugab. | spy- g-6 ch-5
 > Nur zuhören
 ~ Wir kennen ihre roten Linien. | know.liang know.strugan
@@ -209,7 +209,7 @@ Alistair Penhall ruft betrunken an. Er sagt, London habe ein Band, auf dem dein 
 > Ihn bitten, es zu verlieren
 ~ Er verliert es. Und er verliert es nie zu erwähnen. | loy.penhall+5 gb+1
 > Es anhören
-~ Dein Vorgänger nennt dich entbehrlich. Dann nennt er ein Konto. | s+20 S+2
+~ Dein Vorgänger nennt dich entbehrlich. Dann nennt er ein Konto. | s+20 S+2 +vorkonto
 > Penhall in eine Klinik bringen | c5
 ~ Nach drei Monaten ruft er nüchtern an. Er weint wieder, aber anders. | loy.penhall+30 gb+5
 
@@ -280,7 +280,7 @@ Dein Vorgänger ist wieder da. Er sitzt in einem Diner in Virginia und bestellt 
 > Ihm nichts erzählen
 ~ Er lächelt zum ersten Mal. So hätte er es auch gemacht. | S+3 e+2
 > Ihn festnehmen lassen | rM
-~ Ohne Anklage, vorerst. Viele im Haus verstehen es nicht. | S-6 M+3 g+4
+~ Ohne Anklage, vorerst. Viele im Haus verstehen es nicht. | S-6 M+3 g+4 +vorhaft
 
 # s25 | Alle Lichter aus | ir | rk=3 d=5 u
 In einer Nacht verlieren wir jeden Kontakt im Iran. Sieben Funkgeräte, sieben Mal Stille. Brigadegeneral Kavehpour tritt am Morgen vor die Presse, ausgeruht.

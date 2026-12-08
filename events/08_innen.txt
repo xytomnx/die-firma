@@ -1,0 +1,230 @@
+# i01 | Frühstück mit Calloway | us | p=calloway d=6
+Senatorin Calloway lädt dich zum Frühstück ein. Sie wird nächstes Jahr kandidieren. Sie fragt, ob sie auf deinen Dienst zählen könne. Sie fragt nicht, wofür.
+! Sie frühstückt mit jemand anderem. | L-4 loy.calloway-8
+> Ja
+~ Wer ihr heute hilft, dem hilft sie morgen, oder sie vergisst es. | loy.calloway+20 loy.thayer-15 L+3 g-2 +callowayja
+> Nein
+~ Sie bezahlt ihr Frühstück selbst und deines auch. | loy.calloway-15 loy.thayer+10
+> Fragen, wofür
+~ 55 Sie lächelt zum ersten Mal. Sie hatte gehofft, dass du fragst. | loy.calloway+12 know.calloway
+~ 45 Sie hält es für eine Aufnahme. | loy.calloway-12
+
+# i02 | Haushaltswoche | us | d=6 w=2
+Der Kongress stimmt über dein Budget ab. Es fehlen vier Stimmen. Vier Abgeordnete haben vier Wünsche: eine Brücke, einen Richter, eine Rede und das Ende einer Ermittlung.
+! Es fehlen vier Stimmen. | b-35 L-3
+> Brücke und Rede | c12
+~ Zwei Stimmen gewonnen, zwei verloren. Es wird knapp und reicht. | b+30 L+2
+> Alle vier
+~ 65 Das Budget steht. Ein Mann, der hinter Gitter gehörte, auch. | b+65 g-5 L+3
+~ 35 Eine Staatsanwältin fragt, wer ihre Akte geschlossen hat. | b+65 g-11
+> Keinen
+~ 45 Überraschend viele stimmen aus Überzeugung zu. | b+25 g+4 L+5
+~ 55 Niemand stimmt aus Überzeugung zu. | b-40 g+2
+
+# i03 | Der Sohn der Senatorin | us | p=calloway d=6
+Calloways Sohn hat wieder einen Unfall verursacht. Diesmal liegt ein Kind im Koma. Der Sheriff ruft nicht die Senatorin an, sondern uns, wie beim letzten Mal.
+! Er ruft die Zeitung an. | loy.calloway-10 L-3
+> Es regeln
+~ 65 Der Wagen wurde gestohlen, sagt das Protokoll. | loy.calloway+20 know.calloway g-5 S-3 +sheriff
+~ 35 Die Eltern des Kindes haben ein besseres Gedächtnis als der Sheriff. | g-12 loy.calloway-10
+> Nichts tun
+~ Der Sohn wird verurteilt. Calloway weiß, dass du es hättest verhindern können. | loy.calloway-30 g+2
+> Die besten Ärzte schicken | c8
+~ 60 Das Kind wacht auf. Der Sohn gesteht, von sich aus. | loy.calloway+15 g+3 mood+1
+~ 40 Das Kind wacht nicht auf. | loy.calloway+5
+
+# i04 | Ein Stuhl zu wenig | us | p=thayer d=5
+Stabschef Thayer hat dich von der Morgenlage ausgeladen, ein Versehen. Auf deinem Stuhl saß Ellery.
+! Ellery sitzt jetzt jeden Morgen dort. | L-7 loy.ellery+5
+> Unangekündigt erscheinen | rL
+~ 60 Der Präsident freut sich, dich zu sehen. Thayer nicht. | L+6 loy.thayer-8
+~ 40 Der Präsident fragt, wer dich eingeladen hat. | L-6
+> Thayer an seine Akte erinnern | need.thayer
+~ Morgen gibt es wieder einen Stuhl. | L+5 loy.thayer-25 g-2
+> Den Stuhl abhören | rS
+~ 70 Man lernt mehr, wenn man nicht im Raum ist. | know.ellery know.thayer S+3
+~ 30 Der Geheimschutz findet das Gerät beim Staubsaugen. | g-8 L-10
+
+# i05 | Der Nachfolger | us | p=thayer after=70 d=6
+Thayer sucht einen Nachfolger für dich. Er hat drei Kandidaten. Einer davon ist dein Stellvertreter, der es dir gerade selbst gesagt hat.
+! Er hat bald nur noch einen. | L-6
+> Dem Stellvertreter vertrauen
+~ 60 Er sagt ab und erzählt dir, was man ihm geboten hat. | S+4 L+2
+~ 40 Er sagt zu. Er wollte nur, dass du ihn für ehrlich hältst. | L-9 S-3
+> Alle drei kompromittieren | rS
+~ 65 Drei gute Laufbahnen enden in einer Woche. | g-4 L+4 S-3
+~ 35 Einer wehrt sich, vor Gericht. | g-10 L-5
+> Unentbehrlich werden
+~ Du arbeitest einen Monat lang jede Nacht. | e+6 L+5 M-2 S-2
+
+# i06 | Demonstration | us | glow=50 d=6
+Vor unserem Hauptquartier stehen zwanzigtausend Menschen. Sie halten Bilder hoch. Manche der Menschen auf den Bildern kennt ihr.
+! Sie kommen wieder. Es werden mehr. | mood-4 g-3
+> Hinausgehen
+~ 55 Sie schreien eine Stunde. Danach reden sie. | mood+5 g+2 L+2
+~ 45 Jemand wirft einen Stein. | mood-3 M-2
+> Absperren | rM
+~ Niemand wird verletzt. Niemand geht. | mood-4 g-1
+> Leute in die Menge schicken | rS
+~ 50 Wir kennen jetzt alle, die sprechen können. | S+3 mood-2 g-2
+~ 50 Einer wird erkannt. Er hatte das Bild seines eigenen Opfers in der Hand. | g-10 mood-6
+
+# i07 | Das Testament | us | d=6
+Ein alter Agent ist gestorben und hat sein Haus der Öffentlichkeit vermacht, mit Inhalt. Der Inhalt sind vierzig Jahre Tagebuch. Der Notar öffnet es am Montag.
+! Der Montag kommt. | g-9 S-3
+> Das Haus am Sonntag abbrennen | rM
+~ 70 Ein Kabelbrand, sagt die Feuerwehr. | g+2 S-3
+~ 30 Der Notar hatte die Tagebücher längst im Büro. | g-13
+> Die Tagebücher lesen und zurücklegen | rS
+~ Es steht wenig Geheimes darin. Er schrieb vor allem über einsame Hotels. | S+4 g-2
+> Die Witwe bitten
+~ 55 Sie verbrennt sie selbst, im Garten. | g+3 S+2
+~ 45 Sie möchte, dass es alle lesen. | g-8
+
+# i08 | Der ehrliche Kandidat | us | after=150 d=6
+Ein Außenseiter könnte Präsident werden. Er will unseren Dienst auflösen. Er meint es nicht böse. Er hat nur alles gelesen, was öffentlich ist, und nachgerechnet.
+! Er legt zu. | L-6 mood+1
+> Ihn zu einer Lagebesprechung einladen
+~ 60 Er kommt blass heraus. Er will uns jetzt nur noch halbieren. | L+4 g-2 +aussenseiter
+~ 40 Er kommt entschlossener heraus. | L-7
+> Etwas über ihn finden | rS
+~ 45 Man findet immer etwas. | L+5 g-5 mood-3
+~ 55 Man findet nichts. Dass wir gesucht haben, findet er. | L-10 g-9
+> Nichts tun. Das entscheiden die Wähler.
+~ Er verliert, knapp. Es war nicht unser Verdienst. | g+5 S+2 L+1
+
+# i09 | Geburtstag | us | d=6
+Es ist der siebzigste Geburtstag des Dienstes. Der Präsident will eine Feier, mit Orden. Auf der Liste stehen nur Männer, deren Taten man vorlesen darf. Sie ist kurz.
+! Die Feier ist peinlich. | M-2 S-2
+> Auch die anderen ehren, ohne Grund zu nennen
+~ Elf Namen, kein Text. Im Saal weinen einige. | S+6 M+6 g-2
+> Die Feier absagen
+~ Es spart Geld. | b+8 L-4
+> Hutchens den Orden überreichen lassen
+~ Er ist gerührt. Ein halbes Jahr lang greift er uns nicht an. | g+5 loy.hutchens+15 S-3
+
+# i10 | Die Prüferin | us | slow=40 d=6
+Eine Rechnungsprüferin, neu, jung, gründlich, hat bemerkt, dass wir mehr ausgeben, als wir einnehmen. Sie hält es für einen Fehler zu unseren Gunsten.
+! Sie findet den Fehler. | g-10 s-20
+> Ihr eine Erklärung geben
+~ 60 Altlasten, Wechselkurse, Dienstgeheimnis. Sie unterschreibt. | g+1
+~ 40 Sie rechnet die Wechselkurse nach. | g-9
+> Das Schwarzgeld offiziell spenden
+~ Die Bücher stimmen. Das Geld ist fort. Ein Waisenhaus hat jetzt ein Schwimmbad. | s-35 g+8 mood+1
+> Sie anwerben | rS
+~ 50 Sie überlegt eine Nacht. Danach stimmen die Bücher besser als je zuvor. | s+15 S+3 g+2
+~ 50 Sie überlegt eine Nacht und geht zu Calloway. | g-13 loy.calloway-15
+
+# i11 | Zwei Wahrheiten | us | mp d=5
+Militär und Spionage liefern für morgen zwei Lageberichte. Im einen steht, Moskau greife an. Im anderen, Moskau habe Angst. Der Präsident liest nur einen.
+! Er liest keinen und entscheidet aus dem Bauch. | L-5 ru-3
+> Den Bericht des Militärs | rM
+~ 50 Er handelt, hart. Moskau weicht zurück. | M+7 S-6 ru-4 e+4
+~ 50 Er handelt, hart. Moskau hatte Angst, und jetzt hat es Grund. | M+3 S-8 ru-9 mood-3 oil+5
+> Den Bericht der Spionage | rS
+~ 60 Er ruft an. Das Gespräch dauert zwei Stunden. | S+7 M-6 ru+6
+~ 40 Während er telefoniert, rücken sie vor. | S-6 M-8 ru-2 ge-6
+> Beide zusammenfassen | rL
+~ Er versteht danach gar nichts mehr, aber er ist vorsichtig. | L+3 M-3 S-3
+
+# i12 | Wer führt die Operation | co | mp d=6
+In Kolumbien läuft eine Rettung. Zwei Geiseln, ein Haus, ein Informant darin. Das Militär will stürmen. Die Spionage will warten, weil der Informant sonst stirbt. Heute Nacht ist beides noch möglich.
+! Die Nacht vergeht. Am Morgen ist das Haus leer. | co-4 M-3 S-3
+> Stürmen | rM
+~ 65 Beide Geiseln leben. Der Informant nicht. | M+7 S-9 co+4 spy-
+~ 35 Eine Geisel lebt. | M-4 S-9 co-2 spy-
+> Warten | rS
+~ 55 Der Informant öffnet um fünf Uhr eine Tür. | S+9 M-2 co+5
+~ 45 Um fünf Uhr öffnet niemand. | S-5 M-6 co-4 mood-2
+> Verhandeln | rL c25
+~ Geld gegen Menschen. Beide Abteilungen verachten dich dafür. | L+3 M-4 S-4 co+3
+
+# i13 | Die geteilte Beute | ch | mp d=6
+Eine Operation hat neunzig Millionen eingebracht, die niemand vermisst. Das Militär braucht Hubschrauber, die Spionage braucht Quellen, und die Leitung müsste es eigentlich abgeben.
+! Beim Streiten verschwindet ein Drittel. | s+30 M-4 S-4 L-4
+> Für Hubschrauber | rM
+~ Sie sind leise und sehr teuer. | M+10 S-5
+> Für Quellen | rS
+~ In vier Hauptstädten wird jetzt mehr geredet. | S+8 M-5 spy+
+> Abgeben | rL
+~ Der Kongress ist sprachlos. Es dauert einen Tag. | L+10 b+35 M-4 S-4 g+4
+> In die schwarze Kasse
+~ Alle sind ein wenig zufrieden und niemand ganz. | s+60 g-4
+
+# i14 | Der falsche Verdacht | us | mp d=6
+Jemand hat geplaudert. Alle Spuren führen in eine eurer drei Abteilungen. Wer zuerst einen Schuldigen präsentiert, ist entlastet. Der Schuldige muss nicht der Richtige sein.
+! Calloway sucht sich selbst einen aus. | L-5 M-4 S-4
+> Einen Offizier beschuldigen | rL
+~ Das Militär schließt die Reihen. | M-10 L+5 S+2
+> Einen Analysten beschuldigen | rM
+~ Praeger wird befragt, vierzehn Stunden lang. | S-9 M+5 loy.praeger-25 L+1
+> Einen Referenten der Leitung beschuldigen | rS
+~ Er räumt seinen Tisch. Er war es sogar. | L-8 S+5 g+4
+> Niemanden beschuldigen
+~ Ihr steht zu dritt vor dem Ausschuss. So etwas hat er noch nie gesehen. | L+3 M+4 S+4 g-4
+
+# i15 | Das Versprechen | us | mp d=6
+Ein sterbender Veteran bittet den Dienst um etwas: sein Enkel soll nie angeworben werden. Das Militär hat den Enkel gerade eingestellt. Er ist der Beste seines Jahrgangs.
+! Der Veteran stirbt, ohne Antwort. | M-2 S-3
+> Ihn entlassen | rM
+~ Der Enkel versteht es nicht. Vielleicht später. | M-5 S+4 L+2
+> Ihn behalten und lügen
+~ 60 Der alte Mann stirbt beruhigt. | M+5
+~ 40 Der Enkel sitzt am Bett und hört es. | M-6 S-3
+> Den Enkel entscheiden lassen
+~ 50 Er bleibt. Der alte Mann sieht zum Fenster. | M+5 S+2
+~ 50 Er geht. Er wird Lehrer. | M-3 S+5
+
+# i16 | Stille Teilhaber | us | mp after=60 p=crewe d=6
+Nathan Crewe hat jeden von euch einzeln angesprochen, mit demselben Angebot: ein Anteil an Helix für ein offenes Ohr. Er sagt, die anderen hätten schon zugesagt.
+! Er behauptet es weiter. | g-3 S-2
+> Es den anderen zeigen
+~ Es war gelogen. Ihr lacht nicht. | know.crewe loy.crewe-20 L+2 M+2 S+2
+> Annehmen, für die Kasse
+~ Der Anteil ist wertvoll, und er gehört euch allen. Das ist das Problem. | s+40 g-6 loy.crewe+15
+> Ihn aufzeichnen | rS
+~ 70 Man sollte Männer wie ihn immer auf Band haben. | know.crewe know.crewe S+4
+~ 30 Er besitzt die Firma, die das Aufnahmegerät baut. | g-7 loy.crewe-15
+
+# i17 | Wer ruft die Familie an | us | mp d=5
+Ein Agent ist tot. Die Operation war vom Militär geplant, von der Spionage geführt und von der Leitung genehmigt. Jemand muss die Frau anrufen. Sie wird fragen, wer schuld war.
+! Niemand ruft an. Sie erfährt es aus dem Radio. | M-5 S-7 L-4
+> Das Militär ruft an | rM
+~ Sie hört zu und legt auf. Im Haus sagt man, das sei anständig gewesen. | M+5 S+1
+> Die Spionage ruft an | rS
+~ Sie fragt nach dem echten Namen. Ihr Mann hatte ihn ihr nie gesagt. | S+6 g-1
+> Die Leitung fährt hin | rL
+~ Du bleibst zum Abendessen. Es gibt kein Protokoll davon. | L+2 S+4 M+4
+
+# i18 | Die Liste | us | glow=45 d=5 u
+Thayer verlangt eine Liste aller Operationen, die den Präsidenten in Schwierigkeiten bringen könnten. Er sagt, er brauche sie, um ihn zu schützen. Es wäre die einzige vollständige Liste, die es gibt.
+! Er lässt sie von jemandem zusammenstellen, der uns hasst. | L-8 g-4
+> Eine ehrliche Liste geben | rL
+~ 50 Er liest sie, verbrennt sie und schläft schlecht. | L+9 loy.thayer+10
+~ 50 Er kopiert sie. | L+3 g-8 loy.thayer+5
+> Eine gekürzte Liste geben
+~ 65 Sie ist lang genug. | L+4
+~ 35 Er weiß von einer Operation, die fehlt. | L-9 loy.thayer-15
+> Ablehnen
+~ Es ist das erste Mal, dass ihm jemand etwas abschlägt. | L-6 g+4 S+5 M+2
+
+# i19 | Der Mann, der alles glaubt | us | p=hutchens d=6
+Der Abgeordnete Hutchens ist zusammengebrochen. Er hat drei Nächte lang Akten gelesen, die man ihm anonym geschickt hat. Er weint und sagt, er wolle jetzt wissen, was wahr sei. Er vertraut nur noch dir. Niemand weiß, warum.
+! Er liest weiter. | loy.hutchens-5 mood-2
+> Ihm helfen | rL
+~ Er bekommt Ruhe, einen Arzt und einen Freund. Er wird ein brauchbarer Abgeordneter. | loy.hutchens+35 g+5 L+3
+> Ihm eine Wahrheit geben, die uns nützt | rS
+~ 65 Er glaubt sie. Er glaubt ja alles. | g+6 loy.hutchens+15 mood-2
+~ 35 Er prüft sie, zum ersten Mal in seinem Leben. | g-8 loy.hutchens-30
+> Herausfinden, wer die Akten schickt | c8
+~ Es ist Strugans Mann. Er sitzt zwei Büros weiter. | know.strugan know.hutchens e+3 +maulwurf
+
+# i20 | Winterball | at | mp after=100 d=6
+Auf dem Wiener Opernball tanzen Strugan, Shen und Penhall im selben Saal. Einer von euch darf hin, als Kulturattaché. Jeder hätte andere Gründe und einen anderen Tanz.
+! Niemand von uns ist da. Man bemerkt es. | e-3
+> Die Leitung geht | rL
+~ Beim Walzer vereinbart man mehr als in einem Jahr Diplomatie. | ru+4 gb+4 cn+3 L+3
+> Das Militär geht | rM
+~ Strugan und unser Mann reden bis vier Uhr über alte Kriege. | ru+6 know.strugan M+4 loy.strugan+10
+> Die Spionage geht | rS
+~ Shen lässt ihren Handschuh liegen. Darin steckt ein Zettel: Passt auf Wien auf. | know.shen S+5 cn+1 at+3

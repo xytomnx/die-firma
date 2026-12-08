@@ -1,0 +1,261 @@
+# k01 | Der Pilot im Baum | ir | d=4 u
+Ein Aufklärer ist über dem Iran abgestürzt. Der Pilot hängt verletzt in einem Baum und funkt leise. Kavehpours Leute sind vierzig Minuten entfernt, unsere fünfzig.
+! Kavehpours Leute finden ihn. | ir-5 M-8 mood-3 +geiselpilot
+> Trotzdem losfliegen | rM
+~ 50 Fünfzig wurden zu achtunddreißig. Er lebt. | M+9 ir-4 mood+3
+~ 50 Zwei Hubschrauber, ein Baum, kein Funk mehr. | M-9 ir-5 mood-4 +geiselpilot
+> Den Baum aus der Luft schützen, mit Feuer | rM a
+~ 60 Ein Ring aus Einschlägen, sechs Stunden lang. Dann ist er da heraus. | M+6 ir-9 oil+5 g-3
+~ 40 Einer der Einschläge lag zu nah. | M-10 ir-6 g-4
+> Teheran anrufen | rL
+~ 45 Sohrabians Leute finden ihn zuerst. Er wird verarztet und übergeben. | ir+8 L+5 M-3
+~ 55 Teheran nimmt den Anruf auf und sendet ihn. | ir-3 L-6 mood-3 +geiselpilot
+
+# k02 | Der Preis eines Piloten | ir | if=geiselpilot d=8
+Der gefangene Pilot wird im Fernsehen gezeigt. Er liest einen Text vor und blinzelt. Unsere Leute haben das Blinzeln entziffert. Er bittet darum, nicht ausgetauscht zu werden.
+! Man vergisst ihn nicht. Aber man holt ihn auch nicht. | M-8 mood-4 -geiselpilot
+> Ihn trotzdem austauschen | rL
+~ Drei Männer gegen einen. Er spricht nie wieder über den Baum. | M+3 ir+6 L-4 mood+2 -geiselpilot
+> Ihn holen | rM a
+~ 40 Neun Minuten in einem Gefängnis in Teheran. Man wird Filme darüber drehen. | M+14 mood+6 ir-8 e+5 -geiselpilot
+~ 60 Das Gefängnis war leer. Auf dem Boden lag ein Zettel mit deinem Namen. | M-12 g-6 ir-6 -geiselpilot
+> Seinen Wunsch achten
+~ Im Haus spricht man leise darüber. | M-4 S+3 -geiselpilot
+
+# k03 | Söldner | cd | p=mbuyi d=6
+Eine private Armee bietet an, Mbuyis Minen zu bewachen. Geführt wird sie von einem Mann, den wir unehrenhaft entlassen haben. Er kennt unsere Verfahren und hält sich an keines.
+! Moskau bezahlt ihn. | cd-6 ru+2
+> Ihn bezahlen | c25 bl
+~ 60 Die Minen sind sicher. In den Dörfern ist es still. | cd+6 s+10 g-5
+~ 40 Er findet, ihm gehörten die Minen jetzt. | cd-6 g-6 loy.mbuyi-25 +soeldner
+> Ihn aufhalten | rM
+~ 65 Ein Flugplatz, zwei Maschinen, keine Landeerlaubnis. | cd+4 M+4 loy.mbuyi+10
+~ 35 Er landet woanders. | cd-4 M-3
+> Mbuyi selbst ausbilden | rM c20
+~ Es dauert, aber es sind seine Leute. | cd+7 loy.mbuyi+12
+
+# k04 | Das Manöver | pl | d=6
+Das größte Manöver seit dreißig Jahren beginnt in Polen. Ein General schlägt vor, es an einem Punkt zwei Kilometer über die Grenze laufen zu lassen. Aus Versehen. Um zu sehen, was geschieht.
+! Es bleibt beim Manöver. | pl+2
+> Zustimmen | rM a
+~ 50 Nichts geschieht. Das ist die wichtigste Information des Jahres. | ru-4 M+8 e+5
+~ 50 Es geschieht etwas. Elf Tote, zwei Versionen, ein sehr langer Tag. | ru-9 M-8 pl-5 mood-5 oil+8
+> Ablehnen
+~ Der General salutiert und merkt es sich. | M-4 L+3
+> So tun, als planten wir es | rS
+~ 70 Moskau verlegt zwei Divisionen, die jetzt woanders fehlen. | ru-2 kz+5 ge+4 S+3
+~ 30 Moskau verlegt sie nicht. | S-2
+
+# k05 | Nachtwache | us | d=4 u
+Ein Radar meldet dreißig Raketen im Anflug. Der Offizier der Nachtschicht hält es für einen Fehler. Er hat noch sechs Minuten, um sich sicher zu sein. Er ruft dich an, weil niemand sonst abhebt.
+! Er entscheidet allein. Es war ein Fehler. Er kündigt am Morgen. | M-5
+> Er soll warten
+~ 85 In der siebten Minute ist der Himmel leer. | M+4 e+2
+~ 15 Es waren Vögel, ein Satellit und Glück. Der Präsident will wissen, warum ihn niemand weckte. | L-10 M+2
+> Den Präsidenten wecken | rL
+~ 75 Er schwitzt, wartet und wird es dir nie vergessen. | L+6 mood-1
+~ 25 Er wollte zurückschlagen. Vier Männer mussten ihn überzeugen. | L-5 M-3 g-4
+> Moskau anrufen
+~ 70 Strugan sagt: Wir auch nicht. Ihr lacht beide, kurz. | ru+5 loy.strugan+10
+~ 30 Moskau weiß jetzt, dass unser Radar lügt. | ru-2 M-5 g-3
+
+# k06 | Die Insel der Vögel | ph | d=6
+Auf einem Felsen mit Vögeln hat Peking eine Fahne aufgestellt. Manila bittet uns, sie zu entfernen. Der Felsen ist bei Flut elf Meter breit.
+! Bei Ebbe steht dort ein Haus. | ph-7 cn+3
+> Die Fahne entfernen | rM
+~ 60 Ein Taucher, ein Messer, ein Foto. | ph+10 cn-5 M+4
+~ 40 Unter der Fahne war eine Kamera und daneben ein Schiff. | ph+4 cn-9 M-3 oil+3
+> Eine philippinische danebenstellen
+~ Jetzt streiten zwei Fahnen. Die Vögel ziehen fort. | ph+6 cn-2
+> Den Felsen sprengen | rM a
+~ 65 Es gibt nichts mehr, worüber man streiten könnte. | ph-2 cn-4 M+5 g-4
+~ 35 Es gab dort eine Vogelart, die es nirgends sonst gab. Die Welt ist wütender als über manchen Krieg. | ph-6 mood-4 g-6
+
+# k07 | Der Deserteur | pk | d=6
+Ein pakistanischer Offizier sagt, er könne uns zeigen, wo eine Atomwaffe verschwunden ist. Er will dafür nichts. Das macht unseren Leuten Angst.
+! Er geht zu jemand anderem. | pk-4 mood-3
+> Ihm folgen | rM
+~ 50 In einem Brunnen liegt, was dort nicht liegen darf. Islamabad wusste es nicht. | pk+9 e+8 M+5
+~ 50 In dem Brunnen liegt nichts. Auf dem Rückweg ist die Straße gesperrt. | M-7 pk-5
+> Islamabad fragen | rL
+~ Islamabad zählt nach, schweigt und hängt den Offizier. | pk+3 mood-1
+> Neu-Delhi informieren
+~ 50 Neu-Delhi zählt auch. Wochenlang schläft dort niemand. | in+6 pk-10 oil+5
+~ 50 Neu-Delhi zieht Truppen zusammen. | in+3 pk-12 oil+9 mood-3
+
+# k08 | Was der Hauptmann gesehen hat | lb | d=6
+Ein junger Hauptmann verweigert im Libanon einen Befehl. Er sollte ein Haus räumen lassen, in dem nach unserer Auskunft Waffen lagen. Er sah Schulhefte. Beides stimmt.
+! Er wird verurteilt. Die Hefte sind Beweisstück 4. | M-4 lb-3 mood-2
+> Ihm recht geben | rM
+~ Das Haus steht noch. Die Waffen auch. | M-3 lb+6 g+2
+> Ihn versetzen, still
+~ Es gibt kein Verfahren und keine Antwort. | M+1 g+1
+> Die Auskunft prüfen | rS
+~ 60 Unsere Quelle wohnte früher in dem Haus und wollte es zurück. | S+3 lb+4 M+2
+~ 40 Während wir prüfen, werden die Waffen benutzt. | lb-5 M-5 S-4
+
+# k09 | Ein Zug nach Osten | de | d=5 u
+Durch Deutschland rollt ein Zug mit Panzerteilen. Sie sollen über drei Länder nach Russland. Rottmars Stempel sind darauf. Er überquert in fünf Stunden die Grenze.
+! Er überquert sie. | ru+4 de-2 pl-5
+> Den Zug entgleisen lassen | rM
+~ 60 Ein Feld, viel Stahl, kein Mensch verletzt. | ru-4 pl+5 g-3 loy.rottmar-5
+~ 40 Dahinter kam ein Nachtzug. | de-12 g-12 mood-4
+> Berlin informieren | rL
+~ 65 Siebold hält ihn an, mit viel Presse. | de+5 loy.siebold+12 loy.rottmar-20 ru-3
+~ 35 In Berlin ist Sonntag. | ru+3 pl-4
+> Sender einbauen | rS
+~ Wir wissen nun, wo jeder Panzer steht, den sie damit bauen. | S+5 ru-2 know.rottmar
+
+# k10 | Der Kadett | us | d=6
+Ein Kadett der Akademie hat in einer Seminararbeit den perfekten Überfall auf die USA beschrieben. Note: ungenügend, wegen mangelnder Realitätsnähe. Drei unserer Experten haben danach nicht geschlafen.
+! Die Arbeit liegt in der Bibliothek. Sie wird ausgeliehen. | g-5 M-3
+> Ihn einstellen
+~ Er ist einundzwanzig und stellt unangenehme Fragen. | M+7 S+2 L-1 +kadett
+> Die Lücken schließen | c40 rM
+~ Es kostet ein Vermögen, und niemand wird je wissen, ob es nötig war. | M+9 mood+1
+> Die Arbeit verschwinden lassen
+~ Die Lücken bleiben, aber ungenannt. | g+3
+
+# k11 | Gefangene Nummer 8 | ma | d=6
+In einem geheimen Gefängnis in Marokko sitzt seit sechs Jahren eine Frau unter unserem Schlüssel. Der neue Kommandant hat ihre Akte gelesen. Es war eine Namensverwechslung.
+! Er schreibt einen Brief nach Genf. | g-11 ma-4 M-3
+> Sie freilassen und entschädigen | c15
+~ Sie nimmt das Geld nicht. Sie fragt nur, wie der andere Name lautete. | g-3 S-2 M-2
+> Sie freilassen, ohne ein Wort
+~ 55 Sie steht auf einer Straße in der Sonne und weiß nicht, welches Jahr es ist. | g-2
+~ 45 Sie hat sich jeden Namen gemerkt, sechs Jahre lang. | g-12 ma-5
+> Den Kommandanten versetzen
+~ Sie bleibt. Die Akte wird dicker. | M-3 g+2 S-5 >k11b:70
+
+# k11b | Nummer 8 spricht | fr | chain d=5 u p=vauquel
+Die Frau aus Marokko ist entkommen. Sie sitzt in einer Küche in Paris, Claire Vauquel gegenüber, und spricht seit neun Stunden.
+! Es wird ein Buch. Jede Schule wird es lesen. | g-18 mood-6 fr-8 ma-6
+> Sich stellen | rL
+~ Du nennst ihren richtigen Namen, vor Kameras. Mehr kann man nicht tun. | g-8 L-8 mood+2 fr+3
+> Ihre Geschichte anzweifeln | rS
+~ 35 Es gibt keine Papiere. Dafür haben wir gesorgt. | g-6 S-5
+~ 65 Der Kommandant hat Papiere. | g-20 fr-10 S-5
+> Das Gefängnis schließen, ehe jemand hinsieht | rM c15
+~ Als die Kameras kommen, finden sie einen Schafstall. | g-7 ma+2 M-2
+
+# k12 | Das Geschenk der Generäle | tr | d=6
+Drei türkische Generäle laden unseren Militärattaché zum Essen ein. Beim Nachtisch fragen sie, ob wir eine Regierung anerkennen würden, die es noch nicht gibt.
+! Sie deuten das Schweigen als Ja. | tr-5 +tuerkputsch
+> Nein sagen und Yurdag anrufen | rL
+~ Drei Generäle verschwinden zwischen Suppe und Kaffee. | tr+13 loy.yurdag+25 M-5
+> Ja sagen | rM a
+~ 40 Sie regieren seit dem Morgengrauen und sind uns sehr ergeben. | tr+25 g-8 e+4
+~ 60 Das Volk legt sich vor die Panzer. | tr-25 g-12 e-5
+> Nachfragen und mitschreiben | rS
+~ Wir haben Namen, Daten und kein Versprechen gegeben. | tr+1 S+4 know.yurdag
+
+# k13 | Der Putsch, den wir nicht wollten | tr | if=tuerkputsch d=4 u
+In Ankara fahren Panzer. Die Generäle erklären im Radio, Washington stehe hinter ihnen. Es stimmt nicht. Yurdag ruft an, im Hintergrund wird geschossen.
+! Yurdag überlebt und glaubt, wir hätten geschwiegen. | tr-16 -tuerkputsch
+> Sich auf Yurdags Seite stellen | rL
+~ 75 Ein Satz im Fernsehen, und zwei Brigaden kehren um. | tr+15 loy.yurdag+30 -tuerkputsch
+~ 25 Zu spät. Die Generäle haben den Satz gehört. | tr-10 -tuerkputsch
+> Den Generälen helfen, jetzt, wo sie schon fahren | rM
+~ 45 Aus der Lüge wird Wahrheit. | tr+18 g-9 arr.yurdag -tuerkputsch
+~ 55 Sie verlieren, mit uns. | tr-22 g-12 -tuerkputsch
+> Nichts sagen, bis einer gewinnt
+~ Beide merken es sich. | tr-9 -tuerkputsch
+
+# k14 | Minen | et | p=tessema d=6
+Selam Tessema hat einen Waffenstillstand vermittelt. Er hält, bis jemand auf eine Mine tritt. Es liegen vierzigtausend davon dort. Auf den meisten steht unser Jahrgang.
+! Jemand tritt auf eine Mine. | et-6 mood-1
+> Räumen | c30 rM
+~ Es wird Jahre dauern. Man kann schon an der Straße entlanggehen. | et+11 loy.tessema+18 M+3 mood+1
+> Die Karten herausgeben
+~ 70 Auf den Karten steht auch, wann wir sie gelegt haben. Wir sagten immer, nie. | et+6 g-5 loy.tessema+10
+~ 30 Die Karten waren falsch. | et-5 g-5
+> Schweigen und Prothesen schicken | c6
+~ Es ist etwas. | et+1 g-1
+
+# k15 | Das Haus gegenüber | ru | d=6
+Unsere Botschaft in Moskau wird mit einem Strahl beschossen, der Kopfschmerzen macht. Das Gerät steht im Haus gegenüber. In dem Haus wohnen außerdem sechzig Familien.
+! Drei Diplomaten werden dienstunfähig. | S-4 ru-2 mood-1
+> Die Botschaft räumen
+~ Moskau hat gewonnen, ohne etwas zugeben zu müssen. | e-4 S-2 g+2
+> Das Gerät zerstören | rM
+~ 60 Ein Kurzschluss im dritten Stock. | ru-3 M+4 S+2
+~ 40 Ein Brand im dritten Stock. Im vierten schliefen Kinder. | ru-9 g-8 M-4
+> Die Familien darüber informieren | rS
+~ Sechzig Familien haben jetzt auch Kopfschmerzen. Moskau bekommt Post. | ru-2 S+3 e+3
+
+# k16 | Ein Krieg nach Maß | ge | p=ellery rk=3 d=6
+Ellery und Lockhart haben zusammen einen Vorschlag: ein Krieg an der georgischen Grenze, drei Wochen, begrenzt, mit einem guten Ende. Sie haben eine Präsentation dabei. Auf Folie neun stehen die Verluste.
+! Sie zeigen sie dem Stabschef. | L-3 +kriegnachmass
+> Ablehnen
+~ Lockhart fragt, ob du die Folie mit den Gewinnen gesehen hast. | loy.ellery-12 loy.lockhart-12 M-2 g+3
+> Zustimmen | rM a
+~ 35 Drei Wochen. Begrenzt. Das Ende ist nicht gut, aber teuer. | s+70 ge-8 ru-8 mood-6 M+5 g-9
+~ 65 Es ist die siebte Woche. | s+40 ge-20 ru-14 mood-10 M-8 g-10 oil+12
+> Die Präsentation behalten | rS
+~ Man sollte immer wissen, wer Folie neun erstellt hat. | know.ellery know.lockhart S+3
+
+# k17 | Folie neun | us | if=kriegnachmass p=thayer d=5 u
+Stabschef Thayer hat die Präsentation gesehen und findet sie überzeugend. Er braucht nur noch deine Unterschrift unter einer Lageeinschätzung, die den Krieg nötig macht. Sie ist schon geschrieben.
+! Er findet jemand anderen, der unterschreibt. | ge-12 ru-8 mood-6 L-5 -kriegnachmass
+> Unterschreiben
+~ Es stand alles schon da. Nur dein Name fehlte. | ge-14 ru-10 mood-7 L+8 s+30 g-8 oil+8 -kriegnachmass
+> Eine wahre Einschätzung abgeben | rL
+~ 60 Der Präsident liest sie und legt die andere weg. Thayer legt dich weg. | ge+6 loy.thayer-30 M-3 e+3 -kriegnachmass
+~ 40 Thayer lässt sie unterwegs verschwinden. | L-8 ge-10 mood-5 -kriegnachmass
+> Beide Einschätzungen Whitlock geben | rS
+~ Der Krieg fällt aus. Man sucht, wer geredet hat, und findet dich beinahe. | ge+4 g-9 loy.thayer-20 loy.whitlock+20 arr.ellery -kriegnachmass
+
+# k18 | Schnee auf dem Flugfeld | kz | d=6
+Wir dürften eine Basis in Kasachstan benutzen, ein Jahr, ohne Papiere. Moskau würde es merken, Peking auch. Der Militärflügel des Hauses will es seit zwanzig Jahren.
+! Das Angebot verfällt. | M-4 kz-2
+> Annehmen | rM c30
+~ 60 Wir sehen jetzt in zwei Länder hinein, die es hassen. | M+9 ru-6 cn-6 kz+5 e+4
+~ 40 Im dritten Monat steht auf der anderen Seite des Feldes eine russische. | M+3 kz-5 ru-3
+> Ablehnen, aber Geld anbieten | c20
+~ Astana nimmt das Geld und bietet Moskau die Basis an. Moskau lehnt ab. | kz+6 M-3
+> Öffentlich ablehnen | rL
+~ Moskau und Peking sind erleichtert, und Astana ist gekränkt. | ru+4 cn+4 kz-5
+
+# k19 | Drei Särge | us | d=6
+Drei unserer Leute kommen in Särgen zurück, aus einem Land, in dem wir nicht waren. Ihre Familien stehen am Rollfeld. Man hat ihnen drei verschiedene Geschichten erzählt, und jetzt stehen sie nebeneinander.
+! Sie vergleichen. | g-7 M-5 mood-3
+> Selbst hinfahren
+~ Du sagst ihnen nichts und gibst jedem die Hand. Eine Mutter hält sie fest. | M+6 S+3 g-1
+> Eine vierte Geschichte für alle
+~ 60 Sie ist gut genug. | g+2
+~ 40 Eine Tochter arbeitet bei einer Zeitung. | g-8 M-4
+> Die Wahrheit sagen | rM
+~ Sie ist kürzer, als sie dachten. Alle drei schweigen bis heute. | M+8 g-2
+
+# k20 | Der Funkspruch | cu | after=110 d=4 u
+Ein kubanisches Patrouillenboot hat ein Flüchtlingsboot im Schlepp. Darauf sind neunzig Menschen und, ohne es zu wissen, einer unserer wichtigsten Agenten. Unser Kreuzer könnte sich dazwischenschieben.
+! Das Boot kehrt nach Havanna zurück. | spy- cu-3 mood-2
+> Dazwischenschieben | rM
+~ 60 Zehn Minuten starren sich zwei Kapitäne an. Dann kappt Havanna das Seil. | M+5 cu-5 mood+3 S+3
+~ 40 Das Seil reißt anders als erwartet. Einunddreißig ertrinken. | M-6 cu-8 mood-5 g-4
+> Nur den Agenten verlangen | rS
+~ Sie geben ihn heraus. Neunundachtzig sehen zu, wie ein Mann geholt wird. | S+4 g-6 mood-4
+> Alle freikaufen | c20 rL
+~ Man kann Menschen kaufen. Man redet nur nicht darüber. | cu+4 mood+2 L-2
+
+# k21 | Der zweite Schlüssel | gb | p=penhall d=6
+Auf einem britischen U-Boot gibt es zwei Schlüssel für die Raketen. Ein Offizier hat dem Schiffsarzt erzählt, er werde seinen nie drehen. Der Arzt hat es Penhall erzählt. Penhall erzählt es nur dir.
+! Penhall bereut es. | gb-2 loy.penhall-5
+> Nichts tun
+~ Vielleicht ist es gut, dass es diesen Mann gibt. | M-2 S+2 loy.penhall+10
+> London informieren | rM
+~ Der Offizier wird Lehrer. Ein anderer bekommt den Schlüssel. | gb+5 M+4 loy.penhall-15
+> Den Offizier kennenlernen | rS
+~ Er ist ruhig, belesen und nicht käuflich. Man schläft danach anders. | S+3 gb+1
+
+# k22 | Die Stunde der Wölfe | rs | rk=3 d=5 u
+In Belgrad bereiten Offiziere einen Überfall auf das Nachbarland vor. Sie warten auf ein Zeichen aus Moskau. Das Zeichen läuft über eine Leitung, die wir besitzen.
+! Das Zeichen kommt. | rs-5 mood-3 de-3 oil+4
+> Das Zeichen abfangen | rS
+~ 70 Sie warten bis heute. | rs+3 ru-2 S+6 e+3
+~ 30 Moskau schickt einen Boten. | rs-4 mood-2
+> Das Zeichen fälschen, einen Tag zu früh | rM a
+~ 50 Sie greifen an, ehe sie bereit sind, und verlieren an einem Nachmittag. | rs-10 ru-5 M+6 e+5 g-4
+~ 50 Auch andere waren nicht bereit. Es gibt sechshundert Tote. | rs-12 g-9 mood-5
+> Belgrad wissen lassen, dass wir die Leitung haben | rL
+~ Die Offiziere werden befördert, weit weg. Die Leitung ist tot. | rs+6 S-5 L+3
