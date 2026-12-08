@@ -58,7 +58,7 @@ sandoval:['Ricardo Pym','Kanaldirektor','pa',55,5,'m',['*Er hat Schiffe ungeprü
 mbuyi:['Joseph Mbuyi','Rebellenkommandeur','cd',30,6,'m',['*Seine Minen beliefern Helix.','Er nimmt Waffen von jedem.','Er war früher Lehrer.']],
 tessema:['Selam Tessema','Vermittlerin','et',50,5,'f',['*Sie hat ein Abkommen im Namen Toter unterschrieben.','Sie kennt jeden Rebellenchef beim Vornamen.','Sie hat sich uns nie ganz angeboten.']],
 minakawa:['Haruto Minakawa','Reeder','jp',50,4,'m',['*Seine Schiffe schalten vor Iran den Sender ab.','Er verliert jeden Monat Millionen.','Er sucht einen Staat, der ihn rettet.']]};
-export const SPIES0=[['Viper','iq',75],['Libelle','ng',70],['Kranich','kz',55]];
+export const SPIES0=[['Viper','iq',75],['Libelle','ng',70],['Kranich','kz',60],['Rabe','co',70]];
 export const SPYNAMES=['Falter','Marder','Otter','Habicht','Sperling','Natter','Luchs','Reiher','Dachs','Iltis','Schwalbe','Hecht'];
 export const ROLES={L:'Leitung',M:'Militär',S:'Spionage und Medien'};
 export const RANKS=['Anwärter','Offizier','Abteilungsleiter','Direktor','Schattendirektor'];

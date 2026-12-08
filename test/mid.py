@@ -9,7 +9,7 @@ with P() as p:
         def sh():
             global i
             g.wait_for_timeout(350);g.screenshot(path=f'test-out/{k}{sh.i}.png');sh.i+=1
-        sh.i=0;sh()
+        sh.i=0;sh();g.click('#chap');sh();g.click('.sh .it >> nth=2');sh();g.click('#pop .x')
         g.evaluate("document.querySelector('.mk.ev').click()");sh();g.click('#pop .x')
         g.click('#plus');sh();g.click('[data-a="pick:elect"]');sh();g.click('.sh .x')
         g.click('[data-a="sheet:spitzel"]');sh();g.click('.sh .x');g.click('[data-a="sheet:medien"]');sh();g.click('.sh .x');g.click('[data-a="sheet:geld"]');sh();g.click('.sh .x');g.click('#chap');sh();g.click('.sh .x');g.click('[data-a="sheet:akten"]');g.click('[data-a="af:bekannt"]');g.click('.sh .it >> nth=0');g.wait_for_timeout(500);sh();g.click('.sh .x');g.click('#tel');g.click('[data-a="app:sec"]');sh()

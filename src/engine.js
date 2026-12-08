@@ -85,10 +85,10 @@ function endChapter(S){const c=S.ch;let win=false,tx='';
  log(S,tx,'K');
  if(win){S.b+=120;S.e=cl(S.e+8);led(S,'Sondermittel',120,'b');for(const p of S.players)xp(S,p.id,40)}else{S.e=cl(S.e-8);S.L=cl(S.L-8)}
  (S.hist||=[]).push({n:c.n,win,t:S.t});startChapter(S)}
-export function chapterProg(S){const c=S.ch;if(c.id==='oil')return OIL.map(l=>[LANDS[l][0],attWord(S.at[l]),S.at[l]>=55]);
- if(c.id==='de')return Object.entries(c.pt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[PARTIES[k][0],Math.round(v*100/Object.values(c.pt).reduce((a,b)=>a+b))+' %',k===c.back]);
- if(c.g==='att')return[[LANDS[c.land][0],attWord(S.at[c.land])+', nötig: '+attWord(c.min),S.at[c.land]>=c.min]];
- if(c.g==='prog')return[['Fortschritt',`${c.prog} von ${c.need}`,c.prog>=c.need]];return[['Geheimhaltung',`${Math.round(S.g)} %, nötig: ${c.min} %`,S.g>=c.min]]}
+export function chapterProg(S){const c=S.ch;if(c.id==='oil')return OIL.map(l=>[LANDS[l][0],attWord(S.at[l]),S.at[l]>=55,l]);
+ if(c.id==='de')return Object.entries(c.pt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[PARTIES[k][0],Math.round(v*100/Object.values(c.pt).reduce((a,b)=>a+b))+' %',k===c.back,'de']);
+ if(c.g==='att')return[[LANDS[c.land][0],attWord(S.at[c.land])+', nötig: '+attWord(c.min),S.at[c.land]>=c.min,c.land]];
+ if(c.g==='prog')return[['Fortschritt',`${c.prog} von ${c.need}`,c.prog>=c.need,c.land]];return[['Geheimhaltung',`${Math.round(S.g)} %, nötig: ${c.min} %`,S.g>=c.min]]}
 
 // ---------- Aktionen ----------
 export const slots=S=>3+S.up.slots;
