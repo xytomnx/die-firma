@@ -1,0 +1,30 @@
+{
+  "name": "die-firma",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xytomnx/die-firma.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/xytomnx/die-firma/issues"
+  },
+  "homepage": "https://github.com/xytomnx/die-firma#readme",
+  "type": "module",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "d3-geo": "^3.1.2",
+    "esbuild": "^0.28.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}

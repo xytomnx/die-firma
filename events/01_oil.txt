@@ -1,0 +1,408 @@
+# o01 | Der Entwurf | at | ch=oil p=kralik d=5 u w=4
+In einem Wiener Hotel liegt der Vertragsentwurf der fünf Ölstaaten. Theodor Kralik hat ihn gesehen und bietet eine Kopie an. Er nennt keinen Preis, nur eine Uhrzeit.
+! Kralik verkauft die Kopie an jemand anderen. Wir erfahren nicht, an wen. | e-2 loy.kralik-10
+> Kralik bezahlen | c20
+~ 70 Der Entwurf ist echt. Auf Seite vier steht, wer schwankt: Nigeria und der Irak. | +entwurf e+2 ng+3 iq+3
+~ 30 Der Entwurf ist echt, aber drei Wochen alt. | +entwurf loy.kralik+5
+> Das Zimmer durchsuchen | rS
+~ 55 Vier Minuten, ein Foto, kein Wort. | +entwurf S+3
+~ 45 Das Zimmermädchen kam zu früh. Wien stellt Fragen. | g-5 at-6
+> Kralik beim Treffen festhalten | rM
+~ Er redet sofort und vergisst es nie. | +entwurf loy.kralik-35 g-3 at-5
+
+# o02 | Larrazos Töchter | ve | ch=oil p=larrazo d=6
+Der Ölminister Venezuelas hat in Madrid zwei Töchter unter falschem Namen. Eine von ihnen hat gestern einen Autounfall verursacht. Ein Mensch ist tot. Die Polizei kennt ihren richtigen Namen noch nicht.
+! Madrid findet den Namen selbst heraus. Larrazo tritt als Opfer einer Kampagne auf. | ve-4
+> Die Akte verschwinden lassen | c25
+~ 75 Larrazo schickt eine Nachricht mit einem einzigen Wort: Verstanden. | ve+8 loy.larrazo+25 g-2
+~ 25 Der Richter in Madrid hat eine Kopie. | g-6 ve+3
+> Larrazo die Fotos zeigen | rS
+~ 60 Er unterschreibt, was wir ihm hinlegen. Seine Hand zittert. | ve+10 loy.larrazo-20 know.larrazo g-3
+~ 40 Er nennt es vor dem Parlament einen Angriff auf seine Familie. | ve-9 e-3
+> Der Polizei den Namen geben
+~ Das Gesetz nimmt seinen Lauf. Larrazo verliert an Macht, und wir bleiben sauber. | ve+3 g+3 loy.larrazo-30
+
+# o03 | Nachtflug nach Peking | cn | ch=oil p=liang d=5
+Drei Delegationen der Ölstaaten fliegen in derselben Nacht nach Peking. Liang Zhiwen empfängt sie persönlich. Auf dem Rollfeld liegt ein roter Teppich für Männer, die offiziell gar nicht da sind.
+! Am Morgen gibt es drei neue Verträge. | iq-4 kz-4 ng-4
+> Die Passagierliste veröffentlichen
+~ 65 Zu Hause müssen sie jetzt erklären, warum sie gelogen haben. | kz+4 ng+4 cn-5
+~ 35 Sie erklären es gut. Es klingt nach Unabhängigkeit. | ng-3 kz-3 e-2
+> Den Delegierten Nigerias beim Zwischenstopp abfangen | c15 spy
+~ 60 Zwei Stunden in einer Lounge in Dubai. Er fliegt weiter, aber ohne Vollmacht. | ng+8
+~ 40 Er erzählt es in Peking als Anekdote. | ng-5 g-3
+> Abwarten und zählen
+~ Wir wissen jetzt, wer wirklich gefahren ist. Das ist auch etwas wert. | know.liang know.dzhaksyb iq-2 kz-2 ng-2
+
+# o04 | Die Schwester des Generals | ng | ch=oil p=akintola d=6
+General Akintola hört auf niemanden außer seiner Schwester. Sie leitet eine Klinik in Abuja, die seit Monaten keine Medikamente bekommt. Sie hat unsere Botschaft um Hilfe gebeten, ohne zu wissen, wen sie fragt.
+! Peking liefert zuerst. | ng-5 loy.akintola-8
+> Die Klinik ausstatten | c30
+~ Zwei Flugzeuge, keine Bedingungen. Der General ruft selbst an. | ng+9 loy.akintola+18 L+2
+> Liefern, gegen ein Gespräch mit ihrem Bruder | c18
+~ 60 Sie vermittelt, aber sie weiß jetzt, was wir sind. | ng+7 loy.akintola+6
+~ 40 Sie wirft unseren Mann hinaus. Die Kisten behält sie. | ng-3 loy.akintola-12
+> Den Engpass verlängern, bis sie verzweifelt | rS
+~ 50 Nach zwei Wochen unterschreibt der General. Elf Patienten haben das nicht mehr erlebt. | ng+12 g-5 loy.akintola-10 +klinik
+~ 50 Ein Arzt hat Rechnungen aufgehoben. Sie tragen den Stempel unserer Firma. | ng-10 g-9 +klinik
+
+# o05 | Was in der Klinik geschah | fr | ch=oil if=klinik p=vauquel d=5 u
+Claire Vauquel war in Abuja. Sie hat mit den Angehörigen gesprochen und die Lieferlisten kopiert. Morgen früh geht ihr Text in Druck.
+! Elf Namen stehen auf der Titelseite, darunter das Wort Washington. | g-14 ng-10 -klinik
+> Den Verlag anrufen | c20
+~ 55 Der Text erscheint, ohne die Listen. | g-4 -klinik
+~ 45 Der Text erscheint, mit unserem Anruf als Einstieg. | g-16 -klinik
+> Einen eigenen Händler opfern
+~ Ein Mann in Lagos gesteht etwas, das er nicht allein getan hat. Seine Familie wird versorgt. | g-3 s-10 ng-3 -klinik
+> Die Verantwortung übernehmen | rL
+~ Der Präsident nennt es einen Fehler Einzelner. Du bist die Einzelnen. | g+4 L-14 ng+4 -klinik
+
+# o06 | Pipeline im Sand | iq | ch=oil p=munaf d=5
+Seit Tagen verliert die Leitung nach Süden Druck. Talib Munafs Leute zapfen sie an, und jeder weiß es. Bagdad will die Armee schicken und bittet uns um Luftaufklärung.
+! Die Armee marschiert blind in einen Hinterhalt. Bagdad gibt uns die Schuld. | iq-6
+> Bagdad helfen | rM
+~ 65 Vierzig Männer verhaftet, Munaf nicht darunter. Bagdad ist zufrieden. | iq+7 loy.munaf-25 M+2
+~ 35 Die Bilder zeigten ein Dorf, kein Lager. | iq-4 g-5 M-4
+> Munaf warnen
+~ Er ist fort, als die Armee kommt. Er schuldet uns etwas, und er bezahlt Schulden. | loy.munaf+28 iq-3 +munafschuld
+> Beide zum Reden bringen | c15
+~ 55 Ein Zelt, Tee, sechs Stunden. Das Öl fließt wieder. | iq+6 loy.munaf+8 oil-2
+~ 45 Einer der beiden hat eine Waffe mitgebracht. | iq-5 loy.munaf-10
+
+# o07 | Munaf zahlt zurück | iq | ch=oil if=munafschuld p=munaf d=6
+Munaf lässt ausrichten, dass er eine Schuld begleichen will. Er kann eine Straße sperren, einen Minister erschrecken oder schweigen. Er bittet dich, nur eines davon zu wählen.
+! Munaf betrachtet die Schuld als verfallen. | loy.munaf-10 -munafschuld
+> Die Straße zur Grenze
+~ Drei Tage lang kommt kein Lastwagen aus dem Iran. Bagdad merkt, wen es braucht. | iq+7 ir-4 -munafschuld
+> Den Minister
+~ 70 Der Minister wacht auf und findet eine Patrone auf dem Kissen seiner Frau. Er stimmt künftig richtig. | iq+10 g-3 -munafschuld
+~ 30 Der Minister flieht nach Teheran. | iq-6 ir-2 -munafschuld
+> Das Schweigen
+~ Er nickt. Was er über uns weiß, bleibt in der Wüste. | g+6 loy.munaf+10 -munafschuld
+
+# o08 | Sohrabians Zahlen | ir | ch=oil p=sohrabian d=6
+Leila Sohrabian hat dem iranischen Kabinett gesagt, der Ausstieg aus dem Dollar werde die Währung zerstören. Seitdem wird sie beschattet. Sie hat in Wien eine Telefonnummer gewählt, die zu uns führt, und wieder aufgelegt.
+! Man hört in Teheran nichts mehr von ihr. | ir-4 arr.sohrabian
+> Sie herausholen | c40 rM
+~ 60 Um drei Uhr morgens überquert ein Krankenwagen die Grenze. Sie hat die Zahlen im Kopf. | ir+4 e+4 arr.sohrabian +zahlen
+~ 40 An der Grenze wurde geschossen. Sie war schon tot, als wir sie erreichten. | ir-6 g-5 dead.sohrabian
+> Sie im Amt halten | rS
+~ 65 Ein gefälschter Bericht entlastet sie. Sie bleibt und redet weiter gegen den Ausstieg. | ir+8 loy.sohrabian+15
+~ 35 Der Bericht war zu gut. Man fragt, wer ihn schrieb. | ir-5 loy.sohrabian-20 g-3
+> Ihre Zahlen veröffentlichen
+~ In Teheran stehen Schlangen vor den Banken. Sie wird dafür bezahlen. | ir+10 arr.sohrabian mood-1
+
+# o09 | Das Konto auf Zypern | cy | ch=oil p=dzhaksyb,ioannou d=6
+Despina Ioannou verwaltet das Konto des kasachischen Energieministers. Sie will aussteigen und bietet uns die Unterlagen, wenn wir ihr zu einem neuen Namen verhelfen.
+! Sie verhandelt jetzt mit einer Journalistin. | g-3 loy.ioannou-15 +ioannoupresse
+> Annehmen | c22
+~ Die Unterlagen füllen zwei Koffer. Der Minister steht auf jeder Seite. | know.dzhaksyb know.dzhaksyb loy.ioannou+20 kz+3
+> Die Unterlagen stehlen, ohne zu zahlen | rS
+~ 55 Wir haben alles. Sie hat nichts mehr, womit sie handeln kann. | know.dzhaksyb know.dzhaksyb loy.ioannou-30
+~ 45 Der Safe war leer. Sie hatte damit gerechnet. | g-4 loy.ioannou-30 +ioannoupresse
+> Den Minister warnen
+~ Er ist uns dankbar und sie ist es nicht. | kz+7 loy.dzhaksyb+20 arr.ioannou
+
+# o10 | Der Fahrer | kz | ch=oil p=dzhaksyb d=5
+Der Fahrer des Energieministers hat Spielschulden. Er weiß, wohin sein Chef donnerstags fährt. Er will nicht viel, nur dass jemand nachts nicht mehr klingelt.
+! Moskau zahlt die Schulden. | kz-4
+> Die Schulden bezahlen | c8
+~ 75 Donnerstags fährt der Minister zu einem Russen. Jetzt wissen wir, zu welchem. | know.dzhaksyb kz+3
+~ 25 Der Fahrer spielt weiter. Er verkauft dasselbe Wissen zweimal. | know.dzhaksyb g-3
+> Den Gläubiger besuchen | rM
+~ Nachts klingelt niemand mehr. Der Fahrer hat Angst vor uns und arbeitet trotzdem. | know.dzhaksyb g-2 M+1
+> Einen eigenen Fahrer einschleusen | rS
+~ 50 Seit Montag fährt unser Mann. | kz+5 S+3 know.dzhaksyb
+~ 50 Der Minister steigt nicht zu Fremden ins Auto. | S-2 kz-2
+
+# o11 | Vierzehn Tanker | jp | ch=oil p=minakawa d=6
+Haruto Minakawas Schiffe schalten vor dem Iran den Sender ab und tauchen Tage später voll beladen wieder auf. Er verstößt gegen unsere Sanktionen und verliert trotzdem Geld. Er hat um ein Gespräch gebeten.
+! Peking kauft seine Flotte. | cn+2 ir-5
+> Ihn retten und lenken | c35
+~ Vierzehn Tanker fahren ab jetzt dorthin, wo wir es wollen. | ir+6 jp+4 s+8
+> Ihn anklagen
+~ 60 Die Schiffe liegen an der Kette. Der Ölpreis steigt, Teheran flucht. | ir+4 oil+5 jp-5
+~ 40 Tokio bittet uns diskret, das zu lassen. | jp-9
+> Ihn weiterfahren lassen und mitzeichnen | rS
+~ Jede Fahrt ist eine Liste von Käufern. | know.moazzen know.liang ir-2
+
+# o12 | Der Brief, der nie abgeschickt wird | ir | ch=oil p=moazzen d=6
+Farhad Moazzens Sohn sitzt seit den Protesten im Gefängnis. Der Vizeminister schreibt jede Nacht an uns und verbrennt die Seiten. Unser Spitzel hat eine davon aus dem Ofen geholt.
+! Der Sohn wird verlegt. Der Vater schreibt nicht mehr. | loy.moazzen-10 ir-2
+> Den Sohn freikaufen | c30 bl
+~ 65 Ein Wärter lässt eine Tür offen. Moazzen gehört uns. | loy.moazzen+40 ir+8
+~ 35 Der Wärter nahm das Geld. Die Tür blieb zu. | loy.moazzen-5 g-2
+> Moazzen die verbrannte Seite zeigen
+~ 55 Er begreift, dass es kein Zurück gibt. | loy.moazzen+10 ir+6 know.moazzen g-2
+~ 45 Er begreift, dass es kein Zurück gibt, und springt. | dead.moazzen ir-5 g-4
+> Die Seite wieder in den Ofen legen
+~ Manche Menschen sind mehr wert, wenn sie noch hoffen. | loy.moazzen+12 S+2
+
+# o13 | Ellerys Angebot | us | ch=oil p=ellery d=7
+Graham Ellery von Meridian Oil will der Operation Geld geben. Viel Geld, ohne Quittung. Dafür sollen bei der Abstimmung nur die Länder bleiben, in denen Meridian bohrt.
+! Ellery fragt als Nächstes im Weißen Haus. Dort sagt man nicht Nein. | L-5 loy.ellery-10
+> Annehmen
+~ Sechzig Millionen auf einem Konto, das es nicht gibt. | s+60 g-5 loy.ellery+15 +ellerydeal
+> Ablehnen
+~ Ellery lächelt. Er hat sich das Datum gemerkt. | L+5 loy.ellery-20 g+2
+> Annehmen und das Gespräch aufzeichnen | rS
+~ 70 Das Geld ist da, das Band auch. | s+60 know.ellery g-4 +ellerydeal +ellertape
+~ 30 Ellery hat sein Büro selbst prüfen lassen. | loy.ellery-35 g-5
+
+# o14 | Meridian will Beweise | ve | ch=oil if=ellerydeal p=ellery d=6
+Ellery verlangt eine Gegenleistung für sein Geld. Eine Bohrplattform vor Venezuela gehört der Konkurrenz. Er möchte, dass sie stillsteht, nur für einen Monat.
+! Ellery holt sich sein Geld auf anderem Weg zurück. | s-30 loy.ellery-20 -ellerydeal
+> Die Plattform stilllegen | rM a
+~ 60 Ein Feuer, keine Toten. Meridian kauft die Rechte für ein Drittel. | s+25 oil+4 g-4 -ellerydeal
+~ 40 Ein Feuer, neun Tote. Einer war der Sohn eines Generals. | g-10 ve-8 loy.berrendo-30 -ellerydeal
+> Ihm das Band vorspielen | if=ellertape
+~ Es dauert elf Sekunden, bis er versteht. Danach verlangt er nichts mehr. | loy.ellery-10 s+20 -ellerydeal
+> Nein sagen
+~ Am Freitag erscheint ein Artikel über die Finanzierung deines Dienstes. | g-8 L-4 -ellerydeal
+
+# o15 | Die Frau mit dem Vorwand | ng | ch=oil p=bassey d=6
+Nigerias Finanzministerin will den Dollar behalten, braucht aber einen Grund, den ihr Volk versteht. Sie schlägt vor, dass wir einen Kredit anbieten, den sie erst ablehnt und dann nach großen Verhandlungen annimmt.
+! Sie findet einen anderen Grund, für die andere Seite. | ng-6
+> Das Theater mitspielen | c45
+~ Sie verhandelt drei Nächte vor Kameras. Das Land feiert sie. | ng+12 loy.bassey+20
+> Weniger zahlen und ihr die Akte ihres Mannes zeigen | c15 need.bassey
+~ 70 Sie nimmt die kleinere Summe. Ihr Blick bleibt. | ng+9 loy.bassey-20
+~ 30 Ihr Mann tritt zurück, bevor wir drohen können. | ng-4 loy.bassey-30
+> Den General fragen, ob es auch ohne sie geht | rM
+~ 50 Akintola meint, es gehe ohne sie. Am Monatsende ist sie nicht mehr im Amt. | ng+8 arr.bassey loy.akintola+10 +generalstark
+~ 50 Akintola erzählt ihr davon. | ng-8 loy.bassey-30
+
+# o16 | Der General verlangt mehr | ng | ch=oil if=generalstark p=akintola d=5 u
+Ohne die Finanzministerin regiert Akintola allein, und er weiß, wem er das verdankt. Er möchte Panzer. Er sagt, die Rebellen im Norden seien nahe. Unsere Bilder zeigen keine Rebellen.
+! Er kauft in Moskau. | ng-9 -generalstark
+> Die Panzer liefern | c50
+~ Sie rollen nicht nach Norden. Sie stehen vor dem Parlament. | ng+10 mood-3 M+4 -generalstark
+> Alte Modelle ohne Munition liefern | c20 rM
+~ 60 Er lässt sie bei der Parade fahren. Mehr wollte er nie. | ng+6 -generalstark
+~ 40 Er lässt einen davon öffnen. | ng-7 loy.akintola-20 -generalstark
+> Die Bilder an die Opposition geben
+~ 50 Das Land sieht, dass es keine Rebellen gibt. Der General wird vorsichtiger. | ng+3 g-2 loy.akintola-25 -generalstark
+~ 50 Jetzt gibt es Rebellen. | ng-6 mood-2 +rebels_ng -generalstark
+
+# o17 | Das Buch des Bankiers | iq | ch=oil p=rubaidi d=6
+Samir al-Rubaidi führt seit 2009 Buch über jede Zahlung an jede Partei im Irak. Er ist krank und sucht jemanden, der seine Familie nach Virginia bringt. Das Buch wäre der Preis.
+! Er verbrennt das Buch. Man riecht es bis zur Botschaft. | iq-2 loy.rubaidi-10
+> Familie gegen Buch | c30
+~ Neun Menschen im Flugzeug, ein Buch auf dem Schoß. Halb Bagdad steht darin. | iq+9 +irakbuch know.hakkar know.munaf know.rubaidi
+> Das Buch kopieren und ihn bleiben lassen | rS
+~ 60 Er merkt es nicht. Er wartet weiter auf den Anruf. | +irakbuch iq+5 know.hakkar
+~ 40 Er merkt es. Das Buch liegt jetzt in Teheran. | iq-8 ir+3 g-3
+> Ihm einen Arzt schicken und warten | c10
+~ Der Arzt gibt ihm ein Jahr. Er ist dankbar und schreibt weiter. | loy.rubaidi+22 iq+3
+
+# o18 | Seite 114 | iq | ch=oil if=irakbuch d=6
+Auf Seite 114 des Buches steht ein amerikanischer Name. Ein Berater des Weißen Hauses hat Geld aus Bagdad genommen. Es ist lange her. Er entscheidet heute über unser Budget.
+! Jemand anderes hat dieselbe Seite. Der Berater stürzt, und wir hätten es wissen müssen. | L-8 g-4 -irakbuch
+> Ihm die Seite schenken
+~ Er verbrennt sie in unserem Beisein. Das Budget steigt. | b+45 L+8 -irakbuch
+> Die Seite behalten
+~ Er weiß, dass wir sie haben. Das genügt meistens. | b+25 L+2 loy.thayer-10
+> Die Seite dem Ausschuss geben | rL
+~ Ein Mann verliert alles. Senatorin Calloway dankt uns, zum ersten Mal. | g+8 loy.calloway+20 L-4 -irakbuch
+
+# o19 | Zweitausend Bohrer | kz | ch=oil d=6
+Die Gewerkschaft der Ölarbeiter in Kasachstan will streiken. Sie kämpft für Lohn, nicht für uns. Ein Streik würde den Minister schwächen, aber auch dreitausend Familien hungern lassen.
+! Der Streik wird ohne uns niedergeschlagen. | kz-3
+> Die Streikkasse füllen | c18 bl
+~ 65 Sechs Wochen Stillstand. Der Minister sucht plötzlich Freunde. | kz+9 oil+4
+~ 35 Die Quittung wird gefunden. Aus Streikenden werden Agenten, und so behandelt man sie. | kz-8 g-6
+> Dem Minister Polizeiausrüstung schicken | c12 rM
+~ Der Streik endet in einer Nacht. Der Minister wird nicht vergessen, wer half. Andere auch nicht. | kz+7 loy.dzhaksyb+15 g-3 mood-2
+> Vermitteln lassen | rL
+~ 55 Beide Seiten unterschreiben in unserer Botschaft. | kz+6 L+4
+~ 45 Beide Seiten fühlen sich verraten. | kz-4
+
+# o20 | Die Journalistin will fort | kz | ch=oil p=tulegen d=5
+Aigerim Tulegen weiß, wer den letzten Energieminister vergiftet hat. Sie will das Land verlassen und bietet dafür ihr Archiv. Der Geheimdienst steht schon vor ihrem Haus.
+! Sie wird auf der Straße in ein Auto gezogen. | arr.tulegen kz-2
+> Sie herausbringen | c20 spy
+~ 65 Kranich fährt sie selbst über die Grenze. Das Archiv ist echt. | know.dzhaksyb know.perelyg arr.tulegen kz+4
+~ 35 Sie schafft es. Unser Mann nicht. | know.dzhaksyb arr.tulegen spy-
+> Sie bleiben lassen und veröffentlichen | c6
+~ 50 Der Text geht um die Welt. Solange sie berühmt ist, lebt sie. | kz+6 ru-4 loy.tulegen+10
+~ 50 Der Text geht um die Welt. Sie stürzt aus dem vierten Stock. | kz+3 dead.tulegen g-2
+> Ihr Archiv dem Minister verkaufen
+~ Er zahlt gut und fragt nicht, woher wir es haben. | s+25 kz+6 loy.dzhaksyb+15 arr.tulegen g-2
+
+# o21 | Feuer auf der Insel | ir | ch=oil d=4 u
+Auf der wichtigsten Verladeinsel des Iran brennt ein Tanklager. Wir waren es nicht. Teheran glaubt uns nicht, und der Ölpreis steigt stündlich.
+! Teheran nennt einen Schuldigen: uns. | ir-6 oil+8 iq-3
+> Löschschiffe anbieten | c15
+~ 50 Sie nehmen an. Zum ersten Mal seit Jahren legt ein amerikanisches Schiff dort an. | ir+10 e+4
+~ 50 Sie lassen die Schiffe beschießen, knapp daneben. | ir-3 M-3
+> Andeuten, dass wir es waren | rM
+~ Die anderen vier Staaten rechnen nach, was bei ihnen brennen könnte. | iq+4 ng+4 kz+4 ve+3 ir-10 g-4
+> Den wahren Täter suchen | c12 rS
+~ 60 Ein Reeder, eine Versicherung, eine Lüge. Teheran bedankt sich nicht, handelt aber. | ir+5 know.minakawa oil-3
+~ 40 Die Spur führt zu einem Verbündeten. Wir löschen sie. | g-2 sa+5 oil+3
+
+# o22 | Das zweite Auftragsbuch | ve | ch=oil p=larrazo d=6
+Larrazo verkauft dasselbe Öl zweimal: einmal an uns, einmal an Peking. Einer der beiden Käufer wird leer ausgehen. Er hat noch nicht entschieden, welcher.
+! Er entscheidet sich für Peking. | ve-6 oil+2
+> Mehr bieten | c40
+~ Er nimmt an und hebt den Preis im nächsten Monat wieder. | ve+7 loy.larrazo+8
+> Peking das Auftragsbuch zeigen | need.larrazo
+~ 65 Peking bricht ab. Larrazo hat nur noch uns. | ve+12 cn-3 loy.larrazo-15
+~ 35 Peking wusste es. Peking hat es vorgeschlagen. | ve-6 know.liang
+> General Berrendo informieren | rM
+~ Berrendo lässt den Hafen besetzen, zum Schutz, wie er sagt. | ve+6 loy.berrendo+18 oil+2
+
+# o23 | Zwei Brigaden | ve | ch=oil p=berrendo rk=3 d=7
+General Berrendo fragt, was wir täten, wenn er eines Morgens früher aufstünde als der Präsident. Er braucht kein Geld. Er braucht die Zusage, dass niemand ihn aufhält.
+! Berrendo steht nicht auf. Der Präsident hört davon trotzdem. | ve-5 arr.berrendo
+> Die Zusage geben | rM a
+~ 50 Um sechs Uhr spricht Berrendo im Radio. Er dankt uns, ohne uns zu nennen. | ve+35 g-8 e+5
+~ 50 Die zweite Brigade blieb in der Kaserne. Berrendo stirbt an einer Mauer. | ve-18 g-8 dead.berrendo
+> Ihn hinhalten
+~ Er wartet. Männer wie er warten nicht lange. | ve+3 loy.berrendo-10 >o23b:30
+> Den Präsidenten warnen
+~ Der Präsident lässt Berrendo erschießen und schickt uns Blumen. | ve+14 dead.berrendo L+2
+
+# o23b | Berrendo wartet nicht mehr | ve | chain ch=oil p=berrendo d=4 u
+Der General hat sich entschieden. Heute Nacht, mit oder ohne uns. Er bittet nur noch darum, dass unsere Satelliten nicht hinsehen.
+! Wir haben nicht hingesehen. Es reichte nicht. | ve-8 dead.berrendo
+> Wegsehen
+~ 45 Caracas wacht unter einer anderen Fahne auf. | ve+28 e+3 g-3
+~ 55 Caracas wacht auf, und vor dem Palast liegen Uniformen. | ve-8 dead.berrendo
+> Ihn festsetzen lassen
+~ Ein Anruf, zwei Wagen. Der Präsident weiß jetzt, dass wir alles wissen. | ve+9 arr.berrendo g-2
+
+# o24 | Das Kind eines Feindes | us | ch=oil p=munaf d=6
+Talib Munafs Enkel ist sechs Jahre alt und braucht eine Operation, die es nur in Houston gibt. Munaf hat amerikanische Soldaten getötet. Die Angehörigen leben in derselben Stadt.
+! Das Kind stirbt im Frühjahr. Munaf nennt eine Pipeline nach ihm und sprengt sie. | iq-10 loy.munaf-40
+> Das Kind operieren lassen | c12
+~ 70 Es lebt. Munaf schickt einen Teppich und viertausend Bewaffnete in unsere Richtung. | iq+9 loy.munaf+35 mood-1
+~ 30 Die Presse erfährt, wer der Großvater ist. | iq+7 loy.munaf+30 mood-5 g-4
+> Nur gegen Munafs Waffenruhe | rM
+~ Er unterschreibt. Er hasst uns dafür, dass wir es verlangt haben. | iq+8 loy.munaf-5 M+2
+> Ablehnen
+~ Im Ausschuss nennt man es Haltung. | M+5 L+3 iq-7 loy.munaf-40
+
+# o25 | Hakkars Unterschriften | iq | ch=oil p=hakkar d=6
+Die Abgeordnete Nadia Hakkar sammelt Unterschriften gegen jeden Ölvertrag in fremder Währung. Ironischerweise auch gegen unseren. Sie ist die Einzige im Parlament, die niemand gekauft hat.
+! Sie bringt die Unterschriften zusammen. Der Vertrag fällt. | iq-5
+> Ihre Kampagne heimlich lenken | c12 rS
+~ 60 Sie kämpft jetzt gegen Peking und glaubt, es sei ihre Idee. | iq+9
+~ 40 Sie findet die Spur und stellt sie ins Netz. | iq-8 g-5
+> Offen mit ihr sprechen
+~ 55 Sie hört zu. Niemand hat ihr bisher die Wahrheit gesagt, auch wir nur zur Hälfte. | iq+6 loy.hakkar+20
+~ 45 Sie zeichnet das Gespräch auf. | g-4 iq-3
+> Ihren Bruder der Armee melden | need.hakkar
+~ Er wird geholt. Sie legt ihr Mandat nieder. | iq+5 arr.hakkar g-3
+
+# o26 | Der Händler zwischen drei Flaggen | ng | ch=oil p=oduwale d=6
+Femi Oduwale hat Angst vor dem Armeechef. Er bietet eine Aufnahme an, auf der Akintola über den Präsidenten spricht. Die Aufnahme würde einen Menschen das Leben kosten. Es ist nur nicht klar, wen.
+! Oduwale verschwindet auf einem seiner eigenen Schiffe. | arr.oduwale ng-2
+> Kaufen und behalten | c15
+~ Akintola spricht von einem Datum im Herbst. | know.akintola know.akintola loy.oduwale+10
+> Kaufen und dem Präsidenten geben | c15
+~ 60 Akintola wird beim Frühstück verhaftet. Der Präsident hört jetzt auf uns. | ng+12 arr.akintola
+~ 40 Akintola war gewarnt. Der Präsident wird beim Frühstück verhaftet. | ng-10 loy.akintola-25 +generalstark
+> Oduwale an Akintola ausliefern | rM
+~ Der General dankt. Oduwales Tanker fahren jetzt für ihn und damit für uns. | ng+9 loy.akintola+25 dead.oduwale g-4
+
+# o27 | Die Postkarte | cn | ch=oil p=shen after=60 d=6
+Wie jedes Jahr kommt eine leere Postkarte von Shen Muyao. Dieses Jahr steht ein Name darauf. Es ist der Deckname eines deiner Spitzel.
+! Drei Wochen später bricht der Kontakt ab. | spy- cn-2
+> Den Spitzel abziehen
+~ Er ist verbrannt, aber am Leben. Shen hat bekommen, was sie wollte. | spy- g+3 S+2
+> Ihn mit falschen Papieren dort lassen | rS
+~ 55 Peking liest nun, was wir schreiben. | cn+4 iq+3 kz+3 S+4
+~ 45 Er wird gefilmt, wie er gesteht. | spy- g-6 S-5
+> Selbst eine Karte schicken
+~ Darauf steht ihr gefälschter Bericht, in voller Länge. Im nächsten Jahr kommt keine Karte mehr. | know.shen cn-3 loy.shen+8
+
+# o28 | Der Ölpreis | us | ch=oil after=40 d=5
+Eine Gallone Benzin kostet so viel wie nie. Der Präsident ruft an, zum ersten Mal selbst. Er sagt, er verliere Ohio, und fragt, ob du etwas tun kannst. Es ist keine Frage.
+! Er verliert Ohio und merkt sich deinen Namen. | L-9 mood-6
+> Riad um mehr Öl bitten | rL
+~ 60 Prinz Fahd dreht auf. Seine Rechnung kommt später. | oil-9 mood+4 sa-4 +prinzrechnung
+~ 40 Prinz Fahd lässt dich warten, bis es peinlich ist. | L-4 loy.nawwar-5
+> Die Reserve freigeben
+~ Es hilft sechs Wochen. | oil-6 mood+3 b-15
+> Den Iran dafür verantwortlich machen | rS
+~ Die Wut hat jetzt eine Adresse. Teheran auch. | mood+3 ir-8 L+4
+
+# o29 | Die Rechnung des Prinzen | sa | if=prinzrechnung p=nawwar d=6
+Prinz Fahd möchte den Thronfolger umgehen und hat dafür eine Bitte: ein Dossier über seinen Cousin. Wahrheit wäre ihm lieber, aber sie ist nicht zwingend.
+! Der Prinz vergisst keine Beleidigung. | sa-10 oil+6 -prinzrechnung
+> Ein echtes Dossier übergeben | rS
+~ Fahd liest es zweimal. Der Cousin reist aus gesundheitlichen Gründen. | sa+12 g-3 loy.nawwar+20 -prinzrechnung
+> Ein falsches Dossier übergeben
+~ 55 Es wirkt echt genug. | sa+8 -prinzrechnung
+~ 45 Der Cousin kann alles widerlegen. Fahd nicht. | sa-9 arr.nawwar g-4 -prinzrechnung
+> Den Thronfolger warnen
+~ Er hört schweigend zu. Prinz Fahd wird nie wieder öffentlich gesehen. | sa+9 arr.nawwar -prinzrechnung
+
+# o30 | Das Seekabel | eg | ch=oil d=6
+Vor Alexandria liegt ein Kabel, durch das jede Nachricht zwischen den fünf Staaten läuft. Die Marine kann es anzapfen. Wird sie dabei gesehen, sieht es wie Krieg aus.
+! Jemand anderes zapft es an. Wir merken es an den Fischern. | cn+2
+> Das U-Boot schicken | rM c25
+~ 65 Wir lesen mit. Es ist, als säßen wir im Raum. | know.larrazo know.moazzen know.dzhaksyb +kabel
+~ 35 Ein Trawler sieht den Turm. Kairo verlangt Antworten. | eg-10 g-5
+> Kairo um Erlaubnis bitten | rL
+~ Kairo sagt ja und liest mit. | eg+5 know.larrazo g-2
+> Das Kabel durchtrennen
+~ Zwei Wochen Stille zwischen den fünf Staaten. Zwei Wochen Stille auch in unseren Banken. | iq+3 ng+3 kz+3 mood-3 g-2
+
+# o31 | Mitgehört | at | ch=oil if=kabel d=5
+Über das Kabel hören wir, dass sich die fünf Minister noch diese Woche in einer Jagdhütte treffen. Keine Wachen, keine Protokolle. So nah werden sie nie wieder zusammen sein.
+! Sie einigen sich auf ein Datum. | iq-3 kz-3 ng-3 ve-3 -kabel
+> Nur zuhören | rS
+~ Sie streiten. Der Iran will führen, Kasachstan nicht folgen. Wir wissen jetzt, wo der Riss ist. | kz+6 iq+4 S+3 -kabel
+> Einen Gast dazusetzen | c30
+~ 60 Unser Mann serviert den Wein und erzählt jedem etwas anderes. | kz+5 ng+5 ve+4 iq+4 -kabel
+~ 40 Der Iraner fragt ihn nach einem Wein, den es nicht gibt. | ir-5 g-5 spy- -kabel
+> Die Hütte treffen | rM a
+~ 40 Es war ein Gasleck. Vier Minister sind tot, und die Welt glaubt kein Wort. | dead.larrazo dead.moazzen dead.dzhaksyb iq-12 ve-14 kz-12 ir-20 g-25 e-10 -kabel
+~ 60 Die Hütte war leer. Sie haben das Kabel gefunden. | g-12 at-15 -kabel
+
+# o32 | Moskaus Mann in Astana | kz | ch=oil p=dzhaksyb,strugan d=6
+Moskau besitzt Aufnahmen des Energieministers und setzt sie ein. Er hat vor, beim Dollar zu bleiben, wenn jemand diese Aufnahmen verschwinden lässt. Sie liegen in einem Archiv, das General Strugan bewacht.
+! Der Minister tut, was Moskau sagt. | kz-8
+> In das Archiv einbrechen | c35 rS a
+~ 50 Die Bänder sind Asche. Der Minister weint am Telefon. | kz+14 loy.dzhaksyb+30 ru-4
+~ 50 Zwei Männer kommen nicht zurück. Moskau schickt uns ihre Schuhe. | kz-5 ru-6 g-4 S-5
+> Schlimmere Aufnahmen machen
+~ Nun gehört er uns beiden. Er stimmt für den, vor dem er mehr Angst hat. | kz+7 loy.dzhaksyb-25 know.dzhaksyb g-3
+> Strugans Familie in Limassol grüßen lassen | need.strugan
+~ 60 Die Bänder kommen mit der Post. | kz+12 loy.strugan-10
+~ 40 In Limassol brennt unser Büro. | cy-5 g-5 spy-
+
+# o33 | Das Referendum | ve | ch=oil after=120 d=7
+Venezuela lässt das Volk über die Ölwährung abstimmen. Umfragen zeigen einen Gleichstand. Inés Quintero würde für uns werben, aber sie weiß, dass man sie dann töten wird.
+! Das Volk stimmt für den Ausstieg. | ve-9
+> Quintero bitten | c15
+~ 50 Sie spricht vor zweihunderttausend Menschen. Man schießt. Man trifft nicht. | ve+14 loy.quintero+15
+~ 50 Sie spricht vor zweihunderttausend Menschen. Man schießt. | ve+10 dead.quintero mood-2
+> Die Auszählung beeinflussen | c30 rS a
+~ 60 Einundfünfzig Prozent. Niemand glaubt es, alle leben damit. | ve+14 g-5
+~ 40 Die Server stehen in einem Keller, den wir nicht kannten. | ve-6 g-9
+> Lebensmittel liefern, mit Fahne darauf | c40
+~ Volle Regale sind auch eine Meinung. | ve+9 mood+1
+
+# o34 | Vorabend | at | ch=oil after=280 d=8 u
+Die Abstimmung rückt näher. Theodor Kralik verkauft die Sitzordnung. Wer neben wem sitzt, sagt er, entscheide mehr als jeder Vertrag. Er meint das ernst.
+! Der Iraner sitzt zwischen den Unentschlossenen. | iq-4 ng-4
+> Die Sitzordnung kaufen | c25
+~ Nigeria sitzt neben Kasachstan. Beide reden die ganze Nacht über uns. | ng+6 kz+6
+> Kralik ersetzen lassen | rS
+~ 60 Der neue Protokollchef ist sehr jung und sehr verschuldet. | iq+6 kz+4 arr.kralik
+~ 40 Kralik hat seine Sammlung von Mitschriften an die Presse gegeben. | g-9 arr.kralik
+> Jedem Minister ein Geschenk ins Zimmer legen | c50
+~ Fünf Koffer. Vier werden behalten. | iq+4 ng+4 kz+4 ve+5 g-4
+
+# o35 | Ein ehrliches Angebot | ng | ch=oil after=90 d=6
+Ein junger Beamter aus Abuja hat ausgerechnet, dass ein gemischter Währungskorb beiden Seiten nützen würde. Es ist ein guter Plan. Er würde den Streit beenden und den Dollar ein wenig schwächen.
+! Der Plan verschwindet in einer Schublade, und der Beamte wandert aus. | ng-2
+> Den Plan unterstützen | rL
+~ Drei Staaten unterschreiben. Im Weißen Haus nennt man dich weich. | ng+9 iq+6 kz+5 L-9 e-3
+> Den Plan begraben
+~ Niemand hat ihn je gesehen. Der Beamte schon. | L+4 ng-4
+> Den Beamten anwerben | c14 rS
+~ Er ist klug, jung und jetzt unser. Sein Plan gehört dazu. | spy+ ng+4
