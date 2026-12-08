@@ -156,7 +156,7 @@ Die Buchhaltung hat ein Schwarzgeldkonto gefunden, das keiner von euch angelegt 
 > Calloway melden | rL
 ~ Sie ist überrascht, dass du es meldest. Du auch. | loy.calloway+18 L+6 g+2
 
-# e15 | Die Reederin von Odessa | tr | d=6
+# e15 | Die Reederin vom Bosporus | tr | d=6
 Eine Reederin bietet uns eine Flotte an, die durch jede Blockade kommt, weil sie seit dreißig Jahren jede Hafenwache besticht. Sie verkauft nicht. Sie vermietet, an einen einzigen Kunden, und fragt, ob wir es sein wollen.
 ! Moskau will es sein. | ru+3 tr-2
 > Mieten | c30
