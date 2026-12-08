@@ -142,7 +142,7 @@ function evCond(S,e){if(e.ch&&S.ch.id!==e.ch)return false;if(e.inq&&!S.inq)retur
  if(e.rk&&!S.players.some(p=>rankOf(p)+1>=e.rk))return false;if(e.after&&S.t<T0+e.after*DAY)return false;
  if(e.mp&&S.players.length<2)return false;if(e.glow&&S.g>e.glow)return false;if(e.slow&&S.s<e.slow)return false;return true}
 function openEv(S,e){if(S.evs.some(x=>x.id===e.id))return;S.seen[e.id]=S.t;S.evs.push({id:e.id,t:S.t,end:S.t+e.d*DAY});if(e.u&&S.speed>1){S.speed=1;S.v5=[]}log(S,`${LANDS[e.l][1]}: ${e.n}`,e.u?'!':'')}
-function spawn(S){if(S.evs.length<4){const pool=EVENTS.filter(e=>!e.inq&&evOk(S,e)&&!S.evs.some(x=>x.id===e.id));const tot=pool.reduce((a,e)=>a+w(e),0);function w(e){return(e.ch?3:1)*(e.if?5:1)*(e.w||1)}
+function spawn(S){if(S.evs.length<4){const pool=EVENTS.filter(e=>!e.inq&&evOk(S,e)&&!S.evs.some(x=>x.id===e.id));const tot=pool.reduce((a,e)=>a+w(e),0);function w(e){return(S.seen[e.id]?.15:1)*(e.ch?3:1)*(e.if?5:1)*(e.w||1)}
   if(pool.length){let x=rnd(S)*tot;for(const e of pool){x-=w(e);if(x<=0){openEv(S,e);break}}}}
  S.nextEv=S.t+(2+rnd(S)*2)*DAY}
 export function optWhy(S,o,pid){if((o.c||0)>(o.bl?S.b+S.s:S.b))return'Zu wenig Geld';if(o.need&&!knows(S,o.need,pid).length)return'Kein Material in der Akte';if(o.if&&!S.fl[o.if])return'Nicht möglich';if(o.spy&&!S.spies.length)return'Kein Spitzel';return''}
