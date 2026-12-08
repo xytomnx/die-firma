@@ -19,8 +19,8 @@ export function newWorld(code,seed,now){
  at:Object.fromEntries(Object.entries(LANDS).map(([k,l])=>[k,l[4]])),
  pe:Object.fromEntries(Object.entries(PERSONS).map(([k,p])=>[k,{loy:p[3],pw:p[4],know:[],st:''}])),
  spies:SPIES0.map((s,i)=>({id:'s'+i,n:s[0],land:s[1],loy:s[2],busy:0})),firms:[],up:{slots:0,net:0,tech:0,shell:0},
- run:[],evs:[],q:[],fl:{},seen:{},appr:[],msg:[],led:[],log:[],nextEv:T0+DAY*.6,month:'2027-0',hot:{},ch:null,chn:0,inq:null,tr:{}};
- startChapter(S);
+ run:[],evs:[],q:[],fl:{},seen:{},appr:[],msg:[],led:[],log:[],nextEv:T0+DAY*1.2,month:'2027-0',hot:{},ch:null,chn:0,inq:null,tr:{}};
+ startChapter(S);openEv(S,EV.o01);
  log(S,'Der Dienst hat eine neue Führung. Dein Vorgänger ist seit drei Tagen nicht erreichbar.');
  return S}
 export function addPlayer(S,p,now){S.players.push({id:p.id,name:p.name,roles:p.roles||[],xp:0,codes:3,cy:2027,seen:now,cnt:{},sec:null,secDone:0,secAt:0});giveSecret(S,S.players.at(-1));log(S,`${p.name} tritt in den Dienst ein.`)}
@@ -50,7 +50,8 @@ export function apply(S,f,pid){if(!f)return;
  if(f.spy>0)addSpy(S,pick(S,Object.keys(LANDS).filter(l=>l!=='us')));
  if(f.spy<0&&S.spies.length)loseSpy(S,pick(S,S.spies));
  if(f.pt&&S.ch?.id==='de')for(const k in f.pt)S.ch.pt[k]=cl(S.ch.pt[k]+f.pt[k],3,60)}
-function reveal(S,k){const p=S.pe[k],n=PERSONS[k][6].length;if(p.know.length<n){p.know.push(p.know.length);return PERSONS[k][6][p.know.length-1].replace('*','')}return''}
+export const knows=(S,k,pid)=>S.pe[k].know.filter(i=>!S.pe[k].who?.[i]||S.pe[k].who[i]===pid);
+function reveal(S,k,pid){const p=S.pe[k],n=PERSONS[k][6].length;if(p.know.length<n){p.know.push(p.know.length);if(pid&&S.players.length>1)(p.who||={})[p.know.length-1]=pid;return PERSONS[k][6][p.know.length-1].replace('*','')}return''}
 function addSpy(S,land){const used=S.spies.map(s=>s.n),n=SPYNAMES.find(x=>!used.includes(x)&&!S.fl['x_'+x])||'Agent '+(S.n+10);S.spies.push({id:nid(S),n,land,loy:60+S.up.net*8,busy:0});return n}
 function loseSpy(S,s){S.spies=S.spies.filter(x=>x!==s);S.fl['x_'+s.n]=1;log(S,`Der Kontakt zu ${s.n} (${LANDS[s.land][1]}) ist abgerissen. Niemand rechnet mit seiner Rückkehr.`,'!')}
 function xp(S,id,n){const p=P(S,id);if(!p)return;const a=rankOf(p);p.xp+=n;const b=rankOf(p);if(b>a)log(S,`${p.name} steigt auf: ${RANKS[b]}.`,'+')}
@@ -95,7 +96,7 @@ export function actWhy(S,p,id,tg){const a=ACTS[id];if(!a)return'Unbekannte Aktio
  if(S.inq&&a.st>=3)return'Während der Untersuchung gesperrt';
  if(S.run.length>=slots(S))return'Alle Plätze belegt';
  if((a.bl?S.b+S.s:S.b)<a.c)return'Zu wenig Geld';
- if(tg){if(a.t==='p'){const x=S.pe[tg];if(!x)return'Unbekannt';if(x.st==='tot'||x.st==='aus dem Spiel'||x.st==='verschwunden')return'Nicht mehr erreichbar';if(id==='watch'&&x.know.length>=PERSONS[tg][6].length)return'Alles bekannt';if(id==='black'&&!x.know.length)return'Kein Material';if(id==='black'&&x.st==='erpresst')return'Bereits erpresst';if(id==='bribe'&&x.st==='gekauft')return'Bereits gekauft'}
+ if(tg){if(a.t==='p'){const x=S.pe[tg];if(!x)return'Unbekannt';if(x.st==='tot'||x.st==='aus dem Spiel'||x.st==='verschwunden')return'Nicht mehr erreichbar';if(id==='watch'&&x.know.length>=PERSONS[tg][6].length)return knows(S,tg,p.id).length<x.know.length?'Ein anderer weiß es':'Alles bekannt';if(id==='black'&&!knows(S,tg,p.id).length)return'Kein Material';if(id==='black'&&x.st==='erpresst')return'Bereits erpresst';if(id==='bribe'&&x.st==='gekauft')return'Bereits gekauft'}
   else{if(!LANDS[tg])return'Unbekannt';if(tg==='us'&&!['press','tap','front','dipl'].includes(id))return'Nicht im eigenen Land';if(id==='recruit'&&S.spies.length>=spyCap(S))return'Spitzelnetz voll';if(id==='front'&&S.firms.includes(tg))return'Schon vorhanden';if(id==='front'&&S.firms.length>=8)return'Genug Tarnfirmen'}
   if(S.run.some(r=>r.a===id&&r.tg===tg))return'Läuft bereits';if(S.appr.some(x=>x.st==='wait'&&x.k==='act'&&x.a===id&&x.tg===tg))return'Wartet auf Freigabe'}
  return''}
@@ -115,7 +116,7 @@ function startAct(S,p,id,tg,by2){const a=ACTS[id],land=a.t==='p'?PERSONS[tg][2]:
 function finish(S,r){const a=ACTS[r.a],win=rnd(S)*100<chance(S,r),land=r.land,nm=a.t==='p'?pName(r.tg):LANDS[r.tg][0],low=S.at[land]<50;const tx=x=>x.replaceAll('{P}',nm).replaceAll('{L}',LANDS[land][0]).replaceAll('{O}',LANDS[land][1]);
  const sg=S.spies.find(s=>s.id===r.spy);if(sg)sg.busy=0;
  if(win){let f={},ex='';const p=a.t==='p'?S.pe[r.tg]:null,A=n=>f.at={[land]:n>0&&a.st<4?Math.max(1,Math.round(n*Math.max(.35,1.15-.17*(S.hot[land]||0)))):n};
-  switch(r.a){case'watch':ex=reveal(S,r.tg);break;case'gossip':A(p.loy<40?Math.min(3,p.pw):-2);p.pw=Math.max(0,p.pw-2);break;case'dipl':A(5);f.L=2;break;case'recruit':ex=addSpy(S,r.tg)+' ist jetzt unser Mann vor Ort.';break;case'aid':A(8);f.L=1;break;case'drill':A(low?4:2);f.M=3;f.g=-1;f.mood=-1;break;
+  switch(r.a){case'watch':{const x=reveal(S,r.tg,r.by);ex=S.players.length>1?`Was dabei herauskam, weiß bisher nur ${P(S,r.by)?.name}.`:x;break}case'gossip':A(p.loy<40?Math.min(3,p.pw):-2);p.pw=Math.max(0,p.pw-2);break;case'dipl':A(5);f.L=2;break;case'recruit':ex=addSpy(S,r.tg)+' ist jetzt unser Mann vor Ort.';break;case'aid':A(8);f.L=1;break;case'drill':A(low?4:2);f.M=3;f.g=-1;f.mood=-1;break;
   case'bribe':p.st='gekauft';p.loy=cl(p.loy+30);A(p.pw+3);f.g=-1;break;case'black':p.st='erpresst';p.loy=cl(p.loy+15);A(p.pw+3);f.g=-2;if(rnd(S)<.3)f.later=[[ri(S,40,90),`${nm} hat die Erpressung nicht vergessen. Ein Umschlag erreicht eine Redaktion.`,{g:-6,loy:{[r.tg]:-40}}]];break;
   case'smear':A(p.loy<40?Math.min(6,p.pw):-4);p.pw=Math.max(0,p.pw-5);f.g=-1;break;case'front':S.firms.push(r.tg);break;
   case'tap':{let n=0;for(const k in PERSONS)if(PERSONS[k][2]===land&&n<3){const x=reveal(S,k);if(x){n++;ex+=(ex?' ':'')+pName(k)+': '+x}}ex=ex||'Viel Rauschen, ein paar Namen.';f.g=-1;break}
@@ -144,7 +145,7 @@ function openEv(S,e){if(S.evs.some(x=>x.id===e.id))return;S.seen[e.id]=S.t;S.evs
 function spawn(S){if(S.evs.length<4){const pool=EVENTS.filter(e=>!e.inq&&evOk(S,e)&&!S.evs.some(x=>x.id===e.id));const tot=pool.reduce((a,e)=>a+w(e),0);function w(e){return(e.ch?3:1)*(e.if?5:1)*(e.w||1)}
   if(pool.length){let x=rnd(S)*tot;for(const e of pool){x-=w(e);if(x<=0){openEv(S,e);break}}}}
  S.nextEv=S.t+(2+rnd(S)*2)*DAY}
-export function optWhy(S,o){if((o.c||0)>(o.bl?S.b+S.s:S.b))return'Zu wenig Geld';if(o.need&&!S.pe[o.need].know.length)return'Kein Material in der Akte';if(o.if&&!S.fl[o.if])return'Nicht möglich';if(o.spy&&!S.spies.length)return'Kein Spitzel';return''}
+export function optWhy(S,o,pid){if((o.c||0)>(o.bl?S.b+S.s:S.b))return'Zu wenig Geld';if(o.need&&!knows(S,o.need,pid).length)return'Kein Material in der Akte';if(o.if&&!S.fl[o.if])return'Nicht möglich';if(o.spy&&!S.spies.length)return'Kein Spitzel';return''}
 function doOpt(S,p,e,i,by2){const o=e.o[i];pay(S,o.c,o.bl,e.n,p.name);let x=rnd(S)*o.r_.reduce((a,r)=>a+r.w,0),r=o.r_[0];for(const q of o.r_){x-=q.w;if(x<=0){r=q;break}}
  S.evs=S.evs.filter(v=>v.id!==e.id);for(const a of S.appr)if(a.k==='opt'&&a.e===e.id&&a.st!=='done')a.st='done';
  log(S,`${e.n}: ${p.name} entscheidet „${o.l}“.`+(by2&&P(S,by2)?` ${P(S,by2).name} gab frei.`:''));log(S,r.x,'+');apply(S,r.f,p.id);xpAll(S,p.id,4);
@@ -154,7 +155,7 @@ function doOpt(S,p,e,i,by2){const o=e.o[i];pay(S,o.c,o.bl,e.n,p.name);let x=rnd(
 // ---------- Freigaben ----------
 function request(S,p,a){const to=approver(S,p.id,a.role);S.appr.push({id:nid(S),by:p.id,to:to||'stab',asked:to?[to]:[],st:'wait',t:S.t,sent:1,due:to?0:S.t+.6*DAY,...a});
  const nm=a.k==='act'?`${ACTS[a.a].n}, ${ACTS[a.a].t==='p'?pName(a.tg):LANDS[a.tg][0]}`:`${EV[a.e].n}: ${EV[a.e].o[a.i].l}`;log(S,`${p.name} bittet ${to?P(S,to).name:'den Stab'} um Freigabe: ${nm}.`);if(S.appr.length>30)S.appr=S.appr.filter(x=>x.st!=='done')}
-function grant(S,x,by2){const p=P(S,x.by);if(x.k==='act'){const w=actWhyX(S,p,x);if(w)return w;x.st='done';startAct(S,p,x.a,x.tg,by2)}else{const e=EV[x.e],o=e.o[x.i];if(!S.evs.some(v=>v.id===x.e)){x.st='done';return'Das Ereignis ist vorbei'}const w=optWhy(S,o);if(w)return w;x.st='done';doOpt(S,p,e,x.i,by2)}
+function grant(S,x,by2){const p=P(S,x.by);if(x.k==='act'){const w=actWhyX(S,p,x);if(w)return w;x.st='done';startAct(S,p,x.a,x.tg,by2)}else{const e=EV[x.e],o=e.o[x.i];if(!S.evs.some(v=>v.id===x.e)){x.st='done';return'Das Ereignis ist vorbei'}const w=optWhy(S,o,x.by);if(w)return w;x.st='done';doOpt(S,p,e,x.i,by2)}
  if(P(S,by2)){track(S,by2,'grant');xp(S,by2,3)}return''}
 const actWhyX=(S,p,x)=>{const st=x.st;x.st='tmp';const w=actWhy(S,p,x.a,x.tg);x.st=st;return w};
 
@@ -190,7 +191,7 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
  case'speed':{const v=+c.v;if(![0,.5,1,2,3,4,5].includes(v))return'Ungültig';if(v===5){const on=onlineIds(S,now);if(on.length<2)return'5x geht nur, wenn mindestens zwei online sind';if(!S.v5.includes(pid))S.v5.push(pid);if(on.every(i=>S.v5.includes(i))){S.speed=5;log(S,'Alle stimmen zu. Die Zeit läuft fünffach.')}else log(S,`${p.name} möchte auf 5x beschleunigen.`);return''}
   if(S.speed!==v)S.v5=[];S.speed=v;return''}
  case'act':{if(!Object.hasOwn(ACTS,c.a)||!Object.hasOwn(ACTS[c.a].t==='p'?PERSONS:LANDS,c.tg||''))return'Unbekanntes Ziel';const w=actWhy(S,p,c.a,c.tg||'?');if(w)return w;if(S.appr.filter(x=>x.by===pid&&x.st==='wait').length>=4)return'Zu viele offene Freigaben';if(actNeeds(S,p,c.a))request(S,p,{k:'act',a:c.a,tg:c.tg,role:ACTS[c.a].role});else startAct(S,p,c.a,c.tg);return''}
- case'opt':{const e=Object.hasOwn(EV,c.e)?EV[c.e]:null,o=e?.o[c.i];if(!o||!S.evs.some(v=>v.id===c.e))return'Das Ereignis ist vorbei';const w=optWhy(S,o);if(w)return w;if(S.appr.some(x=>x.k==='opt'&&x.e===c.e&&x.st==='wait'))return'Dazu läuft schon eine Freigabe';if(optNeeds(S,p,o))request(S,p,{k:'opt',e:c.e,i:c.i,role:o.r||'L'});else doOpt(S,p,e,c.i);return''}
+ case'opt':{const e=Object.hasOwn(EV,c.e)?EV[c.e]:null,o=e?.o[c.i];if(!o||!S.evs.some(v=>v.id===c.e))return'Das Ereignis ist vorbei';const w=optWhy(S,o,pid);if(w)return w;if(S.appr.some(x=>x.k==='opt'&&x.e===c.e&&x.st==='wait'))return'Dazu läuft schon eine Freigabe';if(optNeeds(S,p,o))request(S,p,{k:'opt',e:c.e,i:c.i,role:o.r||'L'});else doOpt(S,p,e,c.i);return''}
  case'appr':{const x=S.appr.find(x=>x.id===c.id);if(!x||x.st==='done')return'Nicht mehr offen';
   if(c.d==='ok'||c.d==='no'){if(x.to!==pid||x.st!=='wait')return'Nicht deine Entscheidung';if(c.d==='no'){x.st='no';x.t=S.t;track(S,pid,'deny');log(S,`${p.name} verweigert ${P(S,x.by).name} die Freigabe.`);return''}return grant(S,x,pid)}
   if(x.by!==pid)return'Nicht deine Anfrage';
@@ -204,12 +205,13 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
  case'spypay':{const s=S.spies.find(s=>s.id===c.id);if(!s)return'Unbekannt';if(S.b<5)return'Zu wenig Geld';S.b-=5;led(S,'Prämie für '+s.n,-5,'b',p.name);s.loy=cl(s.loy+18);return''}
  case'tapp':{if(S.up.tech<2)return'Braucht Technik Stufe 2';const t=oth.find(o=>o.id===c.id);if(!t)return'Unbekannt';if(S.s<15)return'Kostet 15 Mio. Schwarzgeld';S.s-=15;led(S,'Ungenannter Zweck',-15,'s');const m=secOf(t),ms=S.msg.filter(x=>x.to&&x.to!==pid&&x.by!==pid&&(x.by===t.id||x.to===t.id)).slice(-3);p.tap={t:S.t,n:t.name,x:m?m[0]:'Kein laufender Auftrag.',m:ms.map(x=>P(S,x.by).name+': '+x.x)};if(rnd(S)<.3)S.msg.push({id:nid(S),t:S.t,by:'sys',to:t.id,x:'Deine Leitung war heute gestört. Jemand hat mitgehört.'});return''}
  case'roles':{const rs=(Array.isArray(c.r)?c.r:[]).filter((r,i,a)=>['L','M','S'].includes(r)&&a.indexOf(r)===i);if(!rs.length)return'Wähle eine Rolle';if(rs.some(r=>oth.some(o=>own(o,r))))return'Rolle ist vergeben';p.roles=rs;if(!p.sec||!rs.includes(p.sec.r))giveSecret(S,p);return''}
+ case'share':{if(!Object.hasOwn(PERSONS,c.k))return'Unbekannt';const x=S.pe[c.k],m=Object.keys(x.who||{}).filter(i=>x.who[i]===pid);if(!m.length)return'Nichts zu teilen';for(const i of m)delete x.who[i];log(S,`${p.name} teilt seine Erkenntnisse über ${pName(c.k)}.`);return''}
  case'ping':return''}
  return'Unbekannter Befehl'}
 // Was ein Spieler sehen darf
 export function view(S,pid,now){const me=P(S,pid),on=onlineIds(S,now);
  return{code:S.code,t:S.t,speed:S.speed,v5:S.v5,b:Math.round(S.b),s:Math.round(S.s),e:Math.round(S.e),g:Math.round(S.g),st:{L:S.L,M:S.M,S:S.S},oil:S.oil,
- at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:S.pe,spies:S.spies,firms:S.firms,up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
+ at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),spies:S.spies,firms:S.firms,up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
  msg:S.msg.filter(m=>!m.to||m.to===pid||m.by===pid),led:S.led.slice(-50),log:S.log.slice(-90),ch:{n:S.ch.n,k:S.ch.k,start:S.ch.start,end:S.ch.end,pr:chapterProg(S)},hist:S.hist||[],inq:S.inq,fl:S.fl,res:S.res,
  players:S.players.map(p=>({id:p.id,name:p.name,roles:p.roles,rank:rankOf(p),on:on.includes(p.id)})),
  me:{id:pid,name:me.name,roles:me.roles,rank:rankOf(me),xp:me.xp,codes:me.codes,sec:secOf(me)?{x:secOf(me)[0],n:Math.round(secProg(S,me)),of:secOf(me)[3]}:null,secDone:me.secDone,secMsg:me.secMsg||0,tap:me.tap}}}
