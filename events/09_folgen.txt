@@ -274,7 +274,7 @@ In dem Labor in Maryland, in dem die Proben aus der Steppe liegen, ist ein Mitar
 ~ 60 Beide werden plötzlich unsicher und freundlich. | id+5 b+15
 ~ 40 Peking bezahlt jetzt beide. | id-6 cn+2
 > Mitspielen
-~ Man sollte wissen, wann man das Opfer des Witzes ist, und trotzdem golfen. | id+3 loy.liang+3 e+2
+~ Wir zahlen weiter und hören weiter zu. Beide halten uns für berechenbar. | id+3 loy.liang+3 e+2
 
 # f26 | Der Physiker wählt | ir | if=zettel d=5 u
 Eine Nummer, die seit Zürich niemand gewählt hat, klingelt. Es ist der Schachspieler. Er flüstert, sie seien jetzt weit. Er habe einen Generalschlüssel, eine Stunde und keine Frau mehr, um die er Angst haben müsse.

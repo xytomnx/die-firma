@@ -47,7 +47,7 @@ In Rio kandidiert ein Mann aus der Favela für den Senat. Er hat in seinem Viert
 In Abu Dhabi hat ein Prinz einen Falken verloren. Der Vogel trägt einen Sender, den wir gebaut haben, und fliegt seit zwei Tagen Richtung Iran.
 ! Der Falke landet in Iran. Teheran untersucht den Sender. | ae-2 ir-2 S-3
 > Den Falken einholen | rM c10
-~ 60 Eine Drohne, ein Netz, ein beleidigter Vogel. Der Prinz ist entzückt. | ae+6
+~ 60 Eine Drohne, ein Netz. Der Prinz bedankt sich persönlich. | ae+6
 ~ 40 Der Falke ist schneller als die Drohne. | ae-1 S-2
 > Den Sender abschalten
 ~ Der Falke ist jetzt nur noch ein Falke. Der Prinz trauert. | ae-3

@@ -64,7 +64,7 @@ Ein Geologe hat in {L} ein Vorkommen gefunden, das alles verändert. Die Karte e
 ~ 60 Peking bohrt jetzt vierzig Kilometer daneben. | @+7 cn-3
 ~ 40 Er kann nicht lügen, jedenfalls nicht über Steine. | @-2
 > Sofort Land kaufen | c35 bl
-~ Auf dem Papier gehört der Hügel jetzt einer Firma für Gartenmöbel. | @+9
+~ Auf dem Papier gehört der Hügel jetzt einer Holding in Luxemburg. | @+9
 > {L} die Wahrheit sagen | rL
 ~ 55 Man ist dankbar und verlangt das Doppelte, von allen. | @+6 L+2
 ~ 45 Man ruft Peking an, um zu vergleichen. | @-3
@@ -75,7 +75,7 @@ Seit dem Beginn des Abbaus in {L} ist ein Fluss gelb. Drei Dörfer trinken darau
 > Wasser liefern und reinigen | c30
 ~ Es kostet, und es wirkt. | @+9 g+2
 > Den Konzern stützen | rS
-~ 50 Ein Gutachten beweist, dass Gelb eine natürliche Farbe ist. | @+2 s+20 g-4
+~ 50 Ein Gutachten erklärt die Färbung für natürlich. Niemand im Dorf glaubt es. | @+2 s+20 g-4
 ~ 50 Ein Kind stirbt. | @-11 g-7
 > Die Dörfer umsiedeln | rM
 ~ Neue Häuser, ein anderer Fluss. Die Alten sterben im ersten Winter. | @+3 g-3 M-2
@@ -108,7 +108,7 @@ Heute unterschreibt der Minister von {L} den Vertrag. Vor ihm liegen zwei Fassun
 Ein Drittel des Metalls aus {L} verschwindet nachts über die Grenze, auf Mopeds. Es sind Tausende. Sie beliefern jeden, der zahlt, auch Ironvale.
 ! Es wird die Hälfte. | @-3
 > Die Mopeds bezahlen | c18 bl
-~ Sie fahren jetzt für uns. Es ist die billigste Logistik der Welt. | @+6 s+15
+~ Sie fahren jetzt für uns. Sie wissen nicht, für wen. | @+6 s+15
 > Die Grenze schließen | rM
 ~ 55 Das Metall bleibt im Land, der Hunger auch. | @+2 M+2 mood-1
 ~ 45 Man schließt keine Grenze gegen Mopeds. | @-5 M-3
@@ -156,12 +156,12 @@ Eine Archivarin im dritten Stock lebt über ihre Verhältnisse. Sie hat geerbt, 
 ! Sie kauft ein Boot. | g-3
 > Ihr folgen | c8
 ~ 60 Sie trifft jeden Donnerstag einen Mann, der Shen Muyaos Handschrift hat. | prog+2 know.shen
-~ 40 Sie spielt Karten. Sehr gut sogar. | prog+1
+~ 40 Sie spielt Karten, mit Rentnern. Nichts weiter. | prog+1
 > Sie umdrehen | rS
 ~ 50 Ab jetzt liest Peking unsere Märchen. | prog+3 S+4 cn-2
 ~ 50 Sie dreht sich zurück. | prog-1 g-4
 > Sie entlassen
-~ Es gibt einen Kuchen. Das Leck bleibt. | prog-1 S-2
+~ Sie geht ohne Abschied. Das Leck bleibt. | prog-1 S-2
 
 # cc5 | Die Liste wird kürzer | us | ch=verrat d=5 u
 Nur noch drei Namen. Einer davon ist dein eigener Sekretär, einer sitzt im Weißen Haus, einer ist seit letzter Nacht tot. Der Tote war der Hauptverdächtige.

@@ -154,4 +154,4 @@ Eine junge Analystin meldet sich. Sie hat gesehen, wer die Daten mitgenommen hat
 ~ 50 Sie sagt aus, vor Zeugen, und kündigt danach trotzdem. | g+5 S-2
 ~ 50 Sie sagt: Ich erinnere mich nicht. | g-2
 > Sie in Ruhe lassen
-~ Sie geht im Frühjahr und schreibt ein gutes Buch über Fische. | g-1
+~ Sie geht im Frühjahr. Den Namen nimmt sie mit. | g-1

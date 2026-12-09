@@ -34,14 +34,14 @@ Der Kanal hat zu wenig Wasser, weil oberhalb ein Staudamm gefüllt wird. Der Dam
 ~ Unter dem Damm liegt eine Station, die auf Schiffe hört. | know.liang S+4 pa+2
 
 # r05 | Die Insel der Rentner | cy | d=6
-Auf einer Insel vor Zypern lebt ein Dorf pensionierter Spione aller Länder, friedlich. Sie spielen Boule. Einer von ihnen ist gestorben, und sein Nachlass ist eine Kiste voller Tonbänder.
+Auf einer Insel vor Zypern lebt ein Dorf pensionierter Spione aller Länder, friedlich. Einer von ihnen ist gestorben, und sein Nachlass ist eine Kiste voller Tonbänder.
 ! Die Kiste geht an den Meistbietenden. | g-3
 > Die Kiste kaufen | c18
-~ Dreißig Jahre Gespräche am Boule-Platz. Die meisten über Rücken und Enkel. Zwei nicht. | know.strugan know.penhall S+2
+~ Dreißig Jahre Gespräche unter alten Männern. Die meisten belanglos. Zwei nicht. | know.strugan know.penhall S+2
 > Die Rentner bitten, sie zu verbrennen
-~ Sie verbrennen sie am Strand und trinken darauf. Es ist eine schöne Feier. | g+4 S+2
+~ Sie verbrennen sie am Strand, schweigend, bis nichts mehr übrig ist. | g+4 S+2
 > Einen eigenen Rentner hinschicken | rS c8
-~ Er gewinnt beim Boule und erfährt mehr als von den Bändern. | S+5 spy+
+~ Er wird einer von ihnen und erfährt mehr als von den Bändern. | S+5 spy+
 
 # r06 | Die Staatsanwältin von Bogotá | co | d=6
 Eine Staatsanwältin in Bogotá hat einen Kartellchef angeklagt, der für uns gearbeitet hat. Er wird im Prozess alles sagen, was er weiß. Er weiß viel über die neunziger Jahre.
