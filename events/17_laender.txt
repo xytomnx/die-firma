@@ -1,0 +1,133 @@
+# u01 | Das Kraftwerk von Johannesburg | za | d=6
+In Johannesburg fällt jeden Abend für vier Stunden der Strom aus. Ein Konzern aus Peking bietet an, ein Kraftwerk zu bauen, schlüsselfertig, mit eigenen Arbeitern und eigenem Netzzugang.
+! Pretoria nimmt das Angebot. | za-5 cn+3
+> Ein Gegenangebot finanzieren | c40
+~ 60 Es wird teurer, aber mit südafrikanischen Arbeitern. Das gibt den Ausschlag. | za+8
+~ 40 Pretoria nimmt beide Angebote und baut zwei Kraftwerke. | za+3 cn+2
+> Den Netzzugang zum Thema machen | rS
+~ Eine Zeitung schreibt, wer künftig das Licht ausschalten könnte. Pretoria verhandelt nach. | za+4 cn-3
+> Abwarten
+~ Das Licht geht wieder an. Es ist chinesisches Licht. | za-2 cn+2
+
+# u02 | Die Goldmine | za | d=6
+In einer stillgelegten Goldmine bei Johannesburg leben illegale Bergleute, Tausende, unter der Erde, monatelang. Einer von ihnen behauptet, unten eine Kiste mit Akten aus der Zeit der Apartheid gefunden zu haben. Es sind unsere.
+! Er verkauft sie an eine Zeitung. | g-6 za-4
+> Ihm die Kiste abkaufen | c12
+~ 65 Er will Geld und einen Weg nach oben. Er bekommt beides. | g+3
+~ 35 Er nimmt das Geld und behält die Hälfte der Akten. | g-3
+> Die Akten Pretoria übergeben | rL
+~ Pretoria liest, was wir damals unterstützt haben. Es ist eine bittere Woche und eine ehrliche. | za+6 g-3 L+2
+> Leute hinunterschicken | rM
+~ 50 Sie finden die Kiste. | g+4 M+2
+~ 50 Die Mine ist größer als jede Karte. Zwei kommen nicht zurück. | M-6 g-4
+
+# u03 | Der Amazonas brennt | br | d=6
+Im Amazonas brennen Wälder, gelegt von Leuten, die Weiden brauchen. Einer der größten Abnehmer des Fleisches ist ein Konzern, an dem wir über Umwege beteiligt sind.
+! Die Brände gehen weiter. | br-3 mood-2
+> Die Beteiligung verkaufen | rL
+~ Der Konzern verliert einen stillen Partner und gewinnt einen lauteren. | br+3 s-10
+> Satellitenbilder an die Polizei geben | rS
+~ 60 Brasília verhaftet zwölf Männer, die alle für dieselbe Firma arbeiten. | br+6 mood+1
+~ 40 Die Polizei wird gewarnt, von innen. | br-2
+> Die Brände ignorieren
+~ Es ist weit weg und riecht nicht bis hierher. | br-2 mood-1
+
+# u04 | Der Kandidat aus der Favela | br | d=6
+In Rio kandidiert ein Mann aus der Favela für den Senat. Er hat in seinem Viertel Schulen gebaut, mit Geld, dessen Herkunft niemand kennt. Wir kennen sie. Es ist unseres, aus einem Programm von 2011.
+! Er wird gewählt und erzählt, woher das Geld kam. | br-3 g-4
+> Ihn treffen
+~ Er dankt für die Schulen. Er fragt, warum wir aufgehört haben. | br+4 L+2
+> Den Gegner unterstützen | c20
+~ 50 Er verliert knapp. | br-2 g-1
+~ 50 Er gewinnt und weiß, wer gegen ihn war. | br-6
+> Das Programm wieder aufnehmen | c25
+~ Drei neue Schulen. Er nennt im Wahlkampf keinen Namen. | br+7 mood+1
+
+# u05 | Die Falknerei | ae | d=6
+In Abu Dhabi hat ein Prinz einen Falken verloren. Der Vogel trägt einen Sender, den wir gebaut haben, und fliegt seit zwei Tagen Richtung Iran.
+! Der Falke landet in Iran. Teheran untersucht den Sender. | ae-2 ir-2 S-3
+> Den Falken einholen | rM c10
+~ 60 Eine Drohne, ein Netz, ein beleidigter Vogel. Der Prinz ist entzückt. | ae+6
+~ 40 Der Falke ist schneller als die Drohne. | ae-1 S-2
+> Den Sender abschalten
+~ Der Falke ist jetzt nur noch ein Falke. Der Prinz trauert. | ae-3
+> Teheran vorher anrufen | rL
+~ Teheran fängt den Falken und schickt ihn zurück, mit einem höflichen Brief. Man spricht wieder. | ir+4 ae+3
+
+# u06 | Das Lager am Golf | ae | d=6
+In den Emiraten steht ein Lager, in dem unser Dienst seit Jahren Gefangene verhört, die es offiziell nicht gibt. Ein Wärter hat gekündigt und eine Reise nach Europa gebucht.
+! Er landet in Amsterdam und gibt ein Interview. | g-8 ae-3
+> Ihm eine neue Stelle besorgen | c15
+~ 60 Er arbeitet jetzt auf einer Ölplattform, gut bezahlt und weit draußen. | g+2
+~ 40 Er nimmt die Stelle und gibt das Interview trotzdem. | g-6
+> Das Lager schließen | rL
+~ Die Gefangenen werden verlegt oder freigelassen. Das Interview handelt von einem Gebäude, das leer ist. | g+3 M-3 S-3
+> Abu Dhabi bitten, ihn aufzuhalten | rS
+~ 50 Sein Pass ist plötzlich ungültig. | g+2 ae+2 mood-1
+~ 50 Er ist schon in der Luft. | g-6
+
+# u07 | Die Tunnel von Tijuana | mx | d=6
+Unter der Grenze bei Tijuana wurde ein neuer Tunnel entdeckt, mit Licht, Lüftung und Schienen. Die Baupläne stammen von einer Firma, die früher für unser Militär gegraben hat.
+! Ein Abgeordneter fragt, wer die Pläne verkauft hat. | g-4 mx-2
+> Die Firma schließen | rL
+~ Sie macht im nächsten Monat unter neuem Namen weiter. Wir wissen es. | g+2
+> Den Tunnel offen lassen und beobachten | rS
+~ 65 Wir sehen, was durchgeht und wer es bezahlt. | S+5 mx+1
+~ 35 Die Schmuggler bemerken die Kameras. | S-2
+> Mexiko die Pläne geben | rM
+~ Mexiko findet drei weitere Tunnel nach denselben Plänen. | mx+6 M+2
+
+# u08 | Die Journalistin aus Sinaloa | mx | d=6
+Eine Journalistin aus Sinaloa recherchiert, welches Kartell von welchem Dienst geschützt wird. Sie hat zwei Kartelle richtig zugeordnet. Bei einem steht unser Name.
+! Sie veröffentlicht. Das Kartell ist wütend auf sie, nicht auf uns. | g-5 mx-3 mood-1
+> Sie schützen | c15
+~ Sie lebt. Sie veröffentlicht. Sie schützt sich ab jetzt selbst. | g-4 mood+2
+> Das Kartell fallen lassen | rM
+~ Drei Verhaftungen, ein toter Informant. Sie schreibt darüber, dass wir aufgeräumt haben. | mx+5 g-2 S-3
+> Ihr eine andere Spur geben | rS
+~ 55 Sie folgt ihr monatelang. | g+2
+~ 45 Sie merkt es und schreibt auch darüber. | g-7
+
+# u09 | Der Fußballclub | rs | d=6
+In Belgrad gehört ein Fußballclub einem Mann, dessen Fans für ihn auf die Straße gehen. Sie gehen heute für Moskau auf die Straße. Er sagt, er habe nichts damit zu tun.
+! Die Proteste werden größer. | rs-4 ru+2
+> Dem Club einen Sponsor besorgen | c20
+~ 60 Ein Hauptsponsor aus München, ein neues Stadiondach. Die Fans singen etwas anderes. | rs+6 ru-2
+~ 40 Die Fans singen weiter, unter dem neuen Dach. | rs-1
+> Seine Konten prüfen lassen | rS
+~ Das Geld kommt aus Moskau, über Zypern. Belgrad findet das plötzlich interessant. | rs+4 ru-3 know.strugan
+> Abwarten
+~ Die Saison beginnt. Die Proteste enden zum Anpfiff. | rs-1
+
+# u10 | Das Kloster | rs | d=6
+In einem serbischen Kloster lebt ein Mönch, der früher General war. Er kennt die Gräber, die man nie gefunden hat. Er spricht nicht mit Behörden. Er spricht vielleicht mit uns.
+! Er stirbt mit seinem Wissen. | rs-1
+> Hinfahren, allein
+~ 50 Er spricht drei Tage lang. Dann gibt er eine Karte. | rs+3 S+4 mood+1
+~ 50 Er spricht nur über Gott. | S+1
+> Ihm Straffreiheit anbieten | rL
+~ Er lehnt ab. Er will keine Freiheit, er will eine Strafe. | rs+2 L+1
+> Die Karte aus der Klosterbibliothek holen | rS
+~ 60 Sie liegt in einem Psalter. | S+3 rs-2
+~ 40 Die Mönche merken es. Belgrad auch. | rs-6 g-4
+
+# u11 | Die Insel ohne Namen | id | d=6
+In Indonesien gibt es Tausende Inseln ohne Namen. Auf einer davon hat Peking einen Anleger gebaut, der zu lang ist für Fischerboote. Jakarta weiß es nicht.
+! Der Anleger wird verlängert. | id-2 cn+3
+> Jakarta die Bilder zeigen | rL
+~ Jakarta schickt ein Schiff und einen Namen für die Insel. | id+7 cn-4
+> Selbst hinfahren und vermessen | rM
+~ 60 Er ist zu lang für alles außer U-Booten. | M+4 S+2
+~ 40 Ein chinesisches Patrouillenboot ist schon da. | M-3 cn-2
+> Die Information verkaufen, an Canberra
+~ Canberra zahlt in Gefälligkeiten. Jakarta erfährt es spät. | s+15 id-2
+
+# u12 | Der Vulkan | id | d=5 u
+Auf Java bricht ein Vulkan aus. Hunderttausend Menschen müssen evakuiert werden. Peking schickt Schiffe. Wir haben einen Flugzeugträger zwei Tage entfernt.
+! Peking hilft allein. | id-5 cn+4
+> Den Träger schicken | rM
+~ Hubschrauber über Java, Bilder auf allen Kanälen. | id+9 M+3 mood+2
+> Geld schicken | c25
+~ Es hilft. Niemand filmt einen Scheck. | id+4
+> Gemeinsam mit Peking helfen | rL
+~ Zwei Flaggen über einem Zeltlager. Für eine Woche arbeiten Gegner zusammen. | id+6 cn+2 mood+3
