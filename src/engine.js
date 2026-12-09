@@ -55,8 +55,8 @@ export function apply(S,f,pid,l){if(!f)return;if(f.prog&&S.ch.g==='prog')S.ch.pr
  if(f.spy>0)addSpy(S,pick(S,Object.keys(LANDS).filter(l=>l!=='us')));
  if(f.spy<0&&S.spies.length)loseSpy(S,pick(S,S.spies));
  if(f.pt&&S.ch?.id==='de')for(const k in f.pt)S.ch.pt[k]=cl(S.ch.pt[k]+f.pt[k],3,60)}
-export const knows=(S,k,pid)=>S.pe[k].know.filter(i=>!S.pe[k].who?.[i]||S.pe[k].who[i]===pid);
-function reveal(S,k,pid){const p=S.pe[k],n=PERSONS[k][6].length;if(p.know.length<n){p.know.push(p.know.length);if(pid&&S.players.length>1)(p.who||={})[p.know.length-1]=pid;return PERSONS[k][6][p.know.length-1].replace('*','')}return''}
+export const knows=(S,k,pid)=>{const x=S.pe[k];if(!S.players)return x.know;const me=P(S,pid);return x.know.filter(i=>x.cls?.[i]?!!me?.roles.includes(x.cls[i])||x.who?.[i]===pid:!x.who?.[i]||x.who[i]===pid)};
+function reveal(S,k,pid,role){const p=S.pe[k],n=PERSONS[k][6].length;if(p.know.length<n){p.know.push(p.know.length);const i=p.know.length-1;if(role&&S.players.length>1&&PERSONS[k][6][i][0]==='*')(p.cls||={})[i]=role;else if(pid&&S.players.length>1)(p.who||={})[i]=pid;return PERSONS[k][6][p.know.length-1].replace('*','')}return''}
 function addSpy(S,land){const used=S.spies.map(s=>s.n),n=SPYNAMES.find(x=>!used.includes(x)&&!S.fl['x_'+x])||'Agent '+(S.n+10);S.spies.push({id:nid(S),n,land,loy:60+S.up.net*8,busy:0});return n}
 function loseSpy(S,s){S.spies=S.spies.filter(x=>x!==s);S.fl['x_'+s.n]=1;log(S,`Der Kontakt zu ${s.n} (${LANDS[s.land][1]}) ist abgerissen. Niemand rechnet mit seiner Rückkehr.`,'!')}
 function xp(S,id,n){const p=P(S,id);if(!p)return;const a=rankOf(p);p.xp+=n;const b=rankOf(p);if(b>a)log(S,`${p.name} steigt auf: ${RANKS[b]}.`,'+')}
@@ -121,10 +121,10 @@ function startAct(S,p,id,tg,by2){const a=ACTS[id],land=a.t==='p'?PERSONS[tg][2]:
 function finish(S,r){const sn=snap(S),a=ACTS[r.a],win=rnd(S)*100<chance(S,r),land=r.land,nm=a.t==='p'?pName(r.tg):LANDS[r.tg][0],low=S.at[land]<50;const tx=x=>x.replaceAll('{P}',nm).replaceAll('{L}',LANDS[land][0]).replaceAll('{O}',LANDS[land][1]);
  const sg=S.spies.find(s=>s.id===r.spy);if(sg)sg.busy=0;
  if(win){let f={},ex='';const p=a.t==='p'?S.pe[r.tg]:null,A=n=>f.at={[land]:n>0&&a.st<4?Math.max(1,Math.round(n*Math.max(.35,1.15-.17*(S.hot[land]||0)))):n};
-  switch(r.a){case'watch':{const x=reveal(S,r.tg,r.by);ex=S.players.length>1?`Was dabei herauskam, weiß bisher nur ${P(S,r.by)?.name}.`:x;break}case'gossip':A(p.loy<40?Math.min(3,p.pw):-2);p.pw=Math.max(0,p.pw-2);break;case'dipl':A(5);f.L=2;break;case'recruit':ex=addSpy(S,r.tg)+' ist jetzt unser Mann vor Ort.';break;case'aid':A(8);f.L=1;break;case'drill':A(low?4:2);f.M=3;f.g=-1;f.mood=-1;break;
+  switch(r.a){case'watch':{const x=reveal(S,r.tg,r.by,'S');ex=S.players.length>1?`Was dabei herauskam, weiß bisher nur ${P(S,r.by)?.name}.`:x;break}case'gossip':A(p.loy<40?Math.min(3,p.pw):-2);p.pw=Math.max(0,p.pw-2);break;case'dipl':A(5);f.L=2;break;case'recruit':ex=addSpy(S,r.tg)+' ist jetzt unser Mann vor Ort.';break;case'aid':A(8);f.L=1;break;case'drill':A(low?4:2);f.M=3;f.g=-1;f.mood=-1;break;
   case'bribe':p.st='gekauft';p.loy=cl(p.loy+30);A(p.pw+3);f.g=-1;break;case'black':p.st='erpresst';p.loy=cl(p.loy+15);A(p.pw+3);f.g=-2;if(rnd(S)<.3)f.later=[[ri(S,40,90),`${nm} hat die Erpressung nicht vergessen. Ein Umschlag erreicht eine Redaktion.`,{g:-6,loy:{[r.tg]:-40}}]];break;
   case'smear':A(p.loy<40?Math.min(6,p.pw):-4);p.pw=Math.max(0,p.pw-5);f.g=-1;break;case'front':nl(S,r.tg).f=Math.min(5,nl(S,r.tg).f+1);break;case'hunt':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-ri(S,1,2));ex=`${RIV[k][0]} verliert in ${LANDS[land][0]} an Boden.`;f.g=-1;break}case'expel':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-1);A(-1);ex=`${RIV[k][0]} muss Leute abziehen.`;break}case'hit':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-3);f.g=-4;f.at={[land]:-2,[k]:-5};ex=`Der Stützpunkt von ${RIV[k][0]} existiert nicht mehr.`;break}
-  case'tap':{let n=0;for(const k in PERSONS)if(PERSONS[k][2]===land&&n<3){const x=reveal(S,k);if(x){n++;ex+=(ex?' ':'')+pName(k)+': '+x}}ex=ex||'Viel Rauschen, ein paar Namen.';f.g=-1;break}
+  case'tap':{let n=0;for(const k in PERSONS)if(PERSONS[k][2]===land&&n<3){const x=reveal(S,k,null,'S');if(x){n++;ex+=(ex?' ':'')+pName(k)+': '+x}}ex=ex||'Viel Rauschen, ein paar Namen.';f.g=-1;break}
   case'press':f.g=8;break;case'train':A(8);f.M=3;S.fl['train_'+land]=S.t;break;case'elect':A(21);f.g=-5;f.e=2;if(land==='de'&&S.ch.id==='de'&&S.ch.back)f.pt={[S.ch.back]:6};break;
   case'strike':A(low?9:-6);f.mood=-1;if(OIL.includes(land))f.oil=3;break;case'curr':A(low?13:-12);f.e=1;f.g=-2;break;case'sabo':A(low?7:-8);f.oil=6;f.g=-5;f.M=2;break;
   case'kidnap':p.st='verschwunden';while(reveal(S,r.tg));A(p.loy<40?p.pw-2:-p.pw);f.g=-6;break;case'arm':A(low?12:-10);f.g=-5;S.fl['rebels_'+land]=S.t;break;
@@ -199,7 +199,7 @@ function step(S){// alles Fällige zum Zeitpunkt S.t
  S.appr=S.appr.filter(a=>a.st!=='done'&&!(a.st==='no'&&a.t<S.t-20*DAY));
  if(S.t>=S.nextEv)spawn(S);month(S);inquiry(S);if(S.t>=S.ch.end)endChapter(S);checkSecrets(S)}
 export const onlineIds=(S,now)=>S.players.filter(p=>now-p.seen<ONLINE).map(p=>p.id);
-export function tick(S,now){S.seq=(S.seq||0)+1;const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
+export function tick(S,now){ensure(S);S.seq=(S.seq||0)+1;const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
  if(now-S.last>ONLINE)S.last=now;let dt=cl(now-S.last,0,15e3);S.last=now;if(!on.length)return;
  let left=dt*S.speed*RATE;const H=DAY/4;while(left>0){const v0=S.speed,d=Math.min(left,H);S.t+=d;left-=d;step(S);if(S.speed<v0)left*=S.speed/v0}}
 
@@ -225,12 +225,14 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
  case'roles':{const rs=(Array.isArray(c.r)?c.r:[]).filter((r,i,a)=>['L','M','S'].includes(r)&&a.indexOf(r)===i);if(!rs.length)return'Wähle eine Rolle';if(rs.some(r=>oth.some(o=>own(o,r))))return'Rolle ist vergeben';p.roles=rs;if(!p.sec||!rs.includes(p.sec.r))giveSecret(S,p);return''}
  case'share':{if(!Object.hasOwn(PERSONS,c.k))return'Unbekannt';const x=S.pe[c.k],m=Object.keys(x.who||{}).filter(i=>x.who[i]===pid);if(!m.length)return'Nichts zu teilen';for(const i of m)delete x.who[i];log(S,`${p.name} teilt seine Erkenntnisse über ${pName(c.k)}.`);return''}
  case'net':{if(!Object.hasOwn(LANDS,c.l||'')||!Object.hasOwn(NET,c.k||''))return'Unbekannt';const w=netWhy(S,c.l,c.k);if(w)return w;if(S.appr.filter(x=>x.by===pid&&x.st==='wait').length>=4)return'Zu viele offene Freigaben';if(!own(p,NET[c.k].role))request(S,p,{k:'net',l:c.l,nk:c.k,role:NET[c.k].role});else startBuild(S,p,c.l,c.k);return''}
+ case'ishare':{const x=(S.intel||[]).find(x=>x.id===c.id);if(!x||!own(p,x.role))return'Nicht deine Information';if(x.sh)return'Schon geteilt';x.sh=1;if(x.cl==='C'){S.g=cl(S.g-4);log(S,`${p.name} gibt eine Verschlusssache der Abteilung ${ROLEN[x.role]} an alle weiter. Ein Verstoß gegen die Geheimhaltung.`,'!')}else log(S,`${p.name} teilt einen Bericht: ${ROLEN[x.role]}, ${LANDS[x.l][0]}.`);return''}
+ case'cleak':{if(!Object.hasOwn(PERSONS,c.k))return'Unbekannt';const x=S.pe[c.k],m=Object.keys(x.cls||{}).filter(i=>own(p,x.cls[i]));if(!m.length)return'Keine Verschlusssache';for(const i of m)delete x.cls[i];S.g=cl(S.g-4);log(S,`${p.name} gibt Verschlusssachen über ${pName(c.k)} weiter. Ein Verstoß gegen die Geheimhaltung.`,'!');return''}
  case'ping':return''}
  return'Unbekannter Befehl'}
 // Was ein Spieler sehen darf
-export function view(S,pid,now){const me=P(S,pid),on=onlineIds(S,now);
+export function view(S,pid,now){ensure(S);const me=P(S,pid),on=onlineIds(S,now);
  return{code:S.code,seq:S.seq||0,t:S.t,speed:S.speed,v5:S.v5,b:Math.round(S.b),s:Math.round(S.s),e:Math.round(S.e),g:Math.round(S.g),st:{L:S.L,M:S.M,S:S.S},oil:S.oil,
- at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),spies:S.spies,firms:S.firms,net:S.net||{},bld:S.bld||[],rv:rvView(S),up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
+ at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),cls:Object.fromEntries(Object.entries(x.cls||{}).filter(([i])=>knows(S,k,pid).includes(+i))),lock:Object.keys(x.cls||{}).filter(i=>!knows(S,k,pid).includes(+i)).map(i=>x.cls[i]),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),spies:S.spies,firms:S.firms,intel:(S.intel||[]).filter(x=>x.sh||me.roles.includes(x.role)||S.players.length<2).slice(-40),net:S.net||{},bld:S.bld||[],rv:rvView(S,S.players.length>1?me:null),up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
  msg:S.msg.filter(m=>!m.to||m.to===pid||m.by===pid),led:S.led.slice(-50),log:S.log.slice(-90),ch:{land:S.ch.land,n:S.ch.n,k:S.ch.k,start:S.ch.start,end:S.ch.end,pr:chapterProg(S)},hist:S.hist||[],inq:S.inq,fl:S.fl,resl:S.resl||[],
  players:S.players.map(p=>({id:p.id,name:p.name,roles:p.roles,rank:rankOf(p),on:on.includes(p.id)})),
  me:{id:pid,name:me.name,roles:me.roles,rank:rankOf(me),xp:me.xp,codes:me.codes,sec:secOf(me)?{x:secOf(me)[0],n:Math.round(secProg(S,me)),of:secOf(me)[3]}:null,secDone:me.secDone,secMsg:me.secMsg||0,tap:me.tap}}}
@@ -254,7 +256,9 @@ function buildDone(S,x){const n=nl(S,x.l);n[x.k]=Math.min(5,n[x.k]+1);log(S,`${L
 function netHit(S,l,d,why){const n=nl(S,l);for(let i=0;i<d;i++){const ks=Object.keys(n).filter(k=>n[k]>0);if(!ks.length)return;const k=pick(S,ks);n[k]--;log(S,`${why}: In ${LANDS[l][0]} ist ein Teil unseres Netzes aufgeflogen (${NET[k].n}, jetzt Stufe ${n[k]}).`,'!')}S.g=cl(S.g-2*d)}
 function netMonth(S){const R=rvInit(S);let up=0,blk=0;
  for(const l in S.net||{}){const n=S.net[l],t=ns(n);if(!t)continue;up+=t;blk+=n.f*3;
-  if(n.i&&rnd(S)<n.i*.15){const ks=Object.keys(PERSONS).filter(k=>PERSONS[k][2]===l&&!['tot','verschwunden'].includes(S.pe[k].st));if(ks.length){const k=pick(S,ks),x=reveal(S,k);if(x)log(S,`Informanten in ${LANDS[l][0]} über ${pName(k)}: ${x}`,'+')}}
+  if(n.i&&rnd(S)<n.i*.15){const ks=Object.keys(PERSONS).filter(k=>PERSONS[k][2]===l&&!['tot','verschwunden'].includes(S.pe[k].st));if(ks.length){const k=pick(S,ks),x=reveal(S,k,null,'S');if(x)log(S,S.players.length>1&&PERSONS[k][6][S.pe[k].know.length-1][0]==='*'?`Informanten in ${LANDS[l][0]} melden eine Verschlusssache über ${pName(k)}. Nur die Spionage kann sie lesen.`:`Informanten in ${LANDS[l][0]} über ${pName(k)}: ${x}`,'+')}}
+  if(n.u&&rnd(S)<.15+n.u*.1){const k=rvTop(S,l);intel(S,'M','C',l,k?`Militärischer Lagebericht ${LANDS[l][0]}: ${RIV[k][0]} hat dort ein Netz der Stufe ${S.rv[k][l]}. Bewaffnete Kräfte vor Ort: ${['schwach','überschaubar','spürbar','stark','beherrschend'][Math.min(4,S.rv[k][l]-1)]}.`:`Militärischer Lagebericht ${LANDS[l][0]}: Kein fremder Dienst mit bewaffneten Kräften im Land. Die Armee ist ${S.at[l]>=55?'uns zugeneigt':'unentschlossen'}.`)}
+  if(n.f&&rnd(S)<.1+n.f*.1){const ks=Object.keys(PERSONS).filter(k=>PERSONS[k][2]===l&&!S.pe[k].know.includes(0)&&!S.pe[k].st);if(ks.length&&rnd(S)<.5){const k=pick(S,ks);S.pe[k].know.includes(0)||(S.pe[k].know.unshift(0),S.pe[k].know.sort(),S.players.length>1&&((S.pe[k].cls||={})[0]='L'));intel(S,'L','C',l,`Finanzbericht ${LANDS[l][0]}: Die Konten von ${pName(k)} zeigen etwas Belastendes. Steht jetzt in der Akte, nur für die Leitung.`)}else intel(S,'L','D',l,`Finanzbericht ${LANDS[l][0]}: Unsere Firmen sehen ${rvTop(S,l)?'Geld von '+RIV[rvTop(S,l)][0]+' in der lokalen Politik':'keine fremden Geldflüsse'}.`)}
   const g=Math.floor((n.u+n.f)/3)+(n.u>=4?1:0);if(g)S.at[l]=cl(S.at[l]+g);
   if(n.w>=3&&S.hot[l])S.hot[l]=Math.max(0,S.hot[l]-1)}
  if(up){S.b-=up;led(S,'Unterhalt der Netze',-up,'b')}if(blk){S.s+=blk;led(S,'Erträge der Tarnfirmen',blk,'s')}
@@ -267,4 +271,9 @@ function netMonth(S){const R=rvInit(S);let up=0,blk=0;
   for(const l in r){if(l===k||!r[l])continue;if(S.at[l]>=75&&rnd(S)<.3){r[l]--;continue}if(r[l]>=3&&l!=='us')S.at[l]=cl(S.at[l]-(r[l]>=5?2:1));const n=nl(S,l);
    if(ns(n)&&rnd(S)<r[l]*.07)netHit(S,l,1,RIV[k][0]);
    const sp=S.spies.find(s=>s.land===l);if(sp&&rnd(S)<r[l]*.03){loseSpy(S,sp);log(S,`${RIV[k][0]} hat ${sp.n} enttarnt.`,'!')}}}}
-function rvView(S){const R=rvInit(S),o={};for(const k in R){o[k]={};for(const l in R[k]){if(l===k||!R[k][l])continue;const n=S.net?.[l],see=n&&n.i+n.w>=2;o[k][l]=see?R[k][l]:-1}}return o}
+function rvView(S,me){const R=rvInit(S),o={},rs=me?me.roles:['L','M','S'];for(const k in R){o[k]={};for(const l in R[k]){if(l===k||!R[k][l])continue;const n=S.net?.[l],see=n&&((n.i+n.w>=2&&rs.includes('S'))||(n.u>=2&&rs.includes('M'))||(S.intel||[]).some(x=>x.sh&&x.l===l&&x.role==='M'&&x.t>S.t-60*DAY));o[k][l]=see?R[k][l]:-1}}return o}
+
+// ---------- Lageberichte (C = nur eigene Abteilung, D = teilbar) ----------
+function intel(S,role,cl,l,x){(S.intel||=[]).push({id:nid(S),t:S.t,role,cl,l,x,sh:0});if(S.intel.length>60)S.intel.shift()}
+export function ensure(S){for(const k in PERSONS)if(!S.pe[k]){const p=PERSONS[k];S.pe[k]={loy:p[3],pw:p[4],know:[],st:''}}S.intel||=[]}
+export const ROLEN={L:'Leitung',M:'Militär',S:'Spionage'};
