@@ -1,0 +1,157 @@
+# cb6 | Die Gewerkschaft der Minen | @ | ch=rohstoff d=6
+Die Bergleute in {L} streiken. Sie wollen Helme, Lohn und ein Krankenhaus. Peking hat ihnen alles versprochen, wenn der Vertrag an Peking geht.
+! Sie stimmen für Peking. | @-7 cn+2
+> Die Forderungen erfüllen | c35
+~ Helme, Lohn, ein Krankenhaus mit unserem Namen am Tor. | @+10 mood+1
+> Die Anführer kaufen | c15 bl
+~ 55 Der Streik endet. Die Bergleute merken, warum. | @+3 g-3
+~ 45 Die Anführer werden abgewählt, noch am selben Abend. | @-6
+> Pekings Versprechen prüfen lassen | rS
+~ Peking hat in einem Nachbarland dasselbe versprochen und nichts gebaut. Die Fotos sprechen für sich. | @+7 cn-3 S+2
+
+# cb7 | Der Erbe | @ | ch=rohstoff d=6
+Der Clanchef, dem das Land über dem Metall in {L} gehört, ist gestorben. Er hat zwei Söhne. Der eine studiert in Shanghai, der andere in Boston.
+! Der Ältere erbt. Er kommt aus Shanghai. | @-6 cn+2
+> Den Jüngeren unterstützen | c20
+~ 55 Der Clan teilt sich. Unsere Hälfte liegt über dem Metall. | @+8
+~ 45 Der Clan streitet, und keiner gräbt. | @-2 mood-1
+> Mit beiden reden | rL
+~ Der Ältere hört zu. Er hat in Shanghai gelernt, wie man einen Preis verhandelt. | @+5 L+2
+> Den Älteren am Flughafen aufhalten | rS
+~ 50 Er verpasst die Beerdigung. Der Jüngere hält die Rede. | @+6 g-3
+~ 50 Er nimmt einen anderen Flug und erzählt allen, warum er spät kommt. | @-8 g-4
+
+# cb8 | Das Labor in Arizona | us | ch=rohstoff d=6
+Ein Labor in Arizona behauptet, eine Batterie ohne das Metall entwickelt zu haben. Wenn das stimmt, ist das ganze Kapitel sinnlos. Die Forscher brauchen Geld, um es zu beweisen.
+! Sie finden kein Geld. Niemand erfährt, ob es stimmt. | S+1
+> Sie finanzieren | c30
+~ 60 Es stimmt nicht ganz. Aber man braucht künftig weniger. | @+4 e+3
+~ 40 Es stimmt nicht. Das Geld ist weg. | S-1
+> Das Patent kaufen und liegen lassen | c20 bl
+~ Die Batterie gibt es jetzt in einem Tresor. | @+3 g-2
+> Peking davon erzählen | rS
+~ Peking kauft weniger aggressiv, nur für den Fall. | cn-3 @+5
+
+# cc6 | Der Kopierer | us | ch=verrat d=6
+Der Kopierer im vierten Stock zählt jede Seite, die er druckt, und speichert, wer sie gedruckt hat. Er wurde nie ausgelesen. Er wurde auch nie gewartet.
+! Ein Techniker setzt ihn zurück. | prog-1
+> Ihn auslesen | c6
+~ 60 Ein Name druckt jeden Freitag um 19 Uhr. Niemand arbeitet freitags um 19 Uhr. | prog+3
+~ 40 Der Speicher ist voll seit 2019. | prog+1
+> Einen neuen Kopierer aufstellen, der mehr kann | rS
+~ Wer druckt, druckt jetzt für uns mit. | prog+2 S+2
+> Den Kopierer ignorieren
+~ Ein Maulwurf benutzt keinen Kopierer. Das sagt jedenfalls der Abteilungsleiter. | prog-1
+
+# cc7 | Die Hochzeitsliste | us | ch=verrat d=6
+Eine Mitarbeiterin der Spionageabteilung heiratet. Auf ihrer Gästeliste steht ein Mann aus der russischen Botschaft. Sie sagt, sie kenne ihn aus dem Chor.
+! Die Hochzeit findet statt. Er singt. | prog-1 S-2
+> Mit ihr reden | rS
+~ 65 Sie kennt ihn wirklich aus dem Chor. Er sie nicht nur daher. | prog+2
+~ 35 Sie kündigt am nächsten Tag. | S-3 prog+1
+> Einen Gast schicken, der zuhört | c5
+~ Der Russe singt gut und redet wenig. Er redet mit einem Kollegen von uns. | prog+3
+> Ihn ausweisen lassen | rL
+~ Moskau weist zwei von uns aus. Die Braut weint auf ihrer Hochzeit. | prog+1 ru-3
+
+# cc8 | Die Frage der Tochter | us | ch=verrat d=6
+Die zwölfjährige Tochter eines Abteilungsleiters fragt in der Schule, warum ihr Vater zwei Telefone hat und eines im Garten vergräbt. Die Lehrerin ruft bei uns an.
+! Die Lehrerin ruft auch die Zeitung an. | g-4 prog+1
+> Den Garten umgraben | rS
+~ 70 Ein Telefon, drei Nummern, eine davon in Wien. | prog+4 know.kralik
+~ 30 Ein Telefon, für eine Geliebte. | prog+1
+> Den Vater ansprechen
+~ 55 Er gesteht sofort, erleichtert. | prog+3 S-2
+~ 45 Er gräbt es in der Nacht aus und verschwindet. | prog+1 S-4
+> Die Familie beobachten
+~ Er gräbt jeden Donnerstag. Wir zählen mit. | prog+2
+
+# cd5 | Die Schiffe im Hafen | @ | ch=wkrieg d=6
+Im Hafen von {L} liegen vierzig Containerschiffe unserer Reedereien fest. Die Behörden finden auf jedem einen neuen Mangel. Die Ladung verdirbt.
+! Die Ladung verdirbt. | e-4 @-2
+> Ihre Schiffe in unseren Häfen festhalten | rL
+~ 60 Nach einer Woche finden beide Seiten keine Mängel mehr. | prog+2 e+2
+~ 40 Es dauert zwei Monate. | e-3 prog+1
+> Die Beamten bezahlen | c15 bl
+~ Die Mängel verschwinden, die Beamten werden reich. | e+2 prog+1
+> Die Reedereien entschädigen | c25
+~ Die Reeder schweigen und bleiben. | e+1
+
+# cd6 | Der Kurs | @ | ch=wkrieg d=6
+Die Währung von {L} fällt, ohne dass wir etwas getan haben. Ihre Regierung beschuldigt uns trotzdem. Die eigenen Bürger glauben es.
+! Die Stimmung gegen uns wird härter. | @-5
+> Die Währung stützen | c30
+~ Sie stabilisiert sich. Ihre Zentralbank weiß, wer half. | @+6 prog-1
+> Nachlegen, wenn sie es ohnehin glauben | rS
+~ 55 Der Kurs bricht ein. Ihre Regierung lenkt ein. | prog+3 @-6 mood-2
+~ 45 Die Bürger tauschen in Gold. Die Regierung sitzt fester. | @-4
+> Öffentlich erklären, dass wir es nicht waren | rL
+~ Man glaubt uns nicht. Man hört aber zu. | @+2 L+1
+
+# cd7 | Der Konzernchef | @ | ch=wkrieg p=ellery d=6
+Graham Ellery will im leisen Krieg nicht mehr mitmachen. Meridian verliert dort Milliarden. Er droht, einen eigenen Frieden zu schließen.
+! Er reist nach {L} und schließt ihn. | prog-3 loy.ellery-10
+> Ihm Ausgleich anbieten | c25
+~ Er bleibt dabei, solange es zahlt. | loy.ellery+10 prog+1
+> Ihn erinnern, was wir über ihn wissen | rS need.ellery
+~ Er bleibt, und er wird es nie vergessen. | loy.ellery-20 prog+2
+> Ihn reisen lassen und mithören | rS
+~ Er verhandelt schlecht. Wir wissen jetzt, was {L} will. | prog+2 S+3
+
+# ce5 | Der Übersetzer | @ | ch=stell d=6
+Unser Übersetzer in {L} hat drei Jahre lang jedes Gespräch gedolmetscht. Seine Familie wird bedroht. Er bittet um ein Visum für fünf Personen.
+! Er bleibt, und eines Morgens kommt er nicht. | prog-2 S-3 mood-1
+> Das Visum ausstellen
+~ Fünf Menschen landen in Virginia. Er dolmetscht jetzt bei einer Versicherung. | prog-1 mood+2 M+2
+> Ihm Schutz vor Ort bezahlen | c15
+~ 60 Er bleibt und arbeitet. | prog+1
+~ 40 Der Schutz wird gekauft, von der anderen Seite. | prog-2 S-3
+> Ihn bitten, noch ein halbes Jahr zu bleiben
+~ 50 Er bleibt. Er hasst uns ein wenig. | prog+2
+~ 50 Er geht ohne Visum über die Grenze. | prog-1
+
+# ce6 | Die Waffen sind auf dem Markt | @ | ch=stell d=6
+Gewehre, die wir unserer Seite in {L} geliefert haben, werden auf einem Markt in der Hauptstadt verkauft. Mit Seriennummer.
+! Ein Journalist kauft eines. | g-6 prog-1
+> Alle zurückkaufen | c25
+~ Ein ganzer Lastwagen voll. Die Händler fragen, wann die nächste Lieferung kommt. | g+2 prog-1
+> Die Seriennummern abschleifen lassen, künftig
+~ Künftig gehört jedes Gewehr niemandem. | g+1 S-2
+> Den Kommandanten zur Rede stellen | rM
+~ 55 Er erklärt, dass seine Männer seit vier Monaten keinen Lohn hatten. | prog+1 M+2
+~ 45 Er wechselt die Seite. | prog-2
+
+# ce7 | Die Waffenruhe | @ | ch=stell d=6
+Die Gegenseite in {L} bietet eine Waffenruhe an, für einen Monat, zum Fest. Unsere Seite ist gerade im Vorteil. Ein Monat würde ihn kosten.
+! Unsere Seite lehnt ab. Sie kämpft durch das Fest. | prog+1 mood-2 g-2
+> Annehmen | rL
+~ Ein Monat ohne Schüsse. Danach ist alles schwerer und alle leben noch. | prog-1 mood+3 @+5
+> Annehmen und aufrüsten | rM
+~ 60 Ein Monat, in dem wir liefern. | prog+3 g-3
+~ 40 Die andere Seite tut dasselbe. | M+1
+> Die Waffenruhe nutzen, um anzugreifen | rM a
+~ 50 Es gelingt. Niemand wird je wieder einer Waffenruhe trauen. | prog+4 g-8 mood-4
+~ 50 Sie hatten damit gerechnet. | prog-3 M-5
+
+# cf5 | Die Datei mit Namen | us | ch=leak d=5 u
+Im nächsten Paket der Veröffentlichung sollen Namen stehen, echte, von Menschen, die noch im Einsatz sind. Wir wissen nicht, welche. Wir wissen, wann: übermorgen.
+! Es erscheint. | g-10 spy-
+> Alle aus dem Einsatz holen | c30
+~ Zwanzig Leben werden abgebrochen. Übermorgen stehen nur alte Namen darin. | g+6 S-5
+> Die Übertragung stören | rS
+~ 55 Das Paket erscheint, verstümmelt. | g+5
+~ 45 Es erscheint auf einem Server, den wir nicht erreichen. | g-6
+> Einen Unterhändler schicken | rL
+~ 60 Man streicht die Namen. Man will dafür eine Pressekonferenz von uns. | g+4 L-2
+~ 40 Man hält den Unterhändler für eine Drohung. | g-5
+
+# cf6 | Die Zeugin | us | ch=leak d=6
+Eine junge Analystin meldet sich. Sie hat gesehen, wer die Daten mitgenommen hat. Sie will nur aussagen, wenn sie danach den Dienst verlassen darf, mit Rente.
+! Sie behält es für sich. | g-3
+> Ihre Bedingung annehmen | c10
+~ Ein Name, ein Datum, ein Stick in einer Jackentasche. | g+7 S+2
+> Ihr befehlen auszusagen | rS
+~ 50 Sie sagt aus, vor Zeugen, und kündigt danach trotzdem. | g+5 S-2
+~ 50 Sie sagt: Ich erinnere mich nicht. | g-2
+> Sie in Ruhe lassen
+~ Sie geht im Frühjahr und schreibt ein gutes Buch über Fische. | g-1
