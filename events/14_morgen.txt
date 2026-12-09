@@ -1,0 +1,311 @@
+# r01 | Der Fahrer der Botschafterin | ng | d=6
+Die Fahrerin unserer Botschafterin in Abuja hat drei Kinder und ein Angebot aus Moskau. Sie hat es uns erzählt, bevor sie es annahm. Sie fragt, was wir bieten.
+! Sie nimmt das andere Angebot. | ng-2 S-3 g-2
+> Mehr bieten | c10
+~ 70 Sie bleibt und fährt ab jetzt Umwege, die sie uns meldet. | S+3 ng+1
+~ 30 Sie nimmt beide. | g-3
+> Das Angebot annehmen lassen, für uns | rS
+~ 60 Moskau bekommt die Fahrtrouten, die wir schreiben. | S+5 ru-2
+~ 40 Moskau prüft nach. | S-3 spy-
+> Sie entlassen
+~ Sie fährt ab Montag für Moskau, mit all ihrem Wissen. | g-4 ng-1
+
+# r02 | Die Hochzeit des Generals | iq | d=6
+Ein irakischer General verheiratet seine Tochter. Eingeladen sind alle, die im Land etwas zu sagen haben, auch Iraner. Wer nicht kommt, gilt als Feind. Wer kommt, wird gesehen.
+! Unser Stuhl bleibt leer. | iq-4
+> Einen Diplomaten schicken, mit Geschenk | c10
+~ Das Geschenk ist zu groß und genau richtig. | iq+6
+> Einen Spitzel als Kellner | rS
+~ 65 Drei Iraner reden beim dritten Gang über Grenzen. | know.kavehpour S+3 iq+1
+~ 35 Der Brautvater kennt seine Kellner. | iq-6 spy-
+> Selbst hinfliegen | rL
+~ Zwei Stunden Tanz, eine Stunde Gespräch im Garten. | iq+9 L+2 g-2
+
+
+# r04 | Wasserstand | pa | d=6
+Der Kanal hat zu wenig Wasser, weil oberhalb ein Staudamm gefüllt wird. Der Damm gehört einer Firma aus Peking. Pym sagt, es sei Zufall. Er klingt nicht überzeugt.
+! Der Pegel fällt weiter. | pa-3 oil+3 cn+1
+> Den Damm kaufen | c45
+~ Das Wasser fließt wieder. Peking verdient gut am Verkauf. | pa+6 oil-2 cn+1
+> Die Füllung stoppen lassen | rL
+~ 60 Panama erlässt ein Gesetz an einem Tag. | pa+8 cn-4
+~ 40 Panama braucht Pekings Kredit. | pa-4
+> Den Damm untersuchen | rS
+~ Unter dem Damm liegt eine Station, die auf Schiffe hört. | know.liang S+4 pa+2
+
+# r05 | Die Insel der Rentner | cy | d=6
+Auf einer Insel vor Zypern lebt ein Dorf pensionierter Spione aller Länder, friedlich. Sie spielen Boule. Einer von ihnen ist gestorben, und sein Nachlass ist eine Kiste voller Tonbänder.
+! Die Kiste geht an den Meistbietenden. | g-3
+> Die Kiste kaufen | c18
+~ Dreißig Jahre Gespräche am Boule-Platz. Die meisten über Rücken und Enkel. Zwei nicht. | know.strugan know.penhall S+2
+> Die Rentner bitten, sie zu verbrennen
+~ Sie verbrennen sie am Strand und trinken darauf. Es ist eine schöne Feier. | g+4 S+2
+> Einen eigenen Rentner hinschicken | rS c8
+~ Er gewinnt beim Boule und erfährt mehr als von den Bändern. | S+5 spy+
+
+# r06 | Die Staatsanwältin von Bogotá | co | d=6
+Eine Staatsanwältin in Bogotá hat einen Kartellchef angeklagt, der für uns gearbeitet hat. Er wird im Prozess alles sagen, was er weiß. Er weiß viel über die neunziger Jahre.
+! Er sagt es. | g-9 co-4
+> Ihn vor dem Prozess herausholen | rM
+~ 55 Ein Hubschrauber, ein Gefängnisdach. Kolumbien ist wütend, und er schweigt. | co-9 g-4 M+3
+~ 45 Ein Hubschrauber, ein Gefängnisdach, zwei Tote. | co-12 g-11 M-4
+> Die Staatsanwältin unterstützen | rL
+~ Er sagt alles. Wir sagen, es sei lange her. Es ist lange her. | g-6 co+8 L+2 mood+1
+> Ihm etwas anbieten | c25 bl
+~ 60 Er erinnert sich nur noch an Kokain. | g-1 co-2
+~ 40 Er nimmt das Geld als Beweis mit in den Saal. | g-12
+
+# r07 | Ein falscher Arzt | pk | d=6
+In Pakistan hat ein Impfprogramm jahrelang Blutproben für uns gesammelt, um einen Mann zu finden. Seit das bekannt wurde, lassen Eltern ihre Kinder nicht mehr impfen. Jetzt gibt es Kinderlähmung in zwei Dörfern.
+! Die Krankheit breitet sich aus. | pk-6 mood-2 g-3
+> Öffentlich versprechen, nie wieder Impfungen zu benutzen | rL
+~ Es ist das erste Versprechen dieser Art. Einige Eltern glauben es. | pk+6 g+2 S-3
+> Impfstoff über eine Moschee verteilen | c15
+~ 65 Die Imame impfen selbst, vor allen. | pk+5 mood+1
+~ 35 Man fragt, wer die Moschee bezahlt hat. | pk-4 g-3
+> Nichts tun
+~ Es ist ein fernes Problem, bis es keins mehr ist. | pk-5 S+1
+
+# r08 | Die Vorlesung | de | d=6
+Albrecht Siebold hält an einer Universität eine Vorlesung über fremde Dienste in Deutschland. Er benutzt Beispiele. Eines davon kennt nur er und wir.
+! Ein Student schreibt mit. | g-4 de-2
+> Ihn vorher anrufen | rL
+~ Er ersetzt das Beispiel durch ein britisches. London ist irritiert. | de+3 gb-2 loy.siebold+5
+> Einen Studenten in die erste Reihe setzen | rS
+~ Der Student fragt nach. Siebold antwortet allgemeiner. | g+1 S+2
+> Die Vorlesung laufen lassen
+~ Niemand liest Mitschriften. Fast niemand. | g-2
+
+
+# r10 | Der Zug, der nicht hält | kz | d=5 u
+Ein Güterzug aus China fährt durch Kasachstan nach Westen, ohne zu halten, bewacht von Männern ohne Abzeichen. Kranich hat ihn gezählt: vierzig Waggons, drei davon beheizt.
+! Er erreicht seine Grenze. | cn+2 ru+2
+> Ihn stoppen lassen | rL
+~ 60 Astana hält ihn wegen eines Formfehlers. In den beheizten Waggons sind Menschen. Sie bitten um Asyl. | kz+6 cn-6 mood+1
+~ 40 Astana hält ihn nicht. | kz-3
+> Einen Sender anbringen | rS
+~ Wir sehen, wohin er fährt. Es ist ein Ort, den es nicht geben dürfte. | S+5 cn-2 know.shen
+> Die Strecke sabotieren | rM a
+~ 50 Er steht drei Wochen. Die Menschen in den beheizten Waggons werden befreit. | cn-8 kz+4 M+5 g-4
+~ 50 Er entgleist. | cn-10 kz-8 g-11 mood-4
+
+# r11 | Die vergessene Frau | ma | d=6
+In Rabat lebt die Witwe eines marokkanischen Offiziers, den wir 1990 fallen ließen. Sie hat sein Tagebuch und hat es dreißig Jahre lang niemandem gezeigt. Sie zeigt es jetzt einem Enkel, der Journalist werden will.
+! Er wird Journalist. | g-5 ma-3
+> Sie besuchen
+~ Sie will wissen, ob er für etwas gestorben ist. Du antwortest, und es ist sogar wahr. | g+3 ma+3
+> Dem Enkel eine Stelle bei einer Zeitung verschaffen, weit weg | c6
+~ Er schreibt über Wirtschaft in Montreal. Das Tagebuch liegt in seinem Koffer. | g+1
+> Das Tagebuch kaufen
+~ 50 Sie lacht, sehr lange. | g-3
+~ 50 Sie verlangt, dass wir es lesen. Danach gibt sie es uns. | S+3 g+2
+
+# r12 | Raketen im Weinberg | ge | d=6
+In einem georgischen Weinberg steht eine russische Raketenstellung aus den Achtzigern, vergessen und funktionsfähig. Der Winzer möchte sie loswerden. Moskau möchte sie zurück, wir möchten sie haben.
+! Moskau holt sie nachts. | ge-3 ru+2
+> Kaufen und abtransportieren | rM c20
+~ 65 Sie steht jetzt in einem Hangar in Ohio und wird bestaunt. | M+5 ru-4 ge+3
+~ 35 Auf halbem Weg stoppt eine russische Patrouille. | M-4 ru-6 ge-3
+> Tiflis übergeben | rL
+~ Tiflis hat ein Museum mehr. | ge+8 ru-2
+> Sprengen | rM
+~ Der Winzer bekommt neue Reben und einen tiefen Krater. | ge+3 M+2 g-2
+
+# r13 | Das falsche Erdbeben | ir | d=5 u
+In Iran hat die Erde gebebt, mitten in der Wüste, um drei Uhr nachts. Die Messstationen nennen es ein natürliches Beben. Unsere Analysten sind sich nicht so sicher.
+! Teheran schweigt. Die Welt rätselt. | ir+2 mood-3
+> Proben besorgen | rS c20
+~ 55 Es war natürlich. Unsere Analysten entschuldigen sich. | S+2 ir+1
+~ 45 Es war nicht natürlich. Es war ein Test. | e+5 ir-6 M+3 mood-4
+> Öffentlich behaupten, es sei ein Test gewesen | rL
+~ 50 Teheran muss beweisen, dass es keiner war. Das dauert. | ir-5 e+3
+~ 50 Teheran lädt Journalisten an den Krater ein. Es ist ein natürlicher Krater. | e-5 L-3
+> Abwarten
+~ Manches klärt sich, wenn man es lässt. | S+1
+
+# r14 | Das Duell der Anwälte | us | p=whitlock d=6
+Dana Whitlock wird verklagt, von einer Firma, die zur Hälfte uns gehört. Ihr Anwalt hat herausgefunden, wem die andere Hälfte gehört. Es ist Crewe.
+! Der Prozess beginnt. Die Eigentümer werden genannt. | g-6 loy.crewe-10
+> Die Klage zurückziehen
+~ Whitlock gewinnt, ohne dass ein Gericht entscheiden musste. Sie ist enttäuscht. | g+2 loy.whitlock+5
+> Crewe vorschieben | rS
+~ 65 Der Prozess handelt nur noch von ihm. | loy.crewe-20 g+1
+~ 35 Crewe zeigt auf uns. | g-8 loy.crewe-25
+> Vergleich anbieten | c20
+~ Whitlock nimmt das Geld und spendet es einer Journalistenschule. | g+1 loy.whitlock+8
+
+# r15 | Die Ministerin trägt eine Wanze | de | no=gov_H d=6
+Bei einer Sicherheitsprüfung in Berlin wurde an der Jacke einer Ministerin ein Sender gefunden. Er ist von uns. Er war ein Geschenk für jemand anderen und ist bei ihr gelandet.
+! Berlin bestellt den Botschafter ein. | de-9 g-6
+> Zugeben und entschuldigen | rL
+~ Berlin ist empört und dann froh, dass jemand ehrlich ist. | de-3 g-2 L+2
+> Moskau beschuldigen | rS
+~ 55 Der Sender ist billig genug, um russisch zu sein. | ru-4 de+2
+~ 45 Siebold kennt die Seriennummer. | de-12 g-8 loy.siebold-15
+> Schweigen
+~ In Berlin weiß jeder, dass es Schweigen ist. | de-6
+
+# r16 | Der Weg nach Hause | et | p=tessema d=6
+Ein Konvoi mit dreihundert Flüchtlingen will heim nach Äthiopien. Der Weg führt durch ein Gebiet, das wir gestern an eine Miliz verloren haben. Selam Tessema bittet uns um eine Nacht ohne Schüsse.
+! Der Konvoi fährt ohne Schutz. | et-6 mood-2
+> Die Miliz bezahlen | c15 bl
+~ 70 Eine Nacht ohne Schüsse. Die Miliz merkt sich den Preis. | et+7 loy.tessema+15 g-2
+~ 30 Sie nehmen das Geld und den Konvoi. | et-8 mood-3
+> Den Konvoi begleiten | rM
+~ 65 Dreihundert kommen an. Unsere Fahrzeuge sind voller Kinder. | et+9 M+4 mood+2
+~ 35 Ein Hinterhalt. | et-3 M-6
+> Den Weg zurückerobern, heute Nacht | rM a
+~ 55 Die Straße ist frei. | et+5 M+5
+~ 45 Die Flüchtlinge geraten zwischen die Fronten. | et-12 g-8 mood-4
+
+# r17 | Der Vertrag mit dem Teufel | ru | p=perelyg d=6
+Maxim Perelyg will überlaufen. Er bietet sein Vermögen, seine Kontakte und den Chemiker in Belgrad. Er verlangt Straffreiheit für alles, was er getan hat. Die Liste ist lang.
+! Er versucht es bei den Briten. | gb+2 ru-1
+> Annehmen | rL
+~ 60 Er bringt alles mit. Einiges davon war in Menschen. | know.perelyg know.perelyg ru-6 e+6 g-4 arr.perelyg
+~ 40 Moskau erfährt es, ehe er im Flugzeug sitzt. | dead.perelyg ru-4
+> Annehmen, nur teilweise
+~ Er nimmt es hin. Er wird nie wissen, welche Hälfte wir einhalten. | know.perelyg ru-4 arr.perelyg
+> Ablehnen und Moskau davon erzählen | rS
+~ Man bedankt sich förmlich. Perelyg erlebt das Frühjahr nicht. | ru+6 dead.perelyg S-3
+
+# r18 | Wahlplakat | br | d=6
+In Brasilien hängt auf jedem Wahlplakat einer Partei dasselbe Foto: unser Botschafter, wie er einem Kandidaten die Hand schüttelt. Es ist echt. Es ist vier Jahre alt. Er schüttelt jedem die Hand.
+! Der Kandidat verliert. | br-4
+> Mit allen Kandidaten fotografieren lassen | rL
+~ Nach einer Woche hängt er auf allen Plakaten. Das Foto bedeutet nichts mehr. | br+4 L+2
+> Den Botschafter abberufen
+~ Ein guter Mann geht. Das Foto bleibt. | br-2 L-2
+> Die Plakate überkleben lassen | c8
+~ 50 Über Nacht ist der Botschafter verschwunden. | br+2
+~ 50 Man filmt die Plakatkleber. | br-6 g-4
+
+# r19 | Die Bergsteigerin | pk | d=6
+Eine Bergsteigerin hat am Siachen-Gletscher die Leiche eines unserer Soldaten gefunden, gefroren seit neunzehn Jahren. Offiziell waren wir dort nie. Sie hat ein Foto.
+! Das Foto erscheint. | g-6 pk-3 in-3
+> Den Soldaten heimholen, offen | rM
+~ Er wird begraben, mit Fahne und einem Satz, den man lange vermieden hat. | M+6 g-4 pk-2 in-2
+> Sie bitten, das Foto zu löschen
+~ 60 Sie löscht es und fragt nach seinem Namen. | g+2
+~ 40 Sie löscht es, nachdem sie es geschickt hat. | g-6
+> Behaupten, es sei ein Kletterer aus den Achtzigern | rS
+~ 55 Niemand widerspricht. | g+2 M-4
+~ 45 Seine Erkennungsmarke liegt daneben. | g-8 M-5
+
+# r20 | Ein Platz im Rat | us | p=ellery d=6
+Graham Ellery bietet an, dich in den Aufsichtsrat von Meridian zu holen, für die Zeit nach deinem Dienst. Es wäre ein sehr bequemes Leben. Er erwähnt es beiläufig, kurz vor einer wichtigen Abstimmung.
+! Er fragt nicht noch einmal. Er merkt es sich. | loy.ellery-8
+> Annehmen, später
+~ Es ist nur eine Möglichkeit. Ab jetzt denkt man bei Meridian anders an dich. | loy.ellery+25 g-3 L-2
+> Ablehnen
+~ Er lächelt. Er hat noch nie erlebt, dass jemand ablehnt. | loy.ellery-15 L+3
+> Das Angebot melden | rL
+~ Calloway hört gern zu. Ellery nicht. | loy.calloway+15 loy.ellery-25 g+3
+
+# r21 | Die letzte Frage | us | d=6
+Ein sterbender Senator lädt dich zu sich ein. Er war vierzig Jahre im Geheimdienstausschuss. Er hat eine einzige Frage, die er nie stellen durfte. Er stellt sie jetzt: War es das wert?
+! Er stirbt, bevor du kommst. | L-1
+> Ehrlich antworten
+~ Ihr redet eine Stunde. Am Ende hält er deine Hand. | S+3 M+3 L+2
+> Ja sagen
+~ Er nickt und schließt die Augen. Du fährst lange nicht los. | L+3
+> Fragen, was er denkt
+~ Er sagt: Manchmal. Er sagt es dreimal. | S+2 g+2
+
+# r22 | Der Wettbewerb | jp | d=6
+Ein japanisches Unternehmen schreibt einen Preis aus: eine Million für jeden, der ihr neues System knackt. Ein junger Mann aus unserem Dienst hat es in einer Nacht geschafft, privat. Er will den Preis.
+! Er reicht ein, unter eigenem Namen. | g-5 jp-2
+> Ihn lassen
+~ Er wird berühmt. Unser Name fällt nirgends. Fast nirgends. | g-2 jp+3 S+3
+> Die Lücke behalten | rS
+~ Wir hören in Tokio mit. Er bekommt eine Beförderung statt der Million. | S+6 jp-2 g-2
+> Die Lücke Tokio melden | rL
+~ Tokio ist dankbar und tauscht alle Schlösser aus, auch die, die wir kannten. | jp+8 S-4
+
+# r23 | Die Rede in Kairo | eg | d=6
+Unser Präsident soll in Kairo eine Rede über Freiheit halten. Im Saal sitzen Generäle, die wir bezahlen. Draußen stehen Studenten, die verhaftet werden, sobald er abfliegt.
+! Er hält die Rede. Die Studenten werden verhaftet. | eg-4 mood-3
+> Die Studenten vorher freikaufen | c20
+~ 65 Sie hören die Rede draußen, frei. Einer weint. | eg+4 mood+3
+~ 35 Man verhaftet andere Studenten. | eg-3
+> Die Rede umschreiben | rL
+~ Sie wird kürzer und vorsichtiger. Die Generäle klatschen. | eg+5 mood-2
+> Die Rede absagen
+~ Kairo ist gekränkt. Die Studenten sind verwirrt. | eg-6 L-2
+
+# r24 | Das Schachbrett von Teheran | ir | p=sohrabian d=6
+Leila Sohrabian lässt über einen Mittelsmann einen Plan vorschlagen: einen Tausch von Gefangenen, Geld und Wahrheit, alles an einem Tag. Wenn es gelingt, wird ihr Land weniger feindlich. Wenn nicht, wird sie gehängt.
+! Der Plan stirbt mit ihrem Mittelsmann. | ir-3 arr.sohrabian
+> Mitmachen | rL c30
+~ 55 Neun Gefangene, ein Flughafen, ein Händedruck. | ir+14 L+5 mood+2 loy.sohrabian+20
+~ 45 Ein General erfährt davon. | ir-8 arr.sohrabian
+> Mitmachen und mitschneiden | rS
+~ 60 Wir wissen jetzt, wer in Teheran verhandeln will. | ir+8 know.kavehpour know.sohrabian
+~ 40 Sie merkt es, und der Tausch platzt. | ir-6 loy.sohrabian-20
+> Ablehnen
+~ Sie versucht es mit Paris. Paris hat Glück. | ir-2 fr+3
+
+# r25 | Die Abschiedsfeier | us | d=6
+Dein Stellvertreter geht in Pension. Bei seiner Feier hält er eine Rede, die zu ehrlich ist. Sie ist nicht öffentlich, aber vierzig Telefone haben Mikrofone.
+! Ein Ausschnitt landet im Netz. | g-6
+> Die Rede vorher lesen
+~ Er streicht einen Absatz. Er ist dir dankbar, glaubt man. | g+2 S-1
+> Die Telefone einsammeln lassen | rS
+~ 70 Vierzig Menschen geben ihr Telefon ab und sind gekränkt. | g+3 S-3
+~ 30 Einer hatte zwei. | g-5
+> Ihn reden lassen und zuhören
+~ Es ist eine gute Rede. Er hat recht mit fast allem. | S+4 M+4 g-2
+
+# r26 | Das Lager im Norden | cn | after=150 d=6
+Satellitenbilder zeigen ein neues Lager im Norden Chinas. Zäune nach innen, Wachtürme, lange Reihen. Wir könnten die Bilder veröffentlichen. Dann wüsste Peking, wie genau wir hinsehen.
+! Die Bilder bleiben in der Schublade. | S+1 mood-1
+> Veröffentlichen | rL
+~ Die Welt sieht hin, eine Woche lang. Peking baut eine Decke über die Türme. | cn-8 e+3 S-3 mood-1
+> Über einen Journalisten veröffentlichen | rS
+~ 65 Die Welt sieht hin. Niemand fragt, woher. | cn-6 e+2 S+1
+~ 35 Peking fragt, woher. | cn-6 S-4
+> Für Verhandlungen aufheben
+~ Man wird sie einmal benutzen, für etwas anderes. | e+2 S+2
+
+# r27 | Der Funker | gb | d=6
+Ein alter Funker in Schottland empfängt seit drei Wochen ein Signal aus dem Nordmeer, auf einer Frequenz, die seit 1991 tot ist. Es ist ein Notruf. Er ist in Russisch.
+! Er ruft die Küstenwache. Die findet nichts. | ru+1
+> Ein Schiff schicken | rM c15
+~ 55 Ein altes U-Boot, auf Grund, die Besatzung längst tot. Das Funkgerät hatte eine Batterie. | M+3 ru+2 e+2
+~ 45 Es ist eine Boje, die Moskau ausgelegt hat, um zu sehen, wer kommt. | M-3 ru-2
+> Moskau informieren | rL
+~ Moskau dankt und schickt selbst ein Schiff. Am Ende gibt es eine Beerdigung. | ru+6
+> Den Funker anwerben
+~ Er hört jetzt für uns. Er hört sehr gut. | S+3 gb+1
+
+# r28 | Der Bürgermeister von Lagos | ng | d=6
+Der Bürgermeister von Lagos will Präsident werden. Er hat die Stadt ehrlich regiert, was ihn gefährlich macht. Er fragt uns, ob wir ihm helfen oder ihm nur nicht schaden.
+! Er geht ohne Antwort in den Wahlkampf. | ng-2
+> Helfen | c30
+~ 55 Er wird gewählt und hält uns auf Abstand. Das hatten wir verdient. | ng+8
+~ 45 Unsere Hilfe wird bekannt. Sie schadet ihm. | ng-5 g-3
+> Nicht schaden
+~ Er schätzt die Ehrlichkeit. Er wird sie nicht vergessen. | ng+5
+> Den General warnen | rM
+~ Akintola sorgt dafür, dass er nicht kandidiert. | ng-3 loy.akintola+10 mood-1
+
+# r29 | Wer hat das Licht ausgemacht | us | d=5 u
+In der Hälfte von Texas ist der Strom ausgefallen. Es war ein Angriff. Unsere Analysten haben vier Verdächtige. Der Präsident will in einer Stunde einen Namen nennen.
+! Er nennt den, den er schon immer meinte. | mood-3 L-3
+> Den wahrscheinlichsten nennen: Moskau | rS
+~ 65 Es war Moskau. | ru-6 L+5
+~ 35 Es war ein Teenager aus Florida. | ru-6 L-8 g-5
+> Um mehr Zeit bitten | rL
+~ Er gibt dir einen Tag. Es war ein Teenager aus Florida. | L+4 g+3
+> Gegenschlag vorbereiten, ohne Namen | rM
+~ Man legt den Finger auf den Knopf und wartet. Das beruhigt niemanden. | M+3 mood-2
+
+# r30 | Das letzte Wort | us | after=300 d=7
+Ein Buch über deinen Dienst ist erschienen, geschrieben von einem Historiker, der alles öffentlich Zugängliche gelesen hat. Es ist zu achtzig Prozent richtig. Man fragt dich, ob du ein Nachwort schreiben möchtest.
+! Das Buch erscheint ohne dich. | g-3
+> Das Nachwort schreiben
+~ Zwei Seiten. Du korrigierst nichts. Du schreibst nur, warum. | g-1 mood+3 S+2 L+2
+> Die falschen zwanzig Prozent korrigieren lassen | rS
+~ Jetzt ist es zu achtzig Prozent richtig, aber andere achtzig. | g+4
+> Nichts dazu sagen
+~ Es wird ein Standardwerk. Die Fußnote über dich ist kurz. | g+1
