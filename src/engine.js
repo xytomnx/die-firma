@@ -100,7 +100,7 @@ export function actWhy(S,p,id,tg){const a=ACTS[id];if(!a)return'Unbekannte Aktio
  if(S.inq&&a.st>=3)return'Während der Untersuchung gesperrt';
  if(S.run.length>=slots(S))return'Alle Plätze belegt';
  if((a.bl?S.b+S.s:S.b)<a.c)return'Zu wenig Geld';
- if(tg){if(a.t==='p'){const x=S.pe[tg];if(!x)return'Unbekannt';if(x.st==='tot'||x.st==='aus dem Spiel'||x.st==='verschwunden')return'Nicht mehr erreichbar';if(id==='watch'&&x.know.length>=PERSONS[tg][6].length)return knows(S,tg,p.id).length<x.know.length?'Ein anderer weiß es':'Alles bekannt';if(id==='black'&&!knows(S,tg,p.id).length)return'Kein Material';if(id==='black'&&x.st==='erpresst')return'Bereits erpresst';if(id==='bribe'&&x.st==='gekauft')return'Bereits gekauft'}
+ if(tg){if(a.t==='p'){const x=S.pe[tg];if(!x)return'Unbekannt';if(x.st==='tot'||x.st==='aus dem Spiel'||x.st==='verschwunden')return'Nicht mehr erreichbar';if(id==='watch'&&x.know.length>=PERSONS[tg][6].length)return knows(S,tg,p.id).length<x.know.length?'Ein anderer weiß es':'Alles bekannt';if(id==='black'&&!knows(S,tg,p.id).length)return'Kein Material';if(id==='black'&&x.st==='erpresst'&&x.loy>=50)return'Bereits erpresst';if(id==='bribe'&&x.st==='gekauft'&&x.loy>=50)return'Bereits gekauft'}
   else{if(!LANDS[tg])return'Unbekannt';if(tg==='us'&&!['press','tap','front','dipl'].includes(id))return'Nicht im eigenen Land';if(id==='recruit'&&S.spies.length>=spyCap(S))return'Spitzelnetz voll';if(id==='front'&&nl(S,tg).f>=5)return'Voll ausgebaut';if(RIVACT.includes(id)&&!rvTop(S,tg))return'Kein fremdes Netz bekannt'}
   if(S.run.some(r=>r.a===id&&r.tg===tg))return'Läuft bereits';if(S.appr.some(x=>x.st==='wait'&&x.k==='act'&&x.a===id&&x.tg===tg))return'Wartet auf Freigabe'}
  return''}
@@ -126,11 +126,11 @@ function finish(S,r){const sn=snap(S),a=ACTS[r.a],win=rnd(S)*100<chance(S,r),lan
   case'smear':A(p.loy<40?Math.min(6,p.pw):-4);p.pw=Math.max(0,p.pw-5);f.g=-1;break;case'front':nl(S,r.tg).f=Math.min(5,nl(S,r.tg).f+1);break;case'hunt':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-ri(S,1,2));ex=`${RIV[k][0]} verliert in ${LANDS[land][0]} an Boden.`;f.g=-1;break}case'expel':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-1);A(-1);ex=`${RIV[k][0]} muss Leute abziehen.`;break}case'hit':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-3);f.g=-4;f.at={[land]:-2,[k]:-5};ex=`Der Stützpunkt von ${RIV[k][0]} existiert nicht mehr.`;break}
   case'tap':{let n=0;for(const k in PERSONS)if(PERSONS[k][2]===land&&n<3){const x=reveal(S,k,null,'S');if(x){n++;ex+=(ex?' ':'')+pName(k)+': '+x}}ex=ex||'Viel Rauschen, ein paar Namen.';f.g=-1;break}
   case'press':f.g=8;break;case'train':A(8);f.M=3;S.fl['train_'+land]=S.t;break;case'elect':A(21);f.g=-5;f.e=2;if(land==='de'&&S.ch.id==='de'&&S.ch.back)f.pt={[S.ch.back]:6};break;
-  case'strike':A(low?9:-6);f.mood=-1;if(OIL.includes(land))f.oil=3;break;case'curr':A(low?13:-12);f.e=1;f.g=-2;break;case'sabo':A(low?7:-8);f.oil=6;f.g=-5;f.M=2;break;
+  case'strike':A(low?9:-6);f.mood=-1;if(OILY.includes(land))f.oil=7;break;case'curr':A(low?13:-12);f.e=1;f.g=-2;break;case'sabo':A(low?7:-8);f.oil=OILY.includes(land)?10:4;f.g=-5;f.M=2;break;
   case'kidnap':p.st='verschwunden';while(reveal(S,r.tg));A(p.loy<40?p.pw-2:-p.pw);f.g=-6;break;case'arm':A(low?12:-10);f.g=-5;S.fl['rebels_'+land]=S.t;break;
   case'kill':p.st='tot';A(p.loy<40?p.pw+2:-p.pw);f.g=-8;break;
   case'coup':S.at[land]=Math.max(S.at[land],80);for(const k in PERSONS)if(PERSONS[k][2]===land&&S.pe[k].loy<40&&!S.pe[k].st)S.pe[k].st='aus dem Spiel';f.g=-12;f.e=8;f.M=6;break;
-  case'crisis':A(low?10:4);f.mood=-4;f.g=-7;S.fl['crisis_'+land]=S.t;break;case'raid':A(low?13:-25);f.g=-3;f.mood=-5;f.oil=8;f.M=5;f.L=-6;f.e=3;break;
+  case'crisis':A(low?10:4);f.mood=-4;if(OILY.includes(land))f.oil=6;f.g=-7;S.fl['crisis_'+land]=S.t;break;case'raid':A(low?13:-25);f.g=-3;f.mood=-5;f.oil=8;f.M=5;f.L=-6;f.e=3;break;
   case'war':S.at[land]=Math.max(S.at[land],70);f.oil=15;f.mood=-12;f.b=-40;f.g=-10;f.e=10;f.L=-10;break}
   if(S.ch.id==='de'&&land==='de'&&p&&['smear','gossip','kidnap','kill'].includes(r.a)){const k={hallgart:'H',vossberg:'B',wendland:'S',osterkam:'K'}[r.tg];if(k)f.pt={[k]:r.a==='smear'?-4:r.a==='gossip'?-2:-7}}
   if(S.ch.gen&&S.ch.g==='prog'){const c=CHAPS.find(c=>c.id===S.ch.id);if(c.acts.includes(r.a)&&(!c.at||land===S.ch.land))S.ch.prog++}
@@ -181,12 +181,13 @@ function month(S){const d=new Date(S.t),k=d.getUTCFullYear()+'-'+d.getUTCMonth()
  const fi=S.firms.length*(6+S.up.shell*3),lo=Object.keys(S.at).filter(l=>l!=='us'&&S.at[l]>=82).slice(0,8).length*5;if(fi+lo){S.s+=fi+lo;led(S,'Tarnfirmen und Partner',fi+lo,'s')}
  const up=S.spies.length*2+Object.values(S.up).reduce((a,b)=>a+b,0)*2;S.b-=up;led(S,'Laufende Kosten',-up,'b');
  S.g=cl(S.g+(S.fl.inqend>S.t-90*DAY?9:4));if(S.s>80)S.g=cl(S.g-Math.min(8,(S.s-80)/25)*(1-.2*S.up.shell));
- for(const k of['L','M','S'])S[k]=cl(S[k]+(S[k]<55?1:S[k]>70?-1:0));S.oil+=Math.round((75-S.oil)*.15);if(S.oil>110)S.mood=cl(S.mood-2);S.mood=cl(S.mood+(S.mood<50?1:0));
+ for(const k of['L','M','S'])S[k]=cl(S[k]+(S[k]<55?1:S[k]>70?-1:0));S.oil+=Math.round((75-S.oil)*.08);if(S.oil>110)S.mood=cl(S.mood-2);S.mood=cl(S.mood+(S.mood<50?1:0));
  for(const l in S.at){const b=LANDS[l][4];if(S.ch.id==='oil'&&OIL.includes(l))S.at[l]=cl(S.at[l]-2);else if(S.at[l]>b+2)S.at[l]-=1;else if(S.at[l]<b-2)S.at[l]+=1}
  for(const l in S.hot)if((S.hot[l]-=1)<=0)delete S.hot[l];
  if(S.ch.id==='de')for(const k in S.ch.pt)S.ch.pt[k]=cl(S.ch.pt[k]+ri(S,-2,2),3,60);
  for(const s of[...S.spies]){s.loy=cl(s.loy+ri(S,-3,2)+S.up.net);if(s.loy<20&&rnd(S)<.5){loseSpy(S,s);S.g=cl(S.g-6);log(S,`${s.n} hat die Seiten gewechselt.`,'!')}}
- netMonth(S);
+ netMonth(S);{const fr=Object.keys(S.at).filter(l=>l!=='us'&&S.at[l]>=75).length,nt=Object.values(S.net||{}).reduce((a,n)=>a+n.i+n.w+n.f+n.u,0),gain=(fr>=3?1:0)+(fr>=6?1:0)+(nt>=15?1:0)+(nt>=35?1:0);if(gain){S.e=cl(S.e+gain);log(S,`Einfluss steigt um ${gain}: verlässliche Partner und starke Netze zahlen sich aus.`,'+')}}
+ pressMonth(S);
  for(const p of S.players)if(p.cy<d.getUTCFullYear()){p.cy=d.getUTCFullYear();p.codes=Math.max(3,p.codes)}}
 function inquiry(S){if(!S.inq&&S.g<=0){S.inq={end:S.t+30*DAY,h:0};S.g=5;S.L=cl(S.L-15);S.speed=Math.min(1,S.speed);log(S,'Es ist öffentlich. Der Senat setzt einen Untersuchungsausschuss ein. Schwere Operationen sind gesperrt, das Budget ist halbiert.','K');[4,13,22].forEach((d,i)=>S.q.push({t:S.t+d*DAY,ev:'inq'+(i+1)}))}
  if(S.inq&&S.t>=S.inq.end){S.inq=null;S.g=Math.max(40,S.g);S.fl.inqend=S.t;log(S,'Der Untersuchungsausschuss legt seinen Bericht vor. Der Dienst besteht weiter.','K')}}
@@ -298,7 +299,15 @@ function krm(S,p,x,how){(S.krm||=[]).push({id:nid(S),t:S.t,p,x,how:how||''});if(
 export function kreis(S){if(!S.kr){S.kr={};for(const p in PAT){S.kr[p]={f:55,o:null}}S.kr.next=S.t}
  if(S.t>=S.kr.next){S.kr.next=S.t+DAY;for(const p in PAT){const k=S.kr[p];if(!k.o){if(rnd(S)<.25||S.t-T0<3*DAY)newOrd(S,p);continue}
   if(!k.o.rem&&k.o.end-S.t<12*DAY&&!ordDone(S,k.o)){k.o.rem=1;krm(S,p,`Erinnerung: ${k.o.x} Noch ${Math.max(1,Math.round((k.o.end-S.t)/DAY))} Tage. Stand: ${ordProg(S,k.o)}.`)}
-  if(ordDone(S,k.o)){k.f=cl(k.f+15);S.b+=35;led(S,'Zuwendung: '+PAT[p][0],35,'b');log(S,`${PAT[p][0]} ist zufrieden. ${k.o.x.replace(/\.$/,'')}: erledigt. 35 Mio. $ fließen.`,'+');krm(S,p,pick(S,['Gut gemacht. Das Geld ist unterwegs.','Erledigt, wie besprochen. Wir vergessen das nicht.','Sauber. 35 Millionen sind überwiesen.']));k.o=null;for(const pl of S.players)xp(S,pl.id,8)}
+  if(ordDone(S,k.o)){k.f=cl(k.f+15);S.b+=35;S.e=cl(S.e+3);led(S,'Zuwendung: '+PAT[p][0],35,'b');log(S,`${PAT[p][0]} ist zufrieden. ${k.o.x.replace(/\.$/,'')}: erledigt. 35 Mio. $ fließen.`,'+');krm(S,p,pick(S,['Gut gemacht. Das Geld ist unterwegs.','Erledigt, wie besprochen. Wir vergessen das nicht.','Sauber. 35 Millionen sind überwiesen.']));k.o=null;for(const pl of S.players)xp(S,pl.id,8)}
   else if(S.t>=k.o.end){k.f=cl(k.f-12);log(S,`${PAT[p][0]} ist unzufrieden. Der Auftrag ist verfehlt.`,'!');krm(S,p,k.f<25?'Das war das letzte Mal, dass wir freundlich fragen. Ihr werdet die Folgen spüren.':pick(S,['Enttäuschend. Wir hatten mehr erwartet.','Die Frist ist vorbei. Wir merken uns das.','Andere Dienste sind zuverlässiger. Denkt darüber nach.']));k.o=null;
    if(k.f<25&&!(k.pun>S.t-120*DAY)){k.pun=S.t;const r=ri(S,0,2);if(r===0){S.b-=40;led(S,'Kürzung durch '+PAT[p][0],-40,'b');log(S,`${PAT[p][0]} lässt das Budget kürzen. Ein Anruf im Kongress genügte.`,'!')}else if(r===1){S.g=cl(S.g-10);log(S,`Eine Zeitung erhält Unterlagen über uns. Der Absender ist ${PAT[p][0]} nahe.`,'!')}else{S.e=cl(S.e-5);log(S,`${PAT[p][0]} arbeitet ab jetzt lieber mit anderen Diensten.`,'!')}}
    if(Object.keys(PAT).filter(q=>S.kr[q].f<=0).length>=2){for(const q in PAT)S.kr[q].f=40;S.L=cl(S.L-20);S.M=cl(S.M-20);S.S=cl(S.S-20);S.e=cl(S.e-10);log(S,'Der Kreis hat das Vertrauen in eure Führung verloren. Die Abteilungsleiter werden öffentlich gedemütigt und bleiben nur, weil niemand sonst den Dienst kennt. Beim nächsten Mal nicht.','K')}}}}}
+
+const OILY=['ve','ir','iq','ng','kz','sa','ae'];
+// Erpresste und gekaufte Personen arbeiten für uns
+function pressMonth(S){for(const k in S.pe){const x=S.pe[k];if(x.st!=='erpresst'&&x.st!=='gekauft')continue;const l=PERSONS[k][2];
+ S.at[l]=cl(S.at[l]+Math.max(1,Math.round(x.pw/4)));
+ if(rnd(S)<.3){const o=Object.keys(PERSONS).filter(q=>q!==k&&PERSONS[q][2]===l&&!S.pe[q].st);if(o.length){const q=pick(S,o),t=reveal(S,q,null,x.st==='erpresst'?'S':'L');if(t)log(S,`${pName(k)} liefert uns etwas über ${pName(q)}.`,'+')}}
+ x.loy=cl(x.loy-(x.st==='erpresst'?5:3));
+ if(x.loy<25&&rnd(S)<.5){const was=x.st;x.st='';x.loy=cl(x.loy-15);if(was==='erpresst'){S.g=cl(S.g-5);log(S,`${pName(k)} hat sich aus der Erpressung befreit und einen Anwalt eingeschaltet.`,'!')}else log(S,`${pName(k)} nimmt kein Geld mehr von uns.`,'!')}}}

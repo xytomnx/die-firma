@@ -8,6 +8,7 @@ with P() as p:
         g.goto('http://localhost:8123/');g.wait_for_timeout(500);g.screenshot(path=f'test-out/{k}0.png')
         g.click('text=Allein');g.wait_for_timeout(500);g.screenshot(path=f'test-out/{k}1.png');g.click('text=Verstanden')
         g.click('[data-a="speed:4"]');g.wait_for_timeout(2500)
+        [g.click('.dlg .btn') for _ in range(3) if g.locator('.dlg .btn').count()]
         g.click('[data-a="speed:0"]');g.wait_for_timeout(300)
         for s in ['.dlg .btn']:
             if g.locator(s).count(): g.click(s)
