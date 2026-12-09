@@ -197,7 +197,7 @@ function step(S){// alles Fällige zum Zeitpunkt S.t
  for(const v of S.evs.filter(v=>v.end<=S.t)){if(S.appr.some(a=>a.k==='opt'&&a.e===v.id&&a.st==='wait')&&S.t<v.end+10*DAY)continue;const e=EV[v.id];S.evs=S.evs.filter(x=>x!==v);for(const a of S.appr)if(a.k==='opt'&&a.e===v.id)a.st='done';const l=evl(v);log(S,sub(`${e.n}: Frist verstrichen. ${e.idle.x}`,l,v.p),'!');apply(S,fp(e.idle.f,v.p),null,l)}
  for(const a of S.appr)if(a.to==='stab'&&a.st==='wait'&&S.t>=a.due){if(rnd(S)<.88){const w=grant(S,a,'stab');if(w)a.st='no'}else{a.st='no';log(S,'Der Stab lehnt die Freigabe ab.')}}
  S.appr=S.appr.filter(a=>a.st!=='done'&&!(a.st==='no'&&a.t<S.t-20*DAY));
- if(S.t>=S.nextEv)spawn(S);month(S);inquiry(S);if(S.t>=S.ch.end)endChapter(S);checkSecrets(S)}
+ if(S.t>=S.nextEv)spawn(S);kreis(S);month(S);inquiry(S);if(S.t>=S.ch.end)endChapter(S);checkSecrets(S)}
 export const onlineIds=(S,now)=>S.players.filter(p=>now-p.seen<ONLINE).map(p=>p.id);
 export function tick(S,now){ensure(S);S.seq=(S.seq||0)+1;const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
  if(now-S.last>ONLINE)S.last=now;let dt=cl(now-S.last,0,15e3);S.last=now;if(!on.length)return;
@@ -232,7 +232,7 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
 // Was ein Spieler sehen darf
 export function view(S,pid,now){ensure(S);const me=P(S,pid),on=onlineIds(S,now);
  return{code:S.code,seq:S.seq||0,t:S.t,speed:S.speed,v5:S.v5,b:Math.round(S.b),s:Math.round(S.s),e:Math.round(S.e),g:Math.round(S.g),st:{L:S.L,M:S.M,S:S.S},oil:S.oil,
- at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),cls:Object.fromEntries(Object.entries(x.cls||{}).filter(([i])=>knows(S,k,pid).includes(+i))),lock:Object.keys(x.cls||{}).filter(i=>!knows(S,k,pid).includes(+i)).map(i=>x.cls[i]),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),spies:S.spies,firms:S.firms,intel:(S.intel||[]).filter(x=>x.sh||me.roles.includes(x.role)||S.players.length<2).slice(-40),net:S.net||{},bld:S.bld||[],rv:rvView(S,S.players.length>1?me:null),up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
+ at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),cls:Object.fromEntries(Object.entries(x.cls||{}).filter(([i])=>knows(S,k,pid).includes(+i))),lock:Object.keys(x.cls||{}).filter(i=>!knows(S,k,pid).includes(+i)).map(i=>x.cls[i]),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),kr:S.kr?Object.fromEntries(Object.keys(PAT).map(p=>[p,{f:S.kr[p].f,o:S.kr[p].o&&{x:S.kr[p].o.x,end:S.kr[p].o.end,pr:ordProg(S,S.kr[p].o)}}])):null,spies:S.spies,firms:S.firms,intel:(S.intel||[]).filter(x=>x.sh||me.roles.includes(x.role)||S.players.length<2).slice(-40),net:S.net||{},bld:S.bld||[],rv:rvView(S,S.players.length>1?me:null),up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
  msg:S.msg.filter(m=>!m.to||m.to===pid||m.by===pid),led:S.led.slice(-50),log:S.log.slice(-90),ch:{land:S.ch.land,n:S.ch.n,k:S.ch.k,start:S.ch.start,end:S.ch.end,pr:chapterProg(S)},hist:S.hist||[],inq:S.inq,fl:S.fl,resl:S.resl||[],
  players:S.players.map(p=>({id:p.id,name:p.name,roles:p.roles,rank:rankOf(p),on:on.includes(p.id)})),
  me:{id:pid,name:me.name,roles:me.roles,rank:rankOf(me),xp:me.xp,codes:me.codes,sec:secOf(me)?{x:secOf(me)[0],n:Math.round(secProg(S,me)),of:secOf(me)[3]}:null,secDone:me.secDone,secMsg:me.secMsg||0,tap:me.tap}}}
@@ -277,3 +277,24 @@ function rvView(S,me){const R=rvInit(S),o={},rs=me?me.roles:['L','M','S'];for(co
 function intel(S,role,cl,l,x){(S.intel||=[]).push({id:nid(S),t:S.t,role,cl,l,x,sh:0});if(S.intel.length>60)S.intel.shift()}
 export function ensure(S){for(const k in PERSONS)if(!S.pe[k]){const p=PERSONS[k];S.pe[k]={loy:p[3],pw:p[4],know:[],st:''}}S.intel||=[]}
 export const ROLEN={L:'Leitung',M:'Militär',S:'Spionage'};
+
+// ---------- Der Kreis: Auftraggeber ----------
+export const PAT={oil:['Meridian','Öl','Will hohe Ölpreise.'],arms:['Ironvale','Rüstung','Will Spannungen und Waffenkäufe.'],bank:['Halden & Roth','Banken','Will Ruhe an den Märkten und keinen Skandal.'],tech:['Helix','Tech','Will Daten, Überwachung und Kontrolle.']};
+export const PATROLE={L:'bank',M:'arms',S:'tech'};
+const cntA=(S,k)=>S.players.reduce((a,p)=>a+(p.cnt['a:'+k]||0),0);
+const netI=S=>Object.values(S.net||{}).reduce((a,n)=>a+n.i,0);
+const ORD={
+ oil:[S=>({x:`Treibt den Ölpreis auf über ${Math.min(130,Math.round(S.oil+14))}.`,ty:'oil',v:Math.min(130,Math.round(S.oil+14))}),S=>({x:'Sabotiert eine Anlage, egal wo.',ty:'a',k:'sabo',v:1}),S=>({x:'Inszeniert eine Krise.',ty:'a',k:'crisis',v:1})],
+ arms:[S=>({x:'Haltet zwei Manöver ab.',ty:'a',k:'drill',v:2}),S=>({x:'Bewaffnet irgendwo eine Opposition.',ty:'a',k:'arm',v:1}),S=>({x:`Die Welt soll unruhig bleiben: Stimmung unter ${Math.max(30,Math.round(S.mood-6))}.`,ty:'moodlo',v:Math.max(30,Math.round(S.mood-6))}),S=>({x:'Bildet zwei fremde Armeen aus.',ty:'a',k:'train',v:2})],
+ bank:[S=>({x:`Haltet die Geheimhaltung über ${Math.min(90,Math.max(60,Math.round(S.g+5)))}.`,ty:'g',v:Math.min(90,Math.max(60,Math.round(S.g+5)))}),S=>({x:`Drückt den Ölpreis unter ${Math.max(55,Math.round(S.oil-10))}.`,ty:'oillo',v:Math.max(55,Math.round(S.oil-10))}),S=>({x:`Bringt den Einfluss auf ${Math.min(90,Math.round(S.e+8))}.`,ty:'e',v:Math.min(90,Math.round(S.e+8))})],
+ tech:[S=>({x:'Überwacht drei Personen.',ty:'a',k:'watch',v:3}),S=>({x:'Hört eine Regierung ab.',ty:'a',k:'tap',v:1}),S=>({x:'Baut drei Stufen Informanten aus, egal wo.',ty:'neti',v:3})]};
+function ordVal(S,o){return o.ty==='a'?cntA(S,o.k):o.ty==='neti'?netI(S):o.ty==='oil'||o.ty==='oillo'?S.oil:o.ty==='moodlo'?S.mood:o.ty==='g'?S.g:S.e}
+function ordDone(S,o){const v=ordVal(S,o);return o.ty==='a'||o.ty==='neti'?v-o.base>=o.v:o.ty==='oillo'||o.ty==='moodlo'?v<=o.v:v>=o.v}
+export function ordProg(S,o){const v=ordVal(S,o);return o.ty==='a'||o.ty==='neti'?`${Math.max(0,v-o.base)} von ${o.v}`:`jetzt ${Math.round(v)}`}
+function newOrd(S,p){const o=pick(S,ORD[p])(S);o.base=o.ty==='a'||o.ty==='neti'?ordVal(S,o):0;o.end=S.t+ri(S,60,90)*DAY;o.id=nid(S);S.kr[p].o=o;log(S,`Der Kreis, ${PAT[p][0]}: ${o.x} Frist ${Math.round((o.end-S.t)/DAY)} Tage.`,'K')}
+export function kreis(S){if(!S.kr){S.kr={};for(const p in PAT){S.kr[p]={f:55,o:null}}S.kr.next=S.t+2*DAY}
+ if(S.t>=S.kr.next){S.kr.next=S.t+DAY;for(const p in PAT){const k=S.kr[p];if(!k.o){if(rnd(S)<.25||S.t-T0<3*DAY)newOrd(S,p);continue}
+  if(ordDone(S,k.o)){k.f=cl(k.f+15);S.b+=35;led(S,'Zuwendung: '+PAT[p][0],35,'b');log(S,`${PAT[p][0]} ist zufrieden. ${k.o.x.replace(/\.$/,'')}: erledigt. 35 Mio. $ fließen.`,'+');k.o=null;for(const pl of S.players)xp(S,pl.id,8)}
+  else if(S.t>=k.o.end){k.f=cl(k.f-12);log(S,`${PAT[p][0]} ist unzufrieden. Der Auftrag ist verfehlt.`,'!');k.o=null;
+   if(k.f<25&&!(k.pun>S.t-120*DAY)){k.pun=S.t;const r=ri(S,0,2);if(r===0){S.b-=40;led(S,'Kürzung durch '+PAT[p][0],-40,'b');log(S,`${PAT[p][0]} lässt das Budget kürzen. Ein Anruf im Kongress genügte.`,'!')}else if(r===1){S.g=cl(S.g-10);log(S,`Eine Zeitung erhält Unterlagen über uns. Der Absender ist ${PAT[p][0]} nahe.`,'!')}else{S.e=cl(S.e-5);log(S,`${PAT[p][0]} arbeitet ab jetzt lieber mit anderen Diensten.`,'!')}}
+   if(Object.keys(PAT).filter(q=>S.kr[q].f<=0).length>=2){for(const q in PAT)S.kr[q].f=40;S.L=cl(S.L-20);S.M=cl(S.M-20);S.S=cl(S.S-20);S.e=cl(S.e-10);log(S,'Der Kreis hat das Vertrauen in eure Führung verloren. Die Abteilungsleiter werden öffentlich gedemütigt und bleiben nur, weil niemand sonst den Dienst kennt. Beim nächsten Mal nicht.','K')}}}}}
