@@ -74,7 +74,7 @@ drill:{n:'Manöver abhalten',st:1,c:22,d:5,r:1,role:'M',t:'l',k:'Einschüchterun
 bribe:{n:'Bestechen',st:2,c:40,d:4,r:2,role:'S',t:'p',k:'Macht die Person gefügig, vorerst',ch:70,bl:1},
 black:{n:'Erpressen',st:2,c:5,d:3,r:2,role:'S',t:'p',k:'Braucht belastendes Material',ch:78},
 smear:{n:'Verleumden',st:2,c:18,d:6,r:2,role:'S',t:'p',k:'Zerstört den Ruf über die Medien',ch:72},
-front:{n:'Tarnfirma gründen',st:2,c:45,d:8,r:2,role:'L',t:'l',k:'Bringt jeden Monat Schwarzgeld',ch:82},
+front:{n:'Tarnfirma gründen',st:1,c:25,d:6,r:1,role:'L',t:'l',k:'Baut die Tarnfirmen im Land eine Stufe aus',ch:82},
 tap:{n:'Regierung abhören',st:2,c:25,d:5,r:2,role:'S',a:1,t:'l',k:'Deckt Akten auf, heikel bei Verbündeten',ch:72},
 press:{n:'Presse lenken',st:2,c:20,d:5,r:1,role:'S',t:'l',k:'Stellt Geheimhaltung wieder her',ch:78},
 train:{n:'Ausbilder entsenden',st:2,c:30,d:8,r:2,role:'M',t:'l',k:'Bindet die Armee des Landes an euch',ch:74},
@@ -88,6 +88,9 @@ kill:{n:'Ausschalten',st:4,c:25,d:4,r:3,role:'M',a:1,t:'p',k:'Endgültig',ch:62,
 coup:{n:'Putsch',st:4,c:120,d:14,r:3,role:'M',a:1,t:'l',k:'Neue Regierung, hoher Preis bei Scheitern',ch:48,bl:1},
 crisis:{n:'Krise inszenieren',st:4,c:70,d:8,r:3,role:'S',a:1,t:'l',k:'Ein Vorwand für alles Weitere',ch:60,bl:1},
 raid:{n:'Militärschlag',st:4,c:90,d:3,r:3,role:'M',a:1,t:'l',k:'Offen, schnell, unumkehrbar',ch:72},
+hunt:{n:'Fremdes Netz aufrollen',st:2,c:20,d:5,r:2,role:'S',t:'l',k:'Schwächt das Netz eines Gegners im Land',ch:70},
+expel:{n:'Fremde Agenten ausweisen lassen',st:1,c:10,d:4,r:1,role:'L',t:'l',k:'Die Regierung weist Leute eines Gegners aus',ch:66},
+hit:{n:'Stützpunkt zerschlagen',st:3,c:35,d:3,r:3,role:'M',a:1,t:'l',k:'Zerschlägt das Netz eines Gegners, laut und teuer',ch:64},
 war:{n:'Krieg anzetteln',st:4,c:150,d:20,r:3,role:'M',a:1,t:'l',k:'Verändert eine Region für Jahre',ch:55,bl:1}};
 export const UPS={slots:{n:'Einsatzzentrale',k:'Eine weitere Aktion gleichzeitig',max:3,c:[60,110,180]},net:{n:'Spitzelnetz',k:'Mehr Spitzel, treuer',max:3,c:[40,80,140]},tech:{n:'Technik',k:'Bessere Erfolgschancen, schaltet Abhören frei',max:3,c:[50,100,170]},shell:{n:'Briefkästen',k:'Mehr Schwarzgeld, weniger Spuren',max:3,c:[50,90,150]}};
 // Geheimaufträge: [Text, Typ, Ziel, Anzahl]

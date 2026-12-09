@@ -4,7 +4,7 @@ eng=sys.argv[1] if len(sys.argv)>1 else 'chromium';sec=int(sys.argv[2]) if len(s
 with P() as p:
     b=getattr(p,eng).launch();er=[]
     for w,h in((1180,820),(390,844)):
-        g=b.new_page(viewport={'width':w,'height':h},has_touch=True);g.on('pageerror',lambda e:er.append(str(e)))
+        g=b.new_page(viewport={'width':w,'height':h},has_touch=True);g.route('**/functions/**',lambda r:r.abort());g.on('pageerror',lambda e:er.append(str(e)))
         g.goto('http://localhost:8123/');g.evaluate("localStorage.clear()");g.reload();g.click('text=Allein');g.click('text=Verstanden');g.click('[data-a="speed:4"]')
         r=random.Random(w);import time;t=time.time();n=0
         while time.time()-t<sec:
