@@ -1,0 +1,167 @@
+# t01 | Der Mann mit dem Hund | at | d=6
+In einem Wiener Park führt jeden Morgen um sieben ein Mann seinen Hund aus und setzt sich auf dieselbe Bank. Unter der Bank klebt seit Jahren ein toter Briefkasten. Seit heute kommt er ohne Hund.
+! Er kommt am nächsten Tag nicht mehr. | S-3
+> Den Briefkasten leeren | rS
+~ 60 Darin liegt eine Warnung: Man ist ihm auf der Spur. | S+3 spy+
+~ 40 Darin liegt nichts. Auf der Nachbarbank sitzt jemand, der nicht liest. | spy- S-2
+> Ihn ansprechen
+~ 55 Der Hund ist gestorben. Sonst ist alles in Ordnung. Er weint ein wenig. | S+2 at+1
+~ 45 Er erschrickt und läuft davon. | S-3
+> Die Bank abbauen lassen | c4
+~ Ein Ende, das keinem schadet. | g+2 S-1
+
+# t02 | Das Wort des Präsidenten | us | d=6
+Der Präsident hat im Fernsehen einen Satz gesagt, der so klingt, als hätten wir in Venezuela eine Operation laufen. Wir haben dort eine. Er wusste es nicht.
+! Caracas nimmt ihn beim Wort. | ve-8 g-6
+> Den Satz erklären lassen
+~ 60 Ein Sprecher sagt, er habe allgemein gesprochen. Man glaubt es halb. | ve-2 g-2
+~ 40 Der Sprecher widerspricht sich zweimal. | ve-6 g-5
+> Die Operation abbrechen | rM
+~ Monate Arbeit sind dahin. Caracas findet nichts. | ve-1 M-4 g+3
+> Den Präsidenten einweisen | rL
+~ Er will jetzt alles wissen, jeden Morgen. | L+3 g-1 S-2
+
+# t03 | Ein Bett im Krankenhaus | cn | p=liang d=6
+Liang Zhiwen liegt in einem Krankenhaus in Shanghai. Herzinfarkt, sagt die Presse. Unser Arzt dort sagt, sein Herz sei gesund. Er habe nur eine Woche Ruhe gebraucht, um nicht verhaftet zu werden.
+! Er wird nach der Woche verhaftet. | arr.liang cn-2
+> Ihm einen Weg nach draußen anbieten | rS
+~ 45 Er nimmt ihn. Er kennt jeden Ölvertrag Pekings. | arr.liang know.liang e+6 cn-5
+~ 55 Er lehnt ab. Er hat Familie. | loy.liang+10
+> Seine Feinde unterstützen | c15
+~ Er wird verhaftet, und sein Nachfolger braucht Freunde. | arr.liang cn+2
+> Seine Unschuld in Umlauf bringen | rL
+~ 50 Peking will nicht so aussehen, als höre es auf uns. Er bleibt verhaftet. | arr.liang
+~ 50 Er kommt frei und schuldet uns etwas. | loy.liang+25 cn+2
+
+# t04 | Vierundzwanzig Stunden ohne Netz | ir | d=5 u
+Iran hat das Internet abgeschaltet. Draußen wird demonstriert, drinnen weiß niemand, was geschieht. Crewe könnte für vierundzwanzig Stunden Satelliten über das Land lenken.
+! Die Demonstrationen enden im Dunkeln. | ir-3 mood-2
+> Crewe darum bitten | rL
+~ 60 Die Welt sieht zu. Teheran zögert. | ir+4 loy.crewe+10 mood+2
+~ 40 Teheran stört die Signale und verhaftet, wer eine Schüssel hat. | ir-6
+> Eigene Leute vor Ort filmen lassen | rS
+~ 55 Die Bilder gehen um die Welt. | ir+3 S+2
+~ 45 Die Kamera wird gefunden. | spy- ir-3
+> Nicht eingreifen
+~ Es ist ihr Land. Es ist auch ihr Blut. | ir-2 g+2
+
+# t05 | Die Liste der Künstler | ru | d=6
+Ein russischer Kulturattaché bietet eine Liste: Künstler, Schauspieler und Musiker, die im Westen leben und Geld aus Moskau bekommen. Er will dafür nur, dass seine Tochter in New York studieren darf.
+! Er geht mit der Liste nach London. | gb+2
+> Annehmen
+~ Neun Namen. Bei zweien weiß man es seit Jahren, bei einem bricht es dir das Herz. | know.perelyg ru-3 S+3
+> Annehmen und nichts veröffentlichen
+~ Man beobachtet neun Künstler. Einer davon macht gute Musik. | S+4 g+1
+> Ablehnen
+~ Man jagt keine Musiker. Man jagt die, die bezahlen. | S-1 L+2
+
+# t06 | Das zweite Gesicht | fr | p=vauquel d=6
+Claire Vauquel hat ein Foto, auf dem ein französischer Minister einem Mann Geld gibt. Der Mann ist einer von uns. Der Minister weiß es nicht. Vauquel weiß es nicht. Der Mann weiß es.
+! Das Foto erscheint. Unser Mann wird gesucht. | g-6 fr-4
+> Den Mann abziehen
+~ Er ist weg, bevor die Polizei kommt. Der Minister bleibt verwirrt. | g-2 spy- fr-2
+> Den Minister warnen | rL
+~ Er tritt sofort zurück, aus Prinzip und Panik. | fr-3 g+1
+> Vauquel einen größeren Fisch geben | rS
+~ 60 Sie lässt das Foto liegen. | loy.vauquel+8 g+2
+~ 40 Sie veröffentlicht beides. | g-8
+
+# t07 | Die Panne | us | d=5 u
+Ein Analyst hat aus Versehen eine Mail an die falsche Adresse geschickt. Sie enthielt die Namen von drei Spitzeln. Die Adresse gehört einem Journalisten in Kanada, der gerade Urlaub hat.
+! Er kommt aus dem Urlaub zurück. | g-8 spy-
+> Die Mail auf seinem Server löschen | rS
+~ 70 Sie war nie da. | g+2 S+2
+~ 30 Er liest seine Mails im Urlaub. | g-8 spy-
+> Ihn anrufen
+~ 55 Er versteht. Er sagt, er habe sie nie gesehen. | g+1
+~ 45 Er versteht und schreibt einen Artikel darüber, wie leicht das passiert. | g-5
+> Die drei Spitzel sofort abziehen | c15
+~ Drei Menschen verlassen ihr Leben, wegen eines Tippfehlers. | S-4 g+3
+
+# t08 | Die Prinzessin von Dubai | ae | d=6
+Eine Prinzessin aus Dubai hat sich auf eine Jacht geflüchtet und bittet über ein Satellitentelefon um Hilfe. Ihr Vater ist unser wichtigster Verbündeter am Golf.
+! Die Jacht wird von Kommandos geentert. | ae+3 mood-2
+> Sie retten | rM
+~ 50 Sie lebt jetzt in einem Haus in Virginia. Ihr Vater redet nicht mehr mit uns. | ae-14 mood+3 M+3
+~ 50 Die Kommandos waren schneller. Jemand hat gefilmt, wie wir zusahen. | ae-6 g-6
+> Vermitteln | rL
+~ 55 Sie darf zurück, ohne Strafe, sagt ihr Vater. Man sieht sie danach selten. | ae+4 L+2
+~ 45 Ihr Vater bedankt sich für die Information über die Position. | ae+6 mood-3 g-3
+> Nicht reagieren
+~ Wir haben nichts gehört. Das Satellitentelefon schweigt. | ae+5 mood-2
+
+# t09 | Das Wettrennen | ph | d=6
+Ein Satellit ist ins Südchinesische Meer gestürzt, unserer. Peking schickt Taucher. Wir haben ein Boot in der Nähe und eines, das schneller ist, aber zwei Tage entfernt.
+! Peking ist zuerst da. | cn+3 M-5
+> Das nahe Boot schicken | rM
+~ 55 Unsere Taucher bergen das Wichtigste. Pekings Taucher filmen sie dabei. | M+4 cn-2
+~ 45 Pekings Taucher sind schon unten. | M-4 cn+2
+> Den Satelliten sprengen | rM a
+~ Es gibt nichts mehr zu bergen. Peking ärgert sich still. | M+3 g-2 cn-1
+> Manila bitten, das Gebiet zu sperren | rL
+~ 60 Manila sperrt, mit Booten aus Holz. Peking zögert. | ph+5 cn-3
+~ 40 Peking zögert nicht. | ph-4
+
+# t10 | Die leise Revolution | kz | d=6
+In Kasachstan gehen junge Leute auf die Straße, nicht gegen jemanden, sondern für saubere Luft. Sie sind höflich und haben keine Anführer. Moskau sieht darin unsere Hand. Es ist nicht unsere.
+! Moskau schickt Hilfe gegen die Demonstranten. | kz-4 ru+3 mood-2
+> Sie in Ruhe lassen und es öffentlich sagen
+~ Man glaubt uns nicht, aber es hilft ihnen, dass wir schweigen. | kz+4
+> Ihnen Masken schicken | c8
+~ Tausend Masken mit Filtern. Es steht nichts darauf. | kz+5 mood+1
+> Sie unterstützen | rS c15
+~ 50 Sie werden größer und politischer. | kz+7 ru-3 g-3
+~ 50 Jemand findet die Spur, und Moskau hatte recht. | kz-6 g-6
+
+# t11 | Das Gästebuch | ch | d=6
+In einem Hotel in Davos liegt ein Gästebuch, in das sich seit dreißig Jahren jeder Mächtige einträgt. Der Portier hat ihre Zimmernummern und Besucher notiert, für sich. Er geht in Rente.
+! Er verkauft es an eine Zeitung. | g-4
+> Kaufen | c20
+~ Wer mit wem frühstückte, in dreißig Wintern. Ein Buch voller Anfänge. | know.ellery know.tarrant know.nawwar S+3
+> Ihm eine gute Rente zahlen, damit er es verbrennt | c10
+~ Er verbrennt es im Kamin des Hotels, in einer Nacht. | g+4
+> Nichts tun
+~ Eine Zeitung druckt die schönsten Seiten. Unsere Leute stehen auf keiner. | g-1
+
+# t12 | Der Junge aus Tiflis | ge | d=6
+Ein Schüler aus Tiflis hat einen Aufsatz über seinen Großvater geschrieben, der im Krieg verschwand. Er hat in Archiven gewühlt und uns gefunden: Der Großvater war unser Agent.
+! Der Aufsatz gewinnt einen Preis. | g-3 ge-1
+> Der Familie die Wahrheit sagen
+~ Sie bekommen eine Medaille, eine Akte und eine Entschuldigung. | ge+5 S+3
+> Den Aufsatz weiterleben lassen
+~ Er ist gut geschrieben. Er ist fast wahr. | g-2
+> Den Großvater zum Helden erklären, öffentlich | rL
+~ In Tiflis gibt es jetzt eine Straße mit seinem Namen. Moskau ist verärgert. | ge+8 ru-3 g-2
+
+# t13 | Vier Minuten | cu | d=5 u
+Ein Flugzeug mit unseren Leuten muss in Havanna notlanden, Triebwerksschaden. In vier Minuten setzt es auf. Havanna fragt, wer an Bord ist. Die Passagierliste ist harmlos, die Ladung nicht.
+! Es landet, und Havanna durchsucht alles. | cu-6 g-6 M-3
+> Die Ladung über dem Meer abwerfen | rM
+~ Es landet leer. Havanna findet nur müde Menschen. | cu+2 M-2
+> Havanna die Wahrheit sagen | rL
+~ 50 Havanna schweigt höflich, fotografiert und lässt sie weiterfliegen. | cu+3 L+3
+~ 50 Havanna veröffentlicht die Fotos. | cu-5 g-6
+> Umleiten, es reicht bis Florida
+~ 60 Es reicht. Knapp. | M+4
+~ 40 Es reicht nicht. Es landet im Meer. Alle leben. | M-5 g-3
+
+# t14 | Die Beförderung | us | mp d=6
+Eine Stelle im Haus wird frei, eine wichtige. Das Militär will einen Oberst, die Spionage eine Analystin, die Leitung einen Außenseiter. Alle drei sind gut. Nur einer bekommt sie.
+! Man besetzt sie nicht. Alle drei sind gekränkt. | M-3 S-3 L-3
+> Der Oberst | rM
+~ Er ist pünktlich und verlässlich. Die Analystin kündigt. | M+6 S-5
+> Die Analystin | rS
+~ Sie ist brillant und unbequem. Der Oberst salutiert langsamer. | S+6 M-5
+> Der Außenseiter | rL
+~ Er stellt am ersten Tag eine Frage, die alle verärgert. Sie ist richtig. | L+5 M-2 S-2 g+2
+
+# t15 | Die Tochter des Feindes | ir | p=kavehpour d=6
+Kavehpours Tochter studiert in Toronto unter falschem Namen. Sie hat sich verliebt, in einen Kanadier, und will nicht zurück. Ihr Vater weiß es nicht. Wir wissen es.
+! Ihr Vater erfährt es von anderen. | loy.kavehpour-10 ir-2
+> Ihr helfen zu bleiben
+~ Sie bleibt, frei. Sie wird nie erfahren, wer half. | mood+1 g+1
+> Ihren Vater damit erpressen | rS
+~ 50 Er tut, was wir sagen, mit glühendem Hass. | loy.kavehpour-30 ir+5 know.kavehpour
+~ 50 Er befiehlt ihr, heimzukommen. Sie kommt nicht. Er bricht mit ihr. | loy.kavehpour-25 ir-4
+> Ihrem Vater eine Nachricht von ihr übermitteln | rL
+~ Er liest sie, allein. Er schickt keine Antwort. Er schickt uns einen Namen. | loy.kavehpour+15 know.kavehpour ir+3
