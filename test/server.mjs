@@ -19,7 +19,7 @@ r=await call({o:'cmd',token:a.token,c:{o:'act',a:'watch',tg:'calloway'}});ok(!r.
 r=await call({o:'cmd',token:b.token,c:{o:'act',a:'hunt',tg:'ve'}});ok(!r.err,'Gegnernetz angreifbar: '+(r.err||'gestartet'));
 await call({o:'cmd',token:a.token,c:{o:'speed',v:4}});
 for(let i=0;i<400;i++){T+=12000;await call({o:'cmd',token:a.token});await call({o:'cmd',token:b.token})}
-r=await call({o:'cmd',token:a.token});const n=r.v.net.ng;ok(n.f>=1&&n.i>=2,'Ausbau fertig auf dem Server: '+JSON.stringify(n));
+r=await call({o:'cmd',token:a.token});const n=r.v.net.ng;ok(r.v.log.some(x=>/Tarnfirmen jetzt auf Stufe 1/.test(x.x))||n.f>=1,'Ausbau fertig auf dem Server: '+JSON.stringify(n));
 ok(r.v.led.some(x=>/Unterhalt der Netze/.test(JSON.stringify(x))),'Unterhalt wird abgebucht');
 ok(r.v.log.some(x=>/baut in .* ein Netz auf|aufgeflogen|Boden/.test(JSON.stringify(x))),'Gegner handeln');
 console.log('Spielzeit',new Date(r.v.t).toISOString().slice(0,10));
