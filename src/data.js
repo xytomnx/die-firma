@@ -1,4 +1,4 @@
-import{P1}from'./p/a.js';import{P2}from'./p/b.js';import{P3}from'./p/c.js';import{P4}from'./p/d.js';import{P5}from'./p/e.js';
+import{P1}from'./p/a.js';import{P2}from'./p/b.js';import{P3}from'./p/c.js';import{P4}from'./p/d.js';import{P5}from'./p/e.js';import{P6}from'./p/f.js';
 // Länder: [Name, Ort, lat, lon, Starthaltung 0-100]
 export const LANDS={
 us:['USA','Washington',38.9,-77,70],ve:['Venezuela','Caracas',10.5,-66.9,28],ir:['Iran','Teheran',35.7,51.4,12],iq:['Irak','Bagdad',33.3,44.4,42],ng:['Nigeria','Abuja',9.1,7.4,44],kz:['Kasachstan','Astana',51.2,71.4,36],
@@ -128,7 +128,7 @@ export const CHAPS=[
 {id:'stell',n:'Fremder Boden',k:'In {L} kämpfen andere für uns und andere gegen uns. Unsere Seite muss halten.',days:160,lands:['cd','lb','et','pk','ge'],g:'prog',acts:['train','arm','aid','raid','drill','recruit'],need:7,at:1},
 {id:'leak',n:'Das Leck',k:'Tausende Seiten sind draußen. Bringt die Geheimhaltung bis zum Stichtag über 75.',days:100,lands:['us'],g:'secr',min:75,hit:-30}];
 
-Object.assign(PERSONS,P1,P2,P3,P4,P5);
+Object.assign(PERSONS,P1,P2,P3,P4,P5,P6);
 // Kategorie: P Politik, M Militär und Sicherheit, W Wirtschaft, I Medien und Influencer, J Justiz
 export const CATS={P:'Politik',M:'Militär und Sicherheit',W:'Wirtschaft',I:'Medien und Influencer',J:'Justiz'};
 export function catOf(k){const p=PERSONS[k];if(p[7])return p[7];const r=p[1];

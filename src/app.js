@@ -100,7 +100,12 @@ const TUT=[['Entscheide eine Lage: Tipp auf den roten Punkt in Wien und wähle e
  ['Starte eine Aktion: rotes Plus, „Diplomaten schicken“, Nigeria.',v=>v.run.some(r=>r.a==='dipl')||v.appr.some(x=>x.a==='dipl')||v.log.some(l=>/Diplomaten schicken, Nigeria/.test(JSON.stringify(l)))],
  ['Lass die Zeit laufen: oben rechts auf 4x tippen.',v=>v.speed>=2||!v.run.some(r=>r.a==='dipl')],
  ['Warte, bis die Diplomaten in Nigeria fertig sind. Die Fortschrittsanzeige siehst du auf der Karte.',v=>!v.run.some(r=>r.a==='dipl')&&!v.appr.some(x=>x.a==='dipl'&&x.st==='wait')]];
-function tutor(){let n=ls.get('tut',0);if(n>=TUT.length+1)return'';while(n<TUT.length&&TUT[n][1](V)){n++;ls.set('tut',n);if(n===TUT.length){ls.set('tutt',Date.now());toast('Erste Mission abgeschlossen')}}
+const TUT2=[['Neu: Wahlen. Tipp links auf „Nächste Wahl“.',v=>ls.get('t2el',0)],
+ ['Tipp einen Kandidaten an und starte „Kandidat fördern“, „Skandal streuen“ oder „Umfragen fälschen“.',v=>v.run.some(r=>E.EL_ACTS.includes(r.a))||v.appr.some(x=>E.EL_ACTS.includes(x.a))||ls.get('t2skip',0)],
+ ['Länder haben jetzt Kategorien: Tipp ein Land an und klapp „Wirtschaft“ oder „Medien und Influencer“ auf.',v=>ls.get('t2cat',0)],
+ ['Druckmittel: Erpresste Personen erfüllen Forderungen. In der Akte unter „Forderung stellen“. Oder veröffentlicht die Akte.',v=>v.log.some(l=>/Forderung|Veröffentlicht/.test(l.x))||Date.now()-ls.get('t2t',Date.now())>240000]];
+function tutor2(){let n=ls.get('tut2',0);if(n>=TUT2.length)return'';if(!ls.get('t2t',0))ls.set('t2t',Date.now());while(n<TUT2.length&&TUT2[n][1](V)){n++;ls.set('tut2',n)}return n<TUT2.length?`Neu, ${n+1} von ${TUT2.length}: ${TUT2[n][0]}`:''}
+function tutor(){let n=ls.get('tut',0);if(n>=TUT.length+1)return tutor2();while(n<TUT.length&&TUT[n][1](V)){n++;ls.set('tut',n);if(n===TUT.length){ls.set('tutt',Date.now());toast('Erste Mission abgeschlossen')}}
  if(n===TUT.length){if(Date.now()-ls.get('tutt',0)>45000){ls.set('tut',n+1);return''}return'Erste Mission abgeschlossen. Ab jetzt: Netze ausbauen, Gegner zurückdrängen und links das Kapitelziel erfüllen. Die Anleitung findest du im Kapitel-Blatt.'}
  return`Erste Mission, Schritt ${n+1} von ${TUT.length}: ${TUT[n][0]}`}
 function aktTabs(t){return`<div class="tabs"><button data-a="af:alle" class="${t==='p'?'on':''}">Personen</button><button data-a="af:lage" class="${t==='lage'?'on':''}">Lageberichte${V.intel.filter(x=>x.t>V.t-30*E.DAY).length?` (${V.intel.filter(x=>x.t>V.t-30*E.DAY).length})`:''}</button></div>`}
@@ -191,10 +196,10 @@ const A={
  async net(x){const[l,k]=x.split(':');if(await cmd({o:'net',l,k}))toast(V.appr.some(q=>q.k==='net'&&q.l===l&&q.nk===k&&q.st==='wait')?'Freigabe angefragt':'Ausbau gestartet')},
  async ishare(id){if(await cmd({o:'ishare',id}))toast('Weitergegeben')},async cleak(k){if(await cmd({o:'cleak',k}))toast('Weitergegeben')},
  dm(x){const[k,d]=x.split(':');ui.dm=d==='x'?null:{k,d:+d}},async dmt(x){const[k,d,t]=x.split(':');ui.dm=null;await cmd({o:'demand',k,d:+d,t:+t})},async pub(k){if(ui.pubc!==k){ui.pubc=k;return}ui.pubc=null;await cmd({o:'publish',k})},
- cato(c){ui.co||={P:1};ui.co[c]=!ui.co[c]},
+ cato(c){if(c!=='P')ls.set('t2cat',1);ui.co||={P:1};ui.co[c]=!ui.co[c]},
  async appr(x){const[id,d]=x.split(':');if(await cmd({o:'appr',id,d})&&d==='again')toast('Erneut gesendet')},
  async share(k){if(await cmd({o:'share',k}))toast('Geteilt')},async up(k){await cmd({o:'up',k})},async spypay(id){if(await cmd({o:'spypay',id}))toast('Prämie gezahlt')},async spymove(x){const[id,l]=x.split(':');if(await cmd({o:'spymove',id,l}))ui.arg=null},async tapp(id){await cmd({o:'tapp',id})},
- goto(l){ui.sheet=null;ui.pop=null;A.land(l);ui.info=1},
+ goto(l){ls.set('t2el',1);ui.sheet=null;ui.pop=null;A.land(l);ui.info=1},
  zoom(f){const[w,h]=size();zoomAt(+f,w/2,h/2)},
  dlg(d){ui.dlg=d;ui.rs=null},dlgx(){if(ui.dlg==='help')ls.set('help',1);ui.dlg=ui.q?.shift()||null},rsel(r){ui.rs=ui.rs.includes(r)?ui.rs.filter(x=>x!==r):[...ui.rs,r]},
  async rok(){if(await cmd({o:'roles',r:ui.rs})){ui.rs=null;ui.dlg=ls.get('help',0)?null:'help'}},
