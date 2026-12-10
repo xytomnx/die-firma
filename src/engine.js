@@ -1,4 +1,4 @@
-import {LANDS,OIL,PARTIES,PERSONS,SPIES0,SPYNAMES,ROLES,RANKS,RANKXP,ACTS,UPS,SECRETS,CHAPS} from './data.js';
+import {catOf,LANDS,OIL,PARTIES,PERSONS,SPIES0,SPYNAMES,ROLES,RANKS,RANKXP,ACTS,UPS,SECRETS,CHAPS} from './data.js';
 import {RES} from './results.js';
 import EVENTS from './events.gen.js';
 export {EVENTS};
@@ -15,7 +15,7 @@ export const pName=p=>PERSONS[p]?.[0]||p;
 export const rankOf=p=>{let k=0;RANKXP.forEach((x,i)=>{if(p.xp>=x)k=i});return k};
 
 export function newWorld(code,seed,now){
- const S={v:1,code,r:seed|0,n:0,t:T0,speed:1,last:now,v5:[],players:[],b:260,s:25,e:30,g:80,L:60,M:60,S:60,oil:70,mood:55,
+ const S={v:1,code,r:seed|0,n:0,t:T0,speed:1,last:now,v5:[],players:[],b:260,s:25,e:30,g:90,L:60,M:60,S:60,oil:70,mood:55,
  at:Object.fromEntries(Object.entries(LANDS).map(([k,l])=>[k,l[4]])),
  pe:Object.fromEntries(Object.entries(PERSONS).map(([k,p])=>[k,{loy:p[3],pw:p[4],know:[],st:''}])),
  spies:SPIES0.map((s,i)=>({id:'s'+i,n:s[0],land:s[1],loy:s[2],busy:0})),firms:[],up:{slots:0,net:0,tech:0,shell:0},
@@ -100,7 +100,7 @@ export function actWhy(S,p,id,tg){const a=ACTS[id];if(!a)return'Unbekannte Aktio
  if(S.inq&&a.st>=3)return'Während der Untersuchung gesperrt';
  if(S.run.length>=slots(S))return'Alle Plätze belegt';
  if((a.bl?S.b+S.s:S.b)<a.c)return'Zu wenig Geld';
- if(tg){if(a.t==='p'){const x=S.pe[tg];if(!x)return'Unbekannt';if(x.st==='tot'||x.st==='aus dem Spiel'||x.st==='verschwunden')return'Nicht mehr erreichbar';if(id==='watch'&&x.know.length>=PERSONS[tg][6].length)return knows(S,tg,p.id).length<x.know.length?'Ein anderer weiß es':'Alles bekannt';if(id==='black'&&!knows(S,tg,p.id).length)return'Kein Material';if(id==='black'&&x.st==='erpresst'&&x.loy>=50)return'Bereits erpresst';if(id==='bribe'&&x.st==='gekauft'&&x.loy>=50)return'Bereits gekauft'}
+ if(tg){if(a.t==='p'){const x=S.pe[tg];if(!x)return'Unbekannt';if(x.st==='tot'||x.st==='aus dem Spiel'||x.st==='verschwunden')return'Nicht mehr erreichbar';if(id==='watch'&&x.know.length>=PERSONS[tg][6].length)return knows(S,tg,p.id).length<x.know.length?'Ein anderer weiß es':'Alles bekannt';if(id==='black'&&!knows(S,tg,p.id).length)return'Kein Material';if(id==='black'&&x.st==='erpresst'&&x.loy>=50)return'Bereits erpresst';if(id==='bribe'&&x.st==='gekauft'&&x.loy>=50)return'Bereits gekauft';if(id==='black'&&x.st==='erpresst'&&(x.pr||0)<=0&&x.loy>=50)return'';if(EL_ACTS.includes(id)&&!elOf(S,tg))return'Kein Kandidat einer anstehenden Wahl';if(['inflp','inflc'].includes(id)&&!infOwn(S).length)return'Kein Influencer in unserer Hand';if(['gestürzt','zurückgetreten'].includes(x.st)&&id!=='watch')return'Hat keine Macht mehr'}
   else{if(!LANDS[tg])return'Unbekannt';if(tg==='us'&&!['press','tap','front','dipl'].includes(id))return'Nicht im eigenen Land';if(id==='recruit'&&S.spies.length>=spyCap(S))return'Spitzelnetz voll';if(id==='front'&&nl(S,tg).f>=5)return'Voll ausgebaut';if(RIVACT.includes(id)&&!rvTop(S,tg))return'Kein fremdes Netz bekannt'}
   if(S.run.some(r=>r.a===id&&r.tg===tg))return'Läuft bereits';if(S.appr.some(x=>x.st==='wait'&&x.k==='act'&&x.a===id&&x.tg===tg))return'Wartet auf Freigabe'}
  return''}
@@ -122,13 +122,13 @@ function finish(S,r){const sn=snap(S),a=ACTS[r.a],win=rnd(S)*100<chance(S,r),lan
  const sg=S.spies.find(s=>s.id===r.spy);if(sg)sg.busy=0;
  if(win){let f={},ex='';const p=a.t==='p'?S.pe[r.tg]:null,A=n=>f.at={[land]:n>0&&a.st<4?Math.max(1,Math.round(n*Math.max(.35,1.15-.17*(S.hot[land]||0)))):n};
   switch(r.a){case'watch':{const x=reveal(S,r.tg,r.by,'S');ex=S.players.length>1?`Was dabei herauskam, weiß bisher nur ${P(S,r.by)?.name}.`:x;break}case'gossip':A(p.loy<40?Math.min(3,p.pw):-2);p.pw=Math.max(0,p.pw-2);break;case'dipl':A(5);f.L=2;break;case'recruit':ex=addSpy(S,r.tg)+' ist jetzt unser Mann vor Ort.';break;case'aid':A(8);f.L=1;break;case'drill':A(low?4:2);f.M=3;f.g=-1;f.mood=-1;break;
-  case'bribe':p.st='gekauft';p.loy=cl(p.loy+30);A(p.pw+3);f.g=-1;break;case'black':p.st='erpresst';p.loy=cl(p.loy+15);A(p.pw+3);f.g=-2;if(rnd(S)<.3)f.later=[[ri(S,40,90),`${nm} hat die Erpressung nicht vergessen. Ein Umschlag erreicht eine Redaktion.`,{g:-6,loy:{[r.tg]:-40}}]];break;
+  case'bribe':p.st='gekauft';p.loy=cl(p.loy+30);A(p.pw+3);f.g=-1;break;case'black':p.pr=Math.min(3,1+p.know.filter(i=>PERSONS[r.tg][6][i]?.[0]==='*').length);p.st='erpresst';p.loy=cl(p.loy+15);A(p.pw+3);f.g=-2;if(rnd(S)<.3)f.later=[[ri(S,40,90),`${nm} hat die Erpressung nicht vergessen. Ein Umschlag erreicht eine Redaktion.`,{g:-6,loy:{[r.tg]:-40}}]];break;
   case'smear':A(p.loy<40?Math.min(6,p.pw):-4);p.pw=Math.max(0,p.pw-5);f.g=-1;break;case'front':nl(S,r.tg).f=Math.min(5,nl(S,r.tg).f+1);break;case'hunt':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-ri(S,1,2));ex=`${RIV[k][0]} verliert in ${LANDS[land][0]} an Boden.`;f.g=-1;break}case'expel':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-1);A(-1);ex=`${RIV[k][0]} muss Leute abziehen.`;break}case'hit':{const k=rvTop(S,land);S.rv[k][land]=Math.max(0,S.rv[k][land]-3);f.g=-4;f.at={[land]:-2,[k]:-5};ex=`Der Stützpunkt von ${RIV[k][0]} existiert nicht mehr.`;break}
   case'tap':{let n=0;for(const k in PERSONS)if(PERSONS[k][2]===land&&n<3){const x=reveal(S,k,null,'S');if(x){n++;ex+=(ex?' ':'')+pName(k)+': '+x}}ex=ex||'Viel Rauschen, ein paar Namen.';f.g=-1;break}
   case'press':f.g=8;break;case'train':A(8);f.M=3;S.fl['train_'+land]=S.t;break;case'elect':A(21);f.g=-5;f.e=2;if(land==='de'&&S.ch.id==='de'&&S.ch.back)f.pt={[S.ch.back]:6};break;
   case'strike':A(low?9:-6);f.mood=-1;if(OILY.includes(land))f.oil=7;break;case'curr':A(low?13:-12);f.e=1;f.g=-2;break;case'sabo':A(low?7:-8);f.oil=OILY.includes(land)?10:4;f.g=-5;f.M=2;break;
   case'kidnap':p.st='verschwunden';while(reveal(S,r.tg));A(p.loy<40?p.pw-2:-p.pw);f.g=-6;break;case'arm':A(low?12:-10);f.g=-5;S.fl['rebels_'+land]=S.t;break;
-  case'kill':p.st='tot';A(p.loy<40?p.pw+2:-p.pw);f.g=-8;break;
+  case'kill':p.st='tot';A(p.loy<40?p.pw+2:-p.pw);f.g=-8;f.mood=-2;elDrop(S,r.tg);break;case'killa':p.st='tot';A(p.loy<40?p.pw+1:-p.pw);f.g=-3;elDrop(S,r.tg);break;case'killk':p.st='tot';A(p.loy<40?p.pw:-p.pw);f.g=-1;elDrop(S,r.tg);break;case'killv':p.st='verschwunden';A(p.loy<40?p.pw:-p.pw);f.g=-5;f.mood=-1;elDrop(S,r.tg);break;case'elprom':ex=elAdd(S,r.tg,ri(S,4,7));break;case'eldon':ex=elAdd(S,r.tg,ri(S,4,8));break;case'elscan':ex=elAdd(S,r.tg,-ri(S,5,9));f.g=-1;break;case'elpoll':ex=elAdd(S,r.tg,ri(S,2,5));break;case'inflp':case'inflc':{const u=infUse(S,land);ex=elAdd(S,r.tg,(r.a==='inflp'?1:-1)*Math.round(ri(S,3,6)*u.m))+(u.x?' '+u.x:'');break}
   case'coup':S.at[land]=Math.max(S.at[land],80);for(const k in PERSONS)if(PERSONS[k][2]===land&&S.pe[k].loy<40&&!S.pe[k].st)S.pe[k].st='aus dem Spiel';f.g=-12;f.e=8;f.M=6;break;
   case'crisis':A(low?10:4);f.mood=-4;if(OILY.includes(land))f.oil=6;f.g=-7;S.fl['crisis_'+land]=S.t;break;case'raid':A(low?13:-25);f.g=-3;f.mood=-5;f.oil=8;f.M=5;f.L=-6;f.e=3;break;
   case'war':S.at[land]=Math.max(S.at[land],70);f.oil=15;f.mood=-12;f.b=-40;f.g=-10;f.e=10;f.L=-10;break}
@@ -136,7 +136,7 @@ function finish(S,r){const sn=snap(S),a=ACTS[r.a],win=rnd(S)*100<chance(S,r),lan
   if(S.ch.gen&&S.ch.g==='prog'){const c=CHAPS.find(c=>c.id===S.ch.id);if(c.acts.includes(r.a)&&(!c.at||land===S.ch.land))S.ch.prog++}
   const dy=EVENTS.filter(e=>e.dyn===r.a&&!(S.seen[e.id]>S.t-120*DAY));if(dy.length&&rnd(S)<(a.st>2?.6:.35))S.q.push({t:S.t+ri(S,9,32)*DAY,ev:pick(S,dy).id,l:land,p:a.t==='p'?r.tg:'',any:['kill','kidnap'].includes(r.a)?1:0});
   apply(S,f,r.by);S.finx=tx(pick(S,RES[r.a].w))+(ex?' '+ex:'');log(S,S.finx,'+');xpAll(S,r.by,a.st*6);track(S,r.by,'a:'+r.a);track(S,r.by,`l:${r.a}:${land}`)}
- else{const f={g:-3*a.r,at:{[land]:-2*a.r-1},[a.role]:-3};if(r.a==='coup'||r.a==='kill'||r.a==='war'){f.g-=6;f.at[land]-=8;f.e=-4}if(r.a==='press')f.g=-2;if(r.a==='aid')f.g=0;
+ else{const f={g:-3*a.r,at:{[land]:-2*a.r-1},[a.role]:-3};if(r.a==='coup'||r.a==='kill'||r.a==='war'||r.a==='killv'){f.g-=6;f.at[land]-=8;f.e=-4}if(r.a==='killa'||r.a==='killk'){f.g-=2;f.at[land]-=3}if(r.a==='elscan'||r.a==='elpoll'||r.a==='inflc'||r.a==='inflp')elAdd(S,r.tg,r.a==='elscan'?3:r.a==='inflc'?2:-2);if(r.a==='press')f.g=-2;if(r.a==='aid')f.g=0;
   apply(S,f,r.by);S.finx=tx(pick(S,RES[r.a].f));log(S,S.finx,'!');xpAll(S,r.by,a.st*2);if(r.ok&&P(S,r.ok)){for(const ro of P(S,r.ok).roles)S[ro]=cl(S[ro]-1);log(S,`${P(S,r.ok).name} hat das freigegeben und haftet mit.`)}
   if(sg&&a.r===3&&rnd(S)<.4)loseSpy(S,sg);if(a.r>=2&&rnd(S)<.35)netHit(S,land,a.r===3&&rnd(S)<.3?2:1,'Die Spur des Fehlschlags')}
  result(S,r.by,(win?'Gelungen: ':'Gescheitert: ')+a.n+', '+nm,S.finx||'','',diff(S,sn))}
@@ -187,7 +187,7 @@ function month(S){const d=new Date(S.t),k=d.getUTCFullYear()+'-'+d.getUTCMonth()
  if(S.ch.id==='de')for(const k in S.ch.pt)S.ch.pt[k]=cl(S.ch.pt[k]+ri(S,-2,2),3,60);
  for(const s of[...S.spies]){s.loy=cl(s.loy+ri(S,-3,2)+S.up.net);if(s.loy<20&&rnd(S)<.5){loseSpy(S,s);S.g=cl(S.g-6);log(S,`${s.n} hat die Seiten gewechselt.`,'!')}}
  netMonth(S);{const fr=Object.keys(S.at).filter(l=>l!=='us'&&S.at[l]>=75).length,nt=Object.values(S.net||{}).reduce((a,n)=>a+n.i+n.w+n.f+n.u,0),gain=(fr>=3?1:0)+(fr>=6?1:0)+(nt>=15?1:0)+(nt>=35?1:0);if(gain){S.e=cl(S.e+gain);log(S,`Einfluss steigt um ${gain}: verlässliche Partner und starke Netze zahlen sich aus.`,'+')}}
- pressMonth(S);
+ pressMonth(S);elMonth(S);
  for(const p of S.players)if(p.cy<d.getUTCFullYear()){p.cy=d.getUTCFullYear();p.codes=Math.max(3,p.codes)}}
 function inquiry(S){if(!S.inq&&S.g<=0){S.inq={end:S.t+30*DAY,h:0};S.g=5;S.L=cl(S.L-15);S.speed=Math.min(1,S.speed);log(S,'Es ist öffentlich. Der Senat setzt einen Untersuchungsausschuss ein. Schwere Operationen sind gesperrt, das Budget ist halbiert.','K');[4,13,22].forEach((d,i)=>S.q.push({t:S.t+d*DAY,ev:'inq'+(i+1)}))}
  if(S.inq&&S.t>=S.inq.end){S.inq=null;S.g=Math.max(40,S.g);S.fl.inqend=S.t;log(S,'Der Untersuchungsausschuss legt seinen Bericht vor. Der Dienst besteht weiter.','K')}}
@@ -200,7 +200,7 @@ function step(S){// alles Fällige zum Zeitpunkt S.t
  S.appr=S.appr.filter(a=>a.st!=='done'&&!(a.st==='no'&&a.t<S.t-20*DAY));
  if(S.t>=S.nextEv)spawn(S);kreis(S);month(S);inquiry(S);if(S.t>=S.ch.end)endChapter(S);checkSecrets(S)}
 export const onlineIds=(S,now)=>S.players.filter(p=>now-p.seen<ONLINE).map(p=>p.id);
-export function tick(S,now){ensure(S);S.seq=(S.seq||0)+1;const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
+export function tick(S,now){ensure(S);elInit(S);S.seq=(S.seq||0)+1;const on=onlineIds(S,now);if(S.speed===5&&(on.length<2||on.some(i=>!S.v5.includes(i)))){S.speed=4;S.v5=S.v5.filter(i=>on.includes(i))}
  if(now-S.last>ONLINE)S.last=now;let dt=cl(now-S.last,0,15e3);S.last=now;if(!on.length)return;
  let left=dt*S.speed*RATE;const H=DAY/4;while(left>0){const v0=S.speed,d=Math.min(left,H);S.t+=d;left-=d;step(S);if(S.speed<v0)left*=S.speed/v0}}
 
@@ -228,12 +228,14 @@ export function op(S,pid,c,now){const p=P(S,pid);if(!p)return'Unbekannter Spiele
  case'net':{if(!Object.hasOwn(LANDS,c.l||'')||!Object.hasOwn(NET,c.k||''))return'Unbekannt';const w=netWhy(S,c.l,c.k);if(w)return w;if(S.appr.filter(x=>x.by===pid&&x.st==='wait').length>=4)return'Zu viele offene Freigaben';if(!own(p,NET[c.k].role))request(S,p,{k:'net',l:c.l,nk:c.k,role:NET[c.k].role});else startBuild(S,p,c.l,c.k);return''}
  case'ishare':{const x=(S.intel||[]).find(x=>x.id===c.id);if(!x||!own(p,x.role))return'Nicht deine Information';if(x.sh)return'Schon geteilt';x.sh=1;if(x.cl==='C'){S.g=cl(S.g-4);log(S,`${p.name} gibt eine Verschlusssache der Abteilung ${ROLEN[x.role]} an alle weiter. Ein Verstoß gegen die Geheimhaltung.`,'!')}else log(S,`${p.name} teilt einen Bericht: ${ROLEN[x.role]}, ${LANDS[x.l][0]}.`);return''}
  case'cleak':{if(!Object.hasOwn(PERSONS,c.k))return'Unbekannt';const x=S.pe[c.k],m=Object.keys(x.cls||{}).filter(i=>own(p,x.cls[i]));if(!m.length)return'Keine Verschlusssache';for(const i of m)delete x.cls[i];S.g=cl(S.g-4);log(S,`${p.name} gibt Verschlusssachen über ${pName(c.k)} weiter. Ein Verstoß gegen die Geheimhaltung.`,'!');return''}
+ case'demand':{if(!Object.hasOwn(PERSONS,c.k||'')||!(c.d>=0&&c.d<DEM.length)||!(c.t>=0&&c.t<TOP.length))return'Unbekannt';const x=S.pe[c.k];if(x.st!=='erpresst'&&x.st!=='gekauft')return'Nicht in unserer Hand';if(x.st==='erpresst'&&(x.pr||0)<=0)return'Kein Druckmittel mehr. Erneut erpressen.';if(x.st==='gekauft'){if(S.b<10)return'Zu wenig Geld';S.b-=10;led(S,'Zahlung an '+pName(c.k),-10,'b')}else x.pr--;demand(S,p,c.k,c.d,c.t);return''}
+ case'publish':{if(!Object.hasOwn(PERSONS,c.k||''))return'Unbekannt';const x=S.pe[c.k];if(['tot','verschwunden','gestürzt','zurückgetreten'].includes(x.st))return'Nicht mehr nötig';if(!knows(S,c.k,pid).some(i=>PERSONS[c.k][6][i][0]==='*'))return'Kein belastendes Material';publish(S,p,c.k);return''}
  case'ping':return''}
  return'Unbekannter Befehl'}
 // Was ein Spieler sehen darf
-export function view(S,pid,now){ensure(S);const me=P(S,pid),on=onlineIds(S,now);
+export function view(S,pid,now){ensure(S);elInit(S);const me=P(S,pid),on=onlineIds(S,now);
  return{code:S.code,seq:S.seq||0,t:S.t,speed:S.speed,v5:S.v5,b:Math.round(S.b),s:Math.round(S.s),e:Math.round(S.e),g:Math.round(S.g),st:{L:S.L,M:S.M,S:S.S},oil:S.oil,
- at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),cls:Object.fromEntries(Object.entries(x.cls||{}).filter(([i])=>knows(S,k,pid).includes(+i))),lock:Object.keys(x.cls||{}).filter(i=>!knows(S,k,pid).includes(+i)).map(i=>x.cls[i]),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),krm:(S.krm||[]).slice(-30),kr:S.kr?Object.fromEntries(Object.keys(PAT).map(p=>[p,{f:S.kr[p].f,o:S.kr[p].o&&{x:S.kr[p].o.x,end:S.kr[p].o.end,pr:ordProg(S,S.kr[p].o)}}])):null,spies:S.spies,firms:S.firms,intel:(S.intel||[]).filter(x=>x.sh||me.roles.includes(x.role)||S.players.length<2).slice(-40),net:S.net||{},bld:S.bld||[],rv:rvView(S,S.players.length>1?me:null),up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
+ at:Object.fromEntries(Object.entries(S.at).map(([k,v])=>[k,attWord(v)])),pe:Object.fromEntries(Object.entries(S.pe).map(([k,x])=>[k,{loy:x.loy,st:x.st,know:knows(S,k,pid),cls:Object.fromEntries(Object.entries(x.cls||{}).filter(([i])=>knows(S,k,pid).includes(+i))),lock:Object.keys(x.cls||{}).filter(i=>!knows(S,k,pid).includes(+i)).map(i=>x.cls[i]),mine:Object.values(x.who||{}).filter(i=>i===pid).length,oth:[...new Set(Object.values(x.who||{}).filter(i=>i!==pid))]}])),el:S.el,gov:S.gov||{},krm:(S.krm||[]).slice(-30),kr:S.kr?Object.fromEntries(Object.keys(PAT).map(p=>[p,{f:S.kr[p].f,o:S.kr[p].o&&{x:S.kr[p].o.x,end:S.kr[p].o.end,pr:ordProg(S,S.kr[p].o)}}])):null,spies:S.spies,firms:S.firms,intel:(S.intel||[]).filter(x=>x.sh||me.roles.includes(x.role)||S.players.length<2).slice(-40),net:S.net||{},bld:S.bld||[],rv:rvView(S,S.players.length>1?me:null),up:S.up,run:S.run,evs:S.evs,appr:S.appr.filter(a=>a.st!=='done'),
  msg:S.msg.filter(m=>!m.to||m.to===pid||m.by===pid),led:S.led.slice(-50),log:S.log.slice(-90),ch:{land:S.ch.land,n:S.ch.n,k:S.ch.k,start:S.ch.start,end:S.ch.end,pr:chapterProg(S)},hist:S.hist||[],inq:S.inq,fl:S.fl,resl:S.resl||[],
  players:S.players.map(p=>({id:p.id,name:p.name,roles:p.roles,rank:rankOf(p),on:on.includes(p.id)})),
  me:{id:pid,name:me.name,roles:me.roles,rank:rankOf(me),xp:me.xp,codes:me.codes,sec:secOf(me)?{x:secOf(me)[0],n:Math.round(secProg(S,me)),of:secOf(me)[3]}:null,secDone:me.secDone,secMsg:me.secMsg||0,tap:me.tap}}}
@@ -311,3 +313,46 @@ function pressMonth(S){for(const k in S.pe){const x=S.pe[k];if(x.st!=='erpresst'
  if(rnd(S)<.3){const o=Object.keys(PERSONS).filter(q=>q!==k&&PERSONS[q][2]===l&&!S.pe[q].st);if(o.length){const q=pick(S,o),t=reveal(S,q,null,x.st==='erpresst'?'S':'L');if(t)log(S,`${pName(k)} liefert uns etwas über ${pName(q)}.`,'+')}}
  x.loy=cl(x.loy-(x.st==='erpresst'?5:3));
  if(x.loy<25&&rnd(S)<.5){const was=x.st;x.st='';x.loy=cl(x.loy-15);if(was==='erpresst'){S.g=cl(S.g-5);log(S,`${pName(k)} hat sich aus der Erpressung befreit und einen Anwalt eingeschaltet.`,'!')}else log(S,`${pName(k)} nimmt kein Geld mehr von uns.`,'!')}}}
+
+// ---------- Wahlen ----------
+const NOEL=['ru','cn','kp','af','sa','ae','qa','cu','vn','ml','sd','ly','eg','sy','dz','kz','de','ch'];
+export const EL_ACTS=['elprom','eldon','elscan','elpoll','inflp','inflc'];
+const headOf=(S,l)=>S.gov?.[l]||Object.keys(PERSONS).find(k=>PERSONS[k][2]===l&&PERSONS[k][8]==='H');
+function elInit(S){if(S.el)return;S.el={};S.gov||={};for(const l in LANDS){if(NOEL.includes(l))continue;const a=headOf(S,l),b=Object.keys(PERSONS).find(k=>PERSONS[k][2]===l&&PERSONS[k][8]==='O');if(!a||!b)continue;
+ const d=l==='us'?100:ri(S,140,1100);S.el[l]={t:S.t+d*DAY,a,b,sh:50+ri(S,-6,6),kw:S.pe[a].loy>=S.pe[b].loy?(rnd(S)<.8?'a':'b'):(rnd(S)<.8?'b':'a'),pat:pick(S,Object.keys(PAT)),n:0}}}
+export const elOf=(S,k)=>{const l=PERSONS[k]?.[2],e=S.el?.[l];return e&&(e.a===k||e.b===k)&&e.t-S.t<200*DAY&&e.t>S.t?e:null};
+function elAdd(S,k,n){const e=elOf(S,k);if(!e||!n)return'';e.inv=1;e.sh=Math.max(5,Math.min(95,e.sh+(e.a===k?n:-n)));const me=e.a===k?e.sh:100-e.sh;return`${pName(k)} liegt jetzt bei ${Math.round(me)} %.`}
+function elDrop(S,k){const e=elOf(S,k);if(!e)return;const l=PERSONS[k][2],o=Object.keys(PERSONS).filter(q=>PERSONS[q][2]===l&&q!==e.a&&q!==e.b&&catOf(q)==='P'&&!S.pe[q].st);if(!o.length){e.sh=e.a===k?10:90;return}const q=pick(S,o);if(e.a===k)e.a=q;else e.b=q;e.sh=e.a===q?42:58;log(S,`${LANDS[l][0]}: ${pName(q)} tritt an die Stelle von ${pName(k)}.`)}
+function elMonth(S){for(const l in S.el||{}){const e=S.el[l];if(S.t<e.t){if(e.t-S.t<200*DAY)e.sh+=Math.round((50-e.sh)*.05+(rnd(S)-.5)*4);e.sh=Math.max(5,Math.min(95,e.sh));
+  if(!e.warn&&e.t-S.t<45*DAY){e.warn=1;const w=e.kw==='a'?e.a:e.b;krm(S,e.pat,`${LANDS[l][0]} wählt in ${Math.round((e.t-S.t)/DAY)} Tagen. Wir wollen ${pName(w)} vorn sehen. Im Moment: ${Math.round(e.kw==='a'?e.sh:100-e.sh)} %.`,'Land antippen, Kandidaten antippen: fördern, Spender lenken, Skandal streuen, Umfragen fälschen, Influencer einsetzen.')}continue}
+ const res=e.sh+(rnd(S)-.5)*8,win=res>=50?e.a:e.b,lose=win===e.a?e.b:e.a,ok=(e.kw==='a'?e.a:e.b)===win;S.gov[l]=win;
+ S.at[l]=cl(S.at[l]+Math.round((S.pe[win].loy-50)/5));log(S,`Wahl in ${LANDS[l][0]}: ${pName(win)} gewinnt mit ${Math.round(Math.max(res,100-res))} %. ${pName(lose)} verliert.`,ok?'+':'!');
+ const k=S.kr?.[e.pat];if(k){if(ok&&e.inv){k.f=cl(k.f+12);S.e=cl(S.e+2);S.b+=25;led(S,'Zuwendung: '+PAT[e.pat][0],25,'b');krm(S,e.pat,`${pName(win)} hat gewonnen. So soll es sein. 25 Mio. $ sind unterwegs.`)}else if(ok){k.f=cl(k.f+4)}else{k.f=cl(k.f-(e.t-S.t<1&&e.warn?10:6));krm(S,e.pat,`${pName(win)} hat gewonnen. Das war nicht vereinbart.`)}}
+ const o=Object.keys(PERSONS).filter(q=>PERSONS[q][2]===l&&q!==win&&catOf(q)==='P'&&!['tot','verschwunden','gestürzt','zurückgetreten'].includes(S.pe[q].st));
+ const nb=o.includes(lose)&&rnd(S)<.5?lose:(o.length?pick(S,o):lose);S.el[l]={t:S.t+ri(S,700,1100)*DAY,a:win,b:nb,sh:52+ri(S,-5,5),kw:rnd(S)<.5?'a':'b',pat:pick(S,Object.keys(PAT)),n:(e.n||0)+1}}}
+// ---------- Influencer ----------
+const infOwn=S=>Object.keys(PERSONS).filter(k=>catOf(k)==='I'&&['erpresst','gekauft'].includes(S.pe[k].st));
+function infUse(S,l){const o=infOwn(S),loc=o.filter(k=>PERSONS[k][2]===l),k=loc[0]||o[0],x=S.pe[k];x.uses=(x.uses||[]).filter(t=>t>S.t-30*DAY);x.uses.push(S.t);let out={m:loc.length?1:.5,x:`Über ${pName(k)}${loc.length?'':', mit weniger Wirkung im Ausland'}.`};
+ if(x.uses.length>=3&&rnd(S)<.35){x.st='';x.loy=cl(x.loy-25);S.g=cl(S.g-6);out.m*=-.5;out.x=`${pName(k)} fliegt auf: Ein Journalist weist nach, dass die Beiträge bezahlt sind. Die Wirkung kehrt sich um.`;log(S,out.x,'!')}return out}
+// ---------- Erpressung: Forderungen und Veröffentlichung ----------
+export const DEM=[['Abstimmen, wie wir es sagen','stimmt beim Thema „{T}“ so ab, wie wir es verlangen'],['Öffentlich Stellung nehmen','spricht öffentlich über „{T}“, in unserem Sinn'],['Mit dem Militärchef reden','redet mit dem Militärchef über „{T}“'],['Mit dem Staatschef reden','bringt „{T}“ beim Staatschef zur Sprache'],['Unterlagen liefern','liefert interne Unterlagen zum Thema „{T}“'],['Vertrag platzen lassen','lässt die Vereinbarung zum Thema „{T}“ platzen'],['Geld abzweigen','zweigt Geld aus dem Bereich „{T}“ auf unsere Konten ab'],['Unseren Kandidaten stützen','stellt sich beim Thema „{T}“ hinter unseren Wunschkandidaten'],['Einen Rivalen belasten','belastet einen Rivalen beim Thema „{T}“'],['Peking abweisen','lässt chinesische Angebote zum Thema „{T}“ platzen'],['Moskau abweisen','weist Moskau beim Thema „{T}“ zurück'],['Zurücktreten','tritt zurück, offiziell wegen des Themas „{T}“']];
+export const TOP=['Ölvertrag','Dollar im Ölhandel','Militärbasis','Wahl','Pipeline','Hafenvertrag','Sanktionen','Waffenlieferungen','Kredit des Währungsfonds','Minenkonzessionen'];
+function demand(S,p,k,d,t){const x=S.pe[k],P0=PERSONS[k],l=P0[2],pw=x.pw||P0[4],ch=72-pw*2.5+(x.loy-50)/4+(x.st==='gekauft'?-8:0),dt=DEM[d][1].replace('{T}',TOP[t]);
+ if(rnd(S)*100>ch){x.loy=cl(x.loy-15);let m=`${pName(k)} weigert sich. Die Forderung „${DEM[d][0]}“ zum Thema „${TOP[t]}“ ist abgelehnt.`;if(rnd(S)<.25){x.st='';S.g=cl(S.g-5);m+=' Am nächsten Tag liegt ein Anwaltsschreiben auf dem Tisch. Der Hebel ist weg.'}log(S,m,'!');result(S,p.id,'Forderung abgelehnt',m);return}
+ const others=c=>Object.keys(PERSONS).filter(q=>q!==k&&PERSONS[q][2]===l&&catOf(q)===c&&!S.pe[q].st);const M=Math.max(1,Math.round(pw/2));let ex='';
+ switch(d){case 0:S.at[l]=cl(S.at[l]+M+(t===1&&OIL.includes(l)?3:0));ex=`${LANDS[l][0]} rückt näher an uns.`;break;
+  case 1:S.at[l]=cl(S.at[l]+2);S.e=cl(S.e+1);S.mood=cl(S.mood+1);ex='Die Rede wird überall zitiert.';break;
+  case 2:{const g=others('M')[0];if(g){S.pe[g].loy=cl(S.pe[g].loy+10);ex=`${pName(g)} ist uns jetzt geneigter.`}S.at[l]=cl(S.at[l]+2);break}
+  case 3:{const h=headOf(S,l);if(h&&h!==k){S.pe[h].loy=cl(S.pe[h].loy+8);ex=`${pName(h)} hört zu.`}S.at[l]=cl(S.at[l]+3);break}
+  case 4:{let n=0;for(const q of Object.keys(PERSONS).filter(q=>q!==k&&PERSONS[q][2]===l).slice(0,6)){if(n<2&&reveal(S,q,p.id,'S')){n++}}ex=n?`Wir wissen jetzt mehr über ${n} Personen in ${LANDS[l][0]}.`:'Die Unterlagen enthalten nichts Neues.';break}
+  case 5:{const r=rvTop(S,l);if(r){S.rv[r][l]=Math.max(0,S.rv[r][l]-1);ex=`${RIV[r][0]} verliert in ${LANDS[l][0]} an Boden.`}S.at[l]=cl(S.at[l]+2);break}
+  case 6:S.s+=5*pw;led(S,'Abgezweigt über '+pName(k),5*pw,'s');ex=`${5*pw} Mio. $ Schwarzgeld.`;break;
+  case 7:{const e=S.el?.[l];if(e&&e.t>S.t){const w=e.kw==='a'?e.a:e.b;ex=elAdd(S,w,Math.round(M*1.5)+(t===3?2:0))||''}else{S.at[l]=cl(S.at[l]+1);ex='Gerade steht keine Wahl an.'}break}
+  case 8:{const r=others('P')[0];if(r){S.pe[r].loy=cl(S.pe[r].loy-10);ex=elAdd(S,r,-5)||`${pName(r)} gerät unter Druck.`}break}
+  case 9:S.rv.cn[l]=Math.max(0,(S.rv.cn[l]||0)-1);S.at[l]=cl(S.at[l]+2);ex='Peking geht leer aus.';break;
+  case 10:S.rv.ru[l]=Math.max(0,(S.rv.ru[l]||0)-1);S.at[l]=cl(S.at[l]+2);ex='Moskau geht leer aus.';break;
+  case 11:x.st='zurückgetreten';S.at[l]=cl(S.at[l]+Math.round((50-x.loy)/6)+3);elDrop(S,k);ex='Ein Platz ist frei geworden.';break}
+ const m=`${pName(k)} ${dt}. ${ex}`;log(S,m,'+');result(S,p.id,'Forderung erfüllt',m);xpAll(S,p.id,6)}
+function publish(S,p,k){const x=S.pe[k],l=PERSONS[k][2],f=PERSONS[k][6].find((q,i)=>q[0]==='*'&&x.know.includes(i)).slice(1);const sw=Math.round((50-x.loy)/4);
+ x.st='gestürzt';S.at[l]=cl(S.at[l]+sw);S.mood=cl(S.mood-1);S.g=cl(S.g-2);S.e=cl(S.e+2);elDrop(S,k);
+ const m=`Veröffentlicht: ${f} ${pName(k)} ist erledigt.`;log(S,m,'!');result(S,p.id,'Akte veröffentlicht',m)}

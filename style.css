@@ -90,3 +90,5 @@ form.sd{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--ln)}.sd
 .how{display:block;margin-top:6px;padding-top:6px;border-top:1px solid #ffffff22;font-size:13px;color:#cfcdca}
 .oilv{white-space:nowrap}
 .cat{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:42px;padding:0 4px;margin-top:6px;border-bottom:1px solid var(--ln);font:600 15px BC;letter-spacing:.02em;color:#e8e6e3}.cat em{font-style:normal;color:var(--mu);font:500 13px Barlow}.cat::before{content:'›';display:inline-block;width:14px;margin-right:6px;transition:transform .15s;color:var(--mu)}.cat.on::before{transform:rotate(90deg)}.cat span{flex:1;text-align:left}
+#nel{display:block;width:100%;text-align:left;padding:8px 16px;border-bottom:1px solid var(--ln);font:600 14px Barlow;color:#ffd27a}
+.kw{font-style:normal;font:600 11px/16px Barlow;background:#1f3a24;color:#9fe0a8;border:1px solid #3c7a46;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:1px}
