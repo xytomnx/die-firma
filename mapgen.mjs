@@ -4,7 +4,7 @@ const R=Math.PI/180;
 const raw=(lon,lat)=>[lon/360*W+W/2,520-lat*6.6-Math.max(0,lat-40)*.9];
 const proj=geoProjection((l,p)=>{const[x,y]=raw(l/R,p/R);return[x-W/2,-(y-520)]}).scale(1).translate([W/2,520]).precision(.3);
 const path=geoPath(proj).digits(1);
-const iso={us:840,ve:862,ir:364,iq:368,ng:566,kz:398,de:276,fr:250,gb:826,ru:643,cn:156,tr:792,sa:682,ae:784,eg:818,et:231,za:710,cd:180,br:76,co:170,mx:484,pa:591,cu:192,at:40,pl:616,ge:268,in:356,pk:586,id:360,ph:608,jp:392,ch:756,cy:196,lb:422,rs:688,ma:504};
+const iso={us:840,ve:862,ir:364,iq:368,ng:566,kz:398,de:276,fr:250,gb:826,ru:643,cn:156,tr:792,sa:682,ae:784,eg:818,et:231,za:710,cd:180,br:76,co:170,mx:484,pa:591,cu:192,at:40,pl:616,ge:268,in:356,pk:586,id:360,ph:608,jp:392,ch:756,cy:196,lb:422,rs:688,ma:504,ca:124,gl:304,kr:410,au:36,ua:804,es:724,it:380,se:752,no:578,nl:528,gr:300,il:376,sy:760,af:4,qa:634,kp:408,tw:158,vn:704,th:764,my:458,gh:288,ke:404,ly:434,dz:12,sd:729,ml:466,ao:24,ar:32,cl:152,pe:604};
 const inv=Object.fromEntries(Object.entries(iso).map(([k,v])=>[v,k]));
 const f=feature(t,t.objects.countries).features.filter(x=>x.properties.name!=='Antarctica');
 const C=f.map(x=>[inv[+x.id]||'',path(x)]).filter(x=>x[1]);

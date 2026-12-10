@@ -1,3 +1,4 @@
+import{P1}from'./p/a.js';import{P2}from'./p/b.js';import{P3}from'./p/c.js';import{P4}from'./p/d.js';import{P5}from'./p/e.js';
 // Länder: [Name, Ort, lat, lon, Starthaltung 0-100]
 export const LANDS={
 us:['USA','Washington',38.9,-77,70],ve:['Venezuela','Caracas',10.5,-66.9,28],ir:['Iran','Teheran',35.7,51.4,12],iq:['Irak','Bagdad',33.3,44.4,42],ng:['Nigeria','Abuja',9.1,7.4,44],kz:['Kasachstan','Astana',51.2,71.4,36],
@@ -5,7 +6,8 @@ de:['Deutschland','Berlin',52.5,13.4,58],fr:['Frankreich','Paris',48.9,2.4,50],g
 sa:['Saudi-Arabien','Riad',24.7,46.7,55],ae:['Emirate','Dubai',25.2,55.3,58],eg:['Ägypten','Kairo',30,31.2,50],et:['Äthiopien','Addis Abeba',9,38.8,45],za:['Südafrika','Pretoria',-25.7,28.2,42],cd:['Kongo','Kinshasa',-4.3,15.3,38],
 br:['Brasilien','Brasília',-15.8,-47.9,46],co:['Kolumbien','Bogotá',4.7,-74.1,52],mx:['Mexiko','Mexiko-Stadt',19.4,-99.1,50],pa:['Panama','Panama-Stadt',9,-79.5,60],cu:['Kuba','Havanna',23.1,-82.4,15],at:['Österreich','Wien',48.2,16.4,55],
 pl:['Polen','Warschau',52.2,21,65],ge:['Georgien','Tiflis',41.7,44.8,52],in:['Indien','Neu-Delhi',28.6,77.2,50],pk:['Pakistan','Islamabad',33.7,73,40],id:['Indonesien','Jakarta',-6.2,106.8,48],ph:['Philippinen','Manila',14.6,121,58],
-jp:['Japan','Tokio',35.7,139.7,66],ch:['Schweiz','Zürich',47.4,8.5,54],cy:['Zypern','Nikosia',35.2,33.4,52],lb:['Libanon','Beirut',33.9,35.5,40],rs:['Serbien','Belgrad',44.8,20.5,38],ma:['Marokko','Rabat',34,-6.8,54]};
+jp:['Japan','Tokio',35.7,139.7,66],ch:['Schweiz','Zürich',47.4,8.5,54],cy:['Zypern','Nikosia',35.2,33.4,52],lb:['Libanon','Beirut',33.9,35.5,40],rs:['Serbien','Belgrad',44.8,20.5,38],ma:['Marokko','Rabat',34,-6.8,54],
+ca:['Kanada','Ottawa',45.4,-75.7,68],gl:['Grönland','Nuuk',64.2,-51.7,60],kr:['Südkorea','Seoul',37.6,127,70],au:['Australien','Canberra',-35.3,149.1,72],ua:['Ukraine','Kiew',50.5,30.5,62],es:['Spanien','Madrid',40.4,-3.7,60],it:['Italien','Rom',41.9,12.5,58],se:['Schweden','Stockholm',59.3,18.1,62],no:['Norwegen','Oslo',59.9,10.8,64],nl:['Niederlande','Den Haag',52.1,4.3,64],gr:['Griechenland','Athen',38,23.7,55],il:['Israel','Jerusalem',31.8,35.2,70],sy:['Syrien','Damaskus',33.5,36.3,12],af:['Afghanistan','Kabul',34.5,69.2,15],qa:['Katar','Doha',25.3,51.5,55],kp:['Nordkorea','Pjöngjang',39,125.8,5],tw:['Taiwan','Taipeh',25,121.6,70],vn:['Vietnam','Hanoi',21,105.8,42],th:['Thailand','Bangkok',13.8,100.5,52],my:['Malaysia','Kuala Lumpur',3.1,101.7,50],gh:['Ghana','Accra',5.6,-0.2,55],ke:['Kenia','Nairobi',-1.3,36.8,56],ly:['Libyen','Tripolis',32.9,13.2,30],dz:['Algerien','Algier',36.8,3.1,35],sd:['Sudan','Khartum',15.6,32.5,25],ml:['Mali','Bamako',12.6,-8,30],ao:['Angola','Luanda',-8.8,13.2,40],ar:['Argentinien','Buenos Aires',-34.6,-58.4,50],cl:['Chile','Santiago',-33.4,-70.7,58],pe:['Peru','Lima',-12,-77,52]};
 export const OIL=['ve','ir','iq','ng','kz'];
 export const PARTIES={H:['Heimatblock','rechts',22],B:['Bürgerforum','konservativ',28],S:['Sozialer Aufbruch','links',25],K:['Klimabund','ökologisch-liberal',18]};
 // Personen: Name, Amt, Land, Loyalität, Macht, Geschlecht, Fakten (* = erpressbar)
@@ -116,3 +118,13 @@ export const CHAPS=[
 {id:'wkrieg',n:'Der leise Krieg',k:'{L} greift unsere Konzerne an. Antwortet mit Streiks, Sabotage und Währungsangriffen, bis es einlenkt.',days:150,lands:['cn','ru','tr','ve','ir'],g:'prog',acts:['strike','sabo','curr','smear','bribe'],need:7,at:1},
 {id:'stell',n:'Fremder Boden',k:'In {L} kämpfen andere für uns und andere gegen uns. Unsere Seite muss halten.',days:160,lands:['cd','lb','et','pk','ge'],g:'prog',acts:['train','arm','aid','raid','drill','recruit'],need:7,at:1},
 {id:'leak',n:'Das Leck',k:'Tausende Seiten sind draußen. Bringt die Geheimhaltung bis zum Stichtag über 75.',days:100,lands:['us'],g:'secr',min:75,hit:-30}];
+
+Object.assign(PERSONS,P1,P2,P3,P4,P5);
+// Kategorie: P Politik, M Militär und Sicherheit, W Wirtschaft, I Medien und Influencer, J Justiz
+export const CATS={P:'Politik',M:'Militär und Sicherheit',W:'Wirtschaft',I:'Medien und Influencer',J:'Justiz'};
+export function catOf(k){const p=PERSONS[k];if(p[7])return p[7];const r=p[1];
+ if(/Influencer|Reporter|Journalist|Medien|Sender|Moderator/.test(r))return'I';
+ if(/Anwalt|Anwältin|Richter|Staatsanwalt/.test(r))return'J';
+ if(/General|Armee|Admiral|Oberst|Geheimdienst|Spionage|Polizei|Analyst|Rebellen|Sicherheitsberater|Brigade/.test(r))return'M';
+ if(/Minister|Senator|Abgeordnete|Stabschef|Oppositions|Spitzenkandidat|Präsident|Prinz|Diplomat|Vermittlerin|Stammesführer|Kanzler/.test(r))return'P';
+ return'W'}

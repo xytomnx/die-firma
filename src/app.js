@@ -1,5 +1,5 @@
 import * as E from './engine.js';
-import {W,H,C,POS} from './map.gen.js';
+import {W,H,C,POS} from './map.gen.js';import HASIMG from './imgs.gen.js';import {CATS,catOf} from './data.js';
 const API='https://yqkzkzdywgosmamvpwvn.supabase.co/functions/v1/firma';
 const $=s=>document.querySelector(s),root=$('#root');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -11,8 +11,7 @@ const dF=o=>{const f=new Intl.DateTimeFormat('de-DE',{timeZone:'UTC',...o});retu
 const mio=n=>(Math.abs(n)>=1000?(n/1000).toLocaleString('de-DE',{maximumFractionDigits:2})+' Mrd.':Math.round(n)+' Mio.');
 const days=ms=>{const d=ms/E.DAY;return d<1?'Noch heute':Math.ceil(d)===1?'Noch 1 Tag':`Noch ${Math.ceil(d)} Tage`};
 const low=x=>x[0].toLowerCase()+x.slice(1);
-const NOIMG=['lavigne','okafor','kessel','rocha','holm','raman','wei','orlik','amira','marlow'];
-const img=(p,c='')=>NOIMG.includes(p)?`<span class="ini ${c}" aria-hidden="true">${PERSONS[p][0].split(' ').map(w=>w[0]).join('')}</span>`:`<img src="img/${p}.webp" alt="" class="${c}" loading="lazy">`;
+const img=(p,c='')=>!HASIMG.has(p)?`<span class="ini ${c}" aria-hidden="true">${PERSONS[p][0].split(' ').map(w=>w[0]).join('')}</span>`:`<img src="img/${p}.webp" alt="" class="${c}" loading="lazy">`;
 
 // ---------- Verbindung ----------
 let V=null,recv=0,tok=null,local=null,busy=false,pollT,fails=0;
@@ -124,7 +123,7 @@ function pop(){const el=$('#pop');if(!el)return;const l=ui.pop;if(!l){el.hidden=
  const evs=V.evs.filter(v=>EV[v.id]&&E.evl(v)===l);if(ui.ev&&!evs.some(v=>v.id===ui.ev))ui.ev=null;const v=evs.find(x=>x.id===ui.ev)||(ui.info?null:evs[0]);let h;
  if(v){const e=EV[v.id];h=`<div class="ph1"><div><h2>${esc(E.sub(e.n,l,v.p))}</h2><small>${LANDS[l][1]}, ${low(days(v.end-V.t))}</small></div><button class="x" data-a="close" aria-label="Schließen">×</button></div><div class="pb">${evHtml(v)}<div class="row">${evs.length>1?`<button class="btn" data-a="evnext:${evs[(evs.indexOf(v)+1)%evs.length].id}">Nächstes Ereignis</button>`:''}<button class="btn" data-a="info">${LANDS[l][0]}</button></div></div>`}
  else{const rn=V.run.filter(r=>r.land===l),sp=V.spies.filter(s=>s.land===l),pe=Object.keys(PERSONS).filter(k=>PERSONS[k][2]===l);
-  h=`<div class="ph1 n"><div><h2>${LANDS[l][0]}</h2><small>Haltung: ${V.at[l]}</small></div><button class="x" data-a="close" aria-label="Schließen">×</button></div><div class="pb">${rn.map(r=>`<div class="kv"><span>${ACTS[r.a].n}</span>${days(r.end-V.t)}</div>`).join('')}${sp.map(s=>`<div class="kv"><span>Spitzel</span>${esc(s.n)}${s.busy>V.t?', im Einsatz':''}</div>`).join('')}${evs.map(v=>`<button class="op" data-a="evnext:${v.id}"><span>${esc(E.sub(EV[v.id].n,l,v.p))}</span><em>${days(v.end-V.t)}</em></button>`).join('')}${pe.map(k=>`<button class="it" data-a="sheet:person:${k}">${img(k,V.pe[k].st==='tot'?'dead':'')}<div><b>${PERSONS[k][0]}</b><small>${PERSONS[k][1]}${V.pe[k].st?', '+V.pe[k].st:''}</small></div></button>`).join('')}${netHtml(l)}<button class="op main" data-a="sheet:neu:${l}" style="margin-top:14px"><span>Aktion hier</span></button></div>`}
+  h=`<div class="ph1 n"><div><h2>${LANDS[l][0]}</h2><small>Haltung: ${V.at[l]}</small></div><button class="x" data-a="close" aria-label="Schließen">×</button></div><div class="pb">${rn.map(r=>`<div class="kv"><span>${ACTS[r.a].n}</span>${days(r.end-V.t)}</div>`).join('')}${sp.map(s=>`<div class="kv"><span>Spitzel</span>${esc(s.n)}${s.busy>V.t?', im Einsatz':''}</div>`).join('')}${evs.map(v=>`<button class="op" data-a="evnext:${v.id}"><span>${esc(E.sub(EV[v.id].n,l,v.p))}</span><em>${days(v.end-V.t)}</em></button>`).join('')}${Object.keys(CATS).map(c=>{const ks=pe.filter(k=>catOf(k)===c).sort((a,b)=>(PERSONS[b][8]==='H')-(PERSONS[a][8]==='H')||PERSONS[b][4]-PERSONS[a][4]);if(!ks.length)return'';const op=(ui.co||{P:1})[c];return`<button class="cat${op?' on':''}" data-a="cato:${c}"><span>${CATS[c]}</span><em>${ks.length}</em></button>${op?ks.map(k=>`<button class="it" data-a="sheet:person:${k}">${img(k,V.pe[k].st==='tot'?'dead':'')}<div><b>${PERSONS[k][0]}</b><small>${PERSONS[k][1]}${V.pe[k].st?', '+V.pe[k].st:''}${V.pe[k].know.length?' · Akte':''}</small></div></button>`).join(''):''}`}).join('')}${netHtml(l)}<button class="op main" data-a="sheet:neu:${l}" style="margin-top:14px"><span>Aktion hier</span></button></div>`}
  el.hidden=false;const sc=el.querySelector('.pb')?.scrollTop||0;const key=l+(v?.id||'');if(set('#pop',h)&&cache.popk===key){const b=el.querySelector('.pb');if(b)b.scrollTop=sc}cache.popk=key;
  pop.pos=()=>{if(!ui.pop||small()){el.style.left=el.style.top='';return}const m=document.querySelector(`.mk[data-l="${ui.pop}"]`),p=POS[ui.pop],x=m?parseFloat(m.style.left):p[0]*cam.k+cam.x,y=m?parseFloat(m.style.top):p[1]*cam.k+cam.y,[w,hh]=size(),pw=el.offsetWidth,ph=el.offsetHeight;let X=x+40;if(X+pw>w-12)X=x-40-pw;if(X<12)X=Math.max(12,Math.min(w-pw-12,x-pw/2));const Y=Math.max(12,Math.min(hh-ph-56,y-ph/2));el.style.left=X+'px';el.style.top=Math.max(12,Y)+'px'};pop.pos()}
 
@@ -182,6 +181,7 @@ const A={
  async act(x){const[a,tg]=x.split(':');if(await cmd({o:'act',a,tg})){const w=V.appr.some(q=>q.by===V.me.id&&q.a===a&&q.tg===tg&&q.st==='wait');toast(w?'Freigabe angefragt':'Aktion gestartet');if(ui.sheet!=='person'){ui.sheet=null;ui.act=null}}},
  async net(x){const[l,k]=x.split(':');if(await cmd({o:'net',l,k}))toast(V.appr.some(q=>q.k==='net'&&q.l===l&&q.nk===k&&q.st==='wait')?'Freigabe angefragt':'Ausbau gestartet')},
  async ishare(id){if(await cmd({o:'ishare',id}))toast('Weitergegeben')},async cleak(k){if(await cmd({o:'cleak',k}))toast('Weitergegeben')},
+ cato(c){ui.co||={P:1};ui.co[c]=!ui.co[c]},
  async appr(x){const[id,d]=x.split(':');if(await cmd({o:'appr',id,d})&&d==='again')toast('Erneut gesendet')},
  async share(k){if(await cmd({o:'share',k}))toast('Geteilt')},async up(k){await cmd({o:'up',k})},async spypay(id){if(await cmd({o:'spypay',id}))toast('Prämie gezahlt')},async spymove(x){const[id,l]=x.split(':');if(await cmd({o:'spymove',id,l}))ui.arg=null},async tapp(id){await cmd({o:'tapp',id})},
  goto(l){ui.sheet=null;ui.pop=null;A.land(l);ui.info=1},

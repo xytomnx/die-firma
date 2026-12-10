@@ -276,7 +276,7 @@ function rvView(S,me){const R=rvInit(S),o={},rs=me?me.roles:['L','M','S'];for(co
 
 // ---------- Lageberichte (C = nur eigene Abteilung, D = teilbar) ----------
 function intel(S,role,cl,l,x){(S.intel||=[]).push({id:nid(S),t:S.t,role,cl,l,x,sh:0});if(S.intel.length>60)S.intel.shift()}
-export function ensure(S){for(const k in PERSONS)if(!S.pe[k]){const p=PERSONS[k];S.pe[k]={loy:p[3],pw:p[4],know:[],st:''}}S.intel||=[]}
+export function ensure(S){for(const l in LANDS)if(!(l in S.at))S.at[l]=LANDS[l][4];for(const k in PERSONS)if(!S.pe[k]){const p=PERSONS[k];S.pe[k]={loy:p[3],pw:p[4],know:[],st:''}}S.intel||=[]}
 export const ROLEN={L:'Leitung',M:'Militär',S:'Spionage'};
 
 // ---------- Der Kreis: Auftraggeber ----------
