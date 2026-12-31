@@ -131,7 +131,7 @@ svg.radar{width:100%;max-width:340px;display:block;margin:0 auto}
       <div class="card"><div class="mut">Laufen</div><div class="big" id="f-rn">–</div></div>
     </div>
     <h2>Leistungsprofil</h2>
-    <div class="card"><svg class="radar" id="f-radar" viewBox="-30 0 420 350"></svg><div class="mut" style="font-size:12px;margin-top:6px">Schwimmen, Rad, Laufen: längste Einheit im Verhältnis zur Renndistanz. Kraft: 2 pro Woche = 100 %. Plan: erledigte geplante Einheiten. Erholung: Schnitt der WHOOP-Erholung.</div></div>
+    <div class="card"><svg class="radar" id="f-radar" viewBox="-30 0 420 350"></svg><div class="mut" style="font-size:12px;margin-top:6px">Schwimmen, Rad, Laufen: längste Einheit im Verhältnis zur Renndistanz. Kraft: 2 pro Woche = 100 %. Erholung: Schnitt der WHOOP-Erholung.</div></div>
     <h2>Bereit fürs Rennen</h2>
     <div class="card" id="f-ready"></div>
   </section>
@@ -222,7 +222,7 @@ function rFort(){const d28=iso(add(parse(TODAY),-28)),A=D.acts.filter(a=>String(
   const R={swim:lg.swim/1900,bike:lg.bike/90000,run:lg.run/21100};
   const past=D.plan.filter(p=>p.date>=d28&&p.date<=TODAY),pl=past.length?past.filter(p=>S.done[p.id]).length/past.length:0;
   const rv=D.well.filter(w=>w.id>=d28&&w.readiness!=null).map(w=>w.readiness),erh=rv.length?rv.reduce((a,b)=>a+b)/rv.length/100:0;
-  radar([['Schwimmen',R.swim],['Rad',R.bike],['Laufen',R.run],['Kraft',kr/8],['Plan',pl],['Erholung',erh]]);
+  radar([['Schwimmen',R.swim],['Rad',R.bike],['Laufen',R.run],['Kraft',kr/8],['Erholung',erh]]);
   $('f-ready').innerHTML=[['swim',lg.swim,'1,9 km',v=>num(v)+' m'],['bike',lg.bike,'90 km',v=>num(v/1000)+' km'],['run',lg.run,'21,1 km',v=>num(v/1000,1)+' km']].map(([k,v,g,f])=>`<div style="margin:6px 0 12px"><div class="row" style="font-size:14px;margin-bottom:6px"><span class="sp">${SP[k].n}</span><span class="mut">${f(v)} von ${g}</span></div><div class="bar"><i style="width:${Math.min(100,R[k]*100)}%;background:${SP[k].c}"></i></div></div>`).join('')}
 function radar(ax){const cx=180,cy=170,Rr=104,n=ax.length,P=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
   const v=ax.map(([,x])=>Math.max(0,Math.min(1,x||0))),score=Math.round(v.reduce((a,b)=>a+b,0)/n*100);
