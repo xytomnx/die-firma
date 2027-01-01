@@ -275,6 +275,7 @@ $('wPrev').onclick=()=>{S.week--;render()};$('wNext').onclick=()=>{S.week++;rend
 addEventListener('resize',render);
 
 show(S.tok?'heute':'setup');load();
+const BUILD='2027-01-01-2';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!location.search.includes('v='+v))location.replace('./?v='+v)}).catch(()=>{});
 }
 </script>
 </body>
