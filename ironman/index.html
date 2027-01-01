@@ -193,7 +193,7 @@ nav button.on{background:rgba(255,255,255,.12);color:var(--or)}
 <script>
 {
 const FN='https://yqkzkzdywgosmamvpwvn.supabase.co/functions/v1/intervals-mcp';
-const RACE_DEFAULT='2027-10-24';
+const RACE_DEFAULT='2027-10-31';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -205,7 +205,7 @@ const hm=s=>s?Math.floor(s/3600)+' h '+pad(Math.round(s%3600/60)):'–';
 const SP={swim:{n:'Schwimmen',c:'#0a84ff'},bike:{n:'Rad',c:'#ff6a2b'},run:{n:'Laufen',c:'#30d158'},kraft:{n:'Kraft',c:'#bf5af2'},other:{n:'Sonstiges',c:'#8e8e93'}};
 const sportOf=t=>{t=String(t||'');if(/Swim|🏊/i.test(t))return'swim';if(/Ride|Bike|Cycl|🚴/i.test(t))return'bike';if(/Run|🏃/i.test(t))return'run';if(/Weight|Strength|Workout|Gym|Kettle|🏋|🔔/i.test(t))return'kraft';return'other'};
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const S={tok:LS.get('tok',''),race:LS.get('race','')||RACE_DEFAULT,done:LS.get('done',{}),tab:'heute',week:0,day:TODAY,open:{},fr:28,hr:30};
+const S={tok:LS.get('tok',''),race:(LS.get('race','')&&LS.get('race','')!=='2027-10-24')?LS.get('race',''):RACE_DEFAULT,done:LS.get('done',{}),tab:'heute',week:0,day:TODAY,open:{},fr:28,hr:30};
 let D={well:[],acts:[],plan:[],weeks:[],...LS.get('cache2',{})};
 
 const TABS=[['heute','Heute','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['erholung','Erholung','<path d="M3 12h4l2-5 4 10 2-5h6"/>'],['training','Training','<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'],['fortschritt','Fortschritt','<path d="M6 20V13M12 20V5M18 20v-9"/>']];
@@ -360,7 +360,7 @@ $('cancelSet').onclick=()=>show(S.tok?'heute':'setup');
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,150)});
 
 show(S.tok?'heute':'setup');load();
-const BUILD='2027-01-01-3';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!location.search.includes('v='+v))location.replace('./?v='+v)}).catch(()=>{});
+const BUILD='2027-01-01-4';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&v!==BUILD&&!location.search.includes('v='+v))location.replace('./?v='+v)}).catch(()=>{});
 }
 </script>
 </body>
