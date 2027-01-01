@@ -56,6 +56,21 @@ nav button.on{background:rgba(255,255,255,.12);color:var(--or)}
 .gear{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 svg.radar{width:100%;max-width:340px;display:block;margin:0 auto}
 .err{color:var(--red);font-size:14px;margin:4px 0 10px}
+.wk{padding:14px 16px 10px}
+.wk .hd{display:flex;align-items:center}.wk .hd b{font-size:17px;font-weight:600}
+.sel{position:relative;margin-left:auto}.sel select{-webkit-appearance:none;appearance:none;background:transparent;border:0;color:#fff;font:600 13px -apple-system,system-ui;padding:6px 18px 6px 22px}
+.sel::before{content:'';position:absolute;left:2px;top:50%;width:14px;height:14px;margin-top:-7px;border:1.5px solid var(--or);border-radius:50%}
+.sel::after{content:'';position:absolute;right:4px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.wk .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 12px}
+.wk .kp span{display:block;font-size:12px;color:var(--mut)}.wk .kp b{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.wk .l12{font-size:12px;color:var(--mut);margin-bottom:2px}
+svg.wkc{width:100%;height:120px;display:block}
+.rec{display:flex;align-items:flex-end;gap:14px}
+.rec .pc{font:700 44px/1 -apple-system,"SF Pro Display",system-ui;letter-spacing:-.03em}
+.rec .pc small{font-size:20px;font-weight:600;margin-left:1px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:12px;border-top:.5px solid rgba(255,255,255,.1)}
+.mini span{display:block;font-size:12px;color:var(--mut)}.mini b{font-size:17px;font-weight:600}
+.spark{display:flex;gap:3px;align-items:flex-end;height:34px;flex:1}.spark i{flex:1;border-radius:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -78,15 +93,12 @@ svg.radar{width:100%;max-width:340px;display:block;margin:0 auto}
 
   <section class="view" id="v-heute">
     <div class="mut" id="h-date"></div><h1>Heute</h1>
-    <div class="card row" style="gap:18px">
-      <div class="ring" id="h-ring"></div>
-      <div class="grid2" style="flex:1;gap:14px 8px">
-        <div><div class="mut">HRV</div><div class="big" id="h-hrv">–</div></div>
-        <div><div class="mut">Ruhepuls</div><div class="big" id="h-rhr">–</div></div>
-        <div><div class="mut">Schlaf</div><div class="big" id="h-sleep">–</div></div>
-        <div><div class="mut" id="h-cl">Woche</div><div class="big" id="h-count" style="font-size:20px">–</div></div>
-      </div>
+    <div class="card">
+      <div class="rec"><div><div class="mut">Erholung</div><div class="pc" id="h-rec">–</div></div><div class="spark" id="h-spark"></div></div>
+      <div id="h-stat" style="font-size:14px;font-weight:600;margin-top:6px"></div>
+      <div class="mini"><div><span>HRV</span><b id="h-hrv">–</b></div><div><span>Ruhepuls</span><b id="h-rhr">–</b></div><div><span>Schlaf</span><b id="h-sleep">–</b></div></div>
     </div>
+    <div class="card wk" style="margin-top:12px" id="wk-heute"></div>
     <h2>Einheiten heute</h2>
     <div class="card" id="h-sess"></div>
     <h2>Morgen</h2>
@@ -98,6 +110,7 @@ svg.radar{width:100%;max-width:340px;display:block;margin:0 auto}
     <div class="row"><button class="gear" id="wPrev" aria-label="Vorherige Woche">‹</button><b class="sp" style="text-align:center" id="t-range"></b><button class="gear" id="wNext" aria-label="Nächste Woche">›</button></div>
     <div class="days" id="t-days" style="margin-top:14px"></div>
     <div class="card" id="t-day"></div>
+    <div class="card wk" style="margin-top:12px" id="wk-training"></div>
     <h2>Soll und Ist</h2>
     <div class="card" id="t-soll"></div>
     <h2>Logbuch</h2>
@@ -134,6 +147,8 @@ svg.radar{width:100%;max-width:340px;display:block;margin:0 auto}
     <div class="card"><svg class="radar" id="f-radar" viewBox="-30 0 420 350"></svg><div class="mut" style="font-size:12px;margin-top:6px">Schwimmen, Rad, Laufen: längste Einheit im Verhältnis zur Renndistanz. Kraft: 2 pro Woche = 100 %. Erholung: Schnitt der WHOOP-Erholung.</div></div>
     <h2>Bereit fürs Rennen</h2>
     <div class="card" id="f-ready"></div>
+    <h2>Entwicklung</h2>
+    <div class="card wk" id="wk-fort"></div>
   </section>
 </div>
 <nav id="nav"></nav>
@@ -193,14 +208,32 @@ document.body.addEventListener('click',e=>{const c=e.target.closest('[data-chk]'
 
 /* views */
 function rHeute(){$('h-date').textContent=fmtD(TODAY);const w=wellOn(TODAY)||lastWell(),r=w?.readiness;
-  ring($('h-ring'),(r??0)/100,recC(r),r!=null?Math.round(r)+'%':'–');
-  $('h-hrv').innerHTML=w?.hrv!=null?num(w.hrv)+'<small>ms</small>':'–';$('h-rhr').innerHTML=w?.restingHR!=null?num(w.restingHR)+'<small>bpm</small>':'–';$('h-sleep').innerHTML=w?.sleepSecs?num(w.sleepSecs/3600,1)+'<small>h</small>':'–';
-  if(S.race){$('h-cl').textContent='Bis zum Rennen';$('h-count').innerHTML=Math.max(0,Math.round((parse(S.race)-parse(TODAY))/864e5))+'<small>Tage</small>'}else{const wk=weekOf(TODAY);$('h-cl').textContent='Woche';$('h-count').textContent=wk?wk.title.replace(/^\S+\s/,'').replace(/ \(.*\)/,''):'–'}
-  $('h-sess').innerHTML=sessHTML(TODAY);$('h-next').innerHTML=sessHTML(iso(add(parse(TODAY),1)))}
+  $('h-rec').innerHTML=r!=null?Math.round(r)+'<small>%</small>':'–';$('h-rec').style.color=recC(r);
+  $('h-stat').textContent=r==null?'':r>=67?'Bereit für hart':r>=34?'Locker trainieren':'Erholung priorisieren';$('h-stat').style.color=recC(r);
+  $('h-spark').innerHTML=last14().map(d=>{const v=wellOn(d)?.readiness;return`<i style="height:${v!=null?Math.max(8,v):6}%;background:${v!=null?recC(v):'#2c2c2e'};opacity:${d===(w?.id)?1:.55}"></i>`}).join('');
+  $('h-hrv').textContent=w?.hrv!=null?num(w.hrv)+' ms':'–';$('h-rhr').textContent=w?.restingHR!=null?num(w.restingHR)+' bpm':'–';$('h-sleep').textContent=w?.sleepSecs?Math.floor(w.sleepSecs/3600)+' h '+pad(Math.round(w.sleepSecs%3600/60)):'–';
+  weekCard('wk-heute');$('h-sess').innerHTML=sessHTML(TODAY);$('h-next').innerHTML=sessHTML(iso(add(parse(TODAY),1)))}
+const WKS={alle:'Alle Sportarten',bike:'Rad',swim:'Schwimmen',run:'Laufen',kraft:'Kraft'};
+let wkSport=LS.get('wkSport','alle');
+function fmtH(s){const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?h+'h '+m+'min':m+'min'}
+function weekCard(id){const el=$(id);if(!el)return;const now=new Date(),mon=add(now,-((now.getDay()+6)%7));mon.setHours(0,0,0,0);
+  const fit=a=>wkSport==='alle'||sportOf(a.type)===wkSport;
+  const wk=[...Array(12)].map((_,i)=>{const s=add(mon,(i-11)*7),e=add(s,7),A=D.acts.filter(a=>{const t=parse(a.start_date_local);return t>=s&&t<e&&fit(a)});return{s,t:A.reduce((x,a)=>x+(a.moving_time||0),0),d:A.reduce((x,a)=>x+(a.distance||0),0),el:A.reduce((x,a)=>x+(a.total_elevation_gain||0),0),n:A.length}});
+  const c=wk[11],dist=wkSport==='kraft'?'–':wkSport==='swim'?num(c.d)+' m':num(c.d/1000,2)+' km';
+  el.innerHTML=`<div class="hd"><b>Diese Woche</b><label class="sel"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden">Sportart</span><select>${Object.entries(WKS).map(([k,v])=>`<option value="${k}"${k===wkSport?' selected':''}>${v}</option>`).join('')}</select></label></div>
+  <div class="kp"><div><span>Zeit</span><b>${fmtH(c.t)}</b></div><div><span>Distanz</span><b>${dist}</b></div><div><span>${wkSport==='swim'||wkSport==='kraft'?'Einheiten':'Höhenmeter'}</span><b>${wkSport==='swim'||wkSport==='kraft'?c.n:num(c.el)+' m'}</b></div></div>
+  <div class="l12">Letzte 12 Wochen</div><svg class="wkc"></svg>`;
+  el.querySelector('select').onchange=e=>{wkSport=e.target.value;LS.set('wkSport',wkSport);['wk-heute','wk-training','wk-fort'].forEach(weekCard)};
+  const svg=el.querySelector('svg'),W=svg.clientWidth||300,H=120,R=52,top=10,bot=H-22,mx=Math.max(3600,...wk.map(w=>w.t)),ceil=Math.ceil(mx/3600/2)*2*3600,X=i=>4+i*(W-R-12)/11,Y=v=>bot-(v/ceil)*(bot-top);
+  const grid=[0,.5,1].map(f=>{const y=Y(ceil*f);return`<line x1="0" x2="${W-R+4}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.08)"/><text x="${W}" y="${y+4}" fill="rgba(235,235,245,.55)" font-size="11" text-anchor="end">${Math.round(ceil*f/3600)}h 0min</text>`}).join('');
+  let months='',lastM=-1;wk.forEach((w,i)=>{const m=w.s.getMonth();if(m!==lastM&&i>0||i===0&&w.s.getDate()<=7){months+=`<text x="${X(i)}" y="${H-4}" fill="rgba(235,235,245,.55)" font-size="11">${MON[m].toUpperCase().slice(0,3)}</text>`}lastM=m});
+  const p=wk.map((w,i)=>[X(i),Y(w.t)]),path=p.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  svg.innerHTML=`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".35"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></linearGradient></defs>${grid}${months}<path d="${path} L${p[11][0]} ${bot} L${p[0][0]} ${bot}Z" fill="url(#g${id})"/><path d="${path}" fill="none" stroke="#ff6a2b" stroke-width="1.6" stroke-linejoin="round"/><line x1="${p[11][0]}" x2="${p[11][0]}" y1="${top}" y2="${bot}" stroke="rgba(255,255,255,.6)" stroke-width="1"/>${p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===11?4:2.6}" fill="${i===11?'#ff6a2b':'#1c1c1e'}" stroke="#ff6a2b" stroke-width="1.4"/>`).join('')}`}
 function rTraining(){const now=new Date(),ws=add(now,-((now.getDay()+6)%7)+S.week*7),days=[...Array(7)].map((_,i)=>iso(add(ws,i)));
   if(!days.includes(S.day))S.day=days.includes(TODAY)?TODAY:days[0];const we=add(ws,6),wk=weekOf(days[0]);
   $('t-range').textContent=`${ws.getDate()}. ${MON[ws.getMonth()]} – ${we.getDate()}. ${MON[we.getMonth()]}`;$('t-week').textContent=wk?wk.title:'';
   $('t-days').innerHTML=days.map(d=>{const dd=parse(d),sp=[...new Set([...planOn(d).map(p=>p.sport),...actsOn(d).map(a=>sportOf(a.type))])];return`<button class="day ${d===S.day?'sel':''} ${d===TODAY?'today':''}" data-day="${d}"><small>${WD[dd.getDay()]}</small><b>${dd.getDate()}</b><span class="dots">${sp.slice(0,3).map(s=>`<i style="background:${SP[s].c}"></i>`).join('')}</span></button>`}).join('');
+  weekCard('wk-training');
   $('t-day').innerHTML=`<div class="row" style="margin-bottom:4px"><b>${esc(fmtD(S.day))}</b><span class="sp"></span>${S.day===TODAY?'<span class="pill">Heute</span>':''}</div>`+sessHTML(S.day);
   const soll={swim:0,bike:0,run:0,kraft:0},ist={swim:0,bike:0,run:0,kraft:0},mins=p=>{if(!p.start||!p.end)return 0;const[a,b]=[p.start,p.end].map(t=>t.split(':').map(Number));return(b[0]*60+b[1])-(a[0]*60+a[1])};
   days.forEach(d=>{planOn(d).forEach(p=>{if(p.sport in soll)soll[p.sport]+=mins(p)});actsOn(d).forEach(a=>{const s=sportOf(a.type);if(s in ist)ist[s]+=(a.moving_time||0)/60})});
@@ -222,6 +255,7 @@ function rFort(){const d28=iso(add(parse(TODAY),-28)),A=D.acts.filter(a=>String(
   const R={swim:lg.swim/1900,bike:lg.bike/90000,run:lg.run/21100};
   const past=D.plan.filter(p=>p.date>=d28&&p.date<=TODAY),pl=past.length?past.filter(p=>S.done[p.id]).length/past.length:0;
   const rv=D.well.filter(w=>w.id>=d28&&w.readiness!=null).map(w=>w.readiness),erh=rv.length?rv.reduce((a,b)=>a+b)/rv.length/100:0;
+  weekCard('wk-fort');
   radar([['Schwimmen',R.swim],['Rad',R.bike],['Laufen',R.run],['Kraft',kr/8],['Erholung',erh]]);
   $('f-ready').innerHTML=[['swim',lg.swim,'1,9 km',v=>num(v)+' m'],['bike',lg.bike,'90 km',v=>num(v/1000)+' km'],['run',lg.run,'21,1 km',v=>num(v/1000,1)+' km']].map(([k,v,g,f])=>`<div style="margin:6px 0 12px"><div class="row" style="font-size:14px;margin-bottom:6px"><span class="sp">${SP[k].n}</span><span class="mut">${f(v)} von ${g}</span></div><div class="bar"><i style="width:${Math.min(100,R[k]*100)}%;background:${SP[k].c}"></i></div></div>`).join('')}
 function radar(ax){const cx=180,cy=170,Rr=104,n=ax.length,P=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
